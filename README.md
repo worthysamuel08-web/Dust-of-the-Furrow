@@ -1,5 +1,16 @@
 # Video Studio — Three.js + Remotion
 
+## Short: "TRUE STORY: The Lake That Killed a Village in One Night" (Lake Nyos, vertical, 48.6 s)
+
+Built to the brief: 14 scenes, narration word for word (dramatic, fast), Scene 1 text "TRUE STORY: A lake killed **1,746** people",
+captions in the middle at mid size, the listed sound for every scene, and Scene 14 cutting straight back to Scene 1 (loop).
+Care note honoured: no bodies on screen; a fallen lamp, empty paths and lights going out stand for the people.
+```bash
+npm run render:nyos     # → out/the-lake-that-killed-a-village.mp4
+npm run audio:nyos      # rebuild narration + sounds (scripts/build-nyos-audio.py)
+```
+Code: `src/shorts/nyos/` (`beats.tsx` one component per scene, `props.tsx` lake/hills/huts/cows/lantern/cutaway).
+
 ## Skit: "Bro Went Dark" — two-character dialogue (vertical, 21 s)
 
 No narrator: two meme-style stick guys talk, each with his own voice (Piper `en_US-ryan-high` and `en_US-joe-medium`,

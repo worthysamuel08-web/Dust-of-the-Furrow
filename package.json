@@ -20,6 +20,8 @@
     "audio:juliane": "HF_HUB_DISABLE_XET=1 /home/user/tts/venv/bin/python3 scripts/build-juliane-audio.py",
     "render:browentdark": "remotion render BroWentDark out/bro-went-dark.mp4",
     "audio:browentdark": "/home/user/tts/venv/bin/python3 scripts/build-browentdark-audio.py",
+    "render:nyos": "remotion render LakeNyos out/the-lake-that-killed-a-village.mp4",
+    "audio:nyos": "HF_HUB_DISABLE_XET=1 /home/user/tts/venv/bin/python3 scripts/build-nyos-audio.py",
     "render": "remotion render Main out/video.mp4",
     "still": "remotion still Main out/thumbnail.png --frame=60",
     "upgrade": "remotion upgrade",

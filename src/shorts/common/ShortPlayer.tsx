@@ -51,7 +51,7 @@ const chunk = (timing: Timing): Chunk[] => {
 };
 
 /** 1–3 words at a time; the word being spoken turns yellow. */
-const Captions: React.FC<{ chunks: Chunk[]; top: number }> = ({ chunks, top }) => {
+const Captions: React.FC<{ chunks: Chunk[]; top: number; size: number }> = ({ chunks, top, size }) => {
   const t = useCurrentFrame() / SHORT_FPS;
   const c = chunks.find((k) => t >= k.start - 0.04 && t < k.end);
   if (!c) return null;
@@ -61,9 +61,9 @@ const Captions: React.FC<{ chunks: Chunk[]; top: number }> = ({ chunks, top }) =
       transform: `scale(${0.85 + 0.15 * k})`, transformOrigin: "50% 50%" }}>
       {c.words.map((w, i) => (
         <span key={i} style={{
-          fontFamily: "Inter", fontWeight: 900, fontSize: 104, lineHeight: 1.15, letterSpacing: -1,
+          fontFamily: "Inter", fontWeight: 900, fontSize: size, lineHeight: 1.15, letterSpacing: -1,
           color: t >= w.start - 0.03 && t < w.end + 0.15 ? "#FFD23F" : "#FFFFFF",
-          WebkitTextStroke: "16px #111", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.35)",
+          WebkitTextStroke: `${Math.round(size * 0.15)}px #111`, paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.35)",
         }}>{w.text.replace(/[.,…—:]+$/g, "").toUpperCase()}</span>
       ))}
     </div>
@@ -95,9 +95,10 @@ export const ShortPlayer: React.FC<{
   beats: Record<string, BeatComp>;
   captions?: boolean;
   captionTop?: number;
+  captionSize?: number;
   overlay?: React.ReactNode; // drawn above the pictures, below captions (e.g. the opening title)
   soundtrack?: React.ReactNode;
-}> = ({ timing, beats, captions = true, captionTop = 1500, overlay, soundtrack }) => {
+}> = ({ timing, beats, captions = true, captionTop = 1500, captionSize = 104, overlay, soundtrack }) => {
   const { width } = useVideoConfig();
   const chunks = React.useMemo(() => chunk(timing), [timing]);
   return (
@@ -117,7 +118,7 @@ export const ShortPlayer: React.FC<{
           );
         })}
         {overlay}
-        {captions && <Captions chunks={chunks} top={captionTop} />}
+        {captions && <Captions chunks={chunks} top={captionTop} size={captionSize} />}
       </div>
       {soundtrack}
     </AbsoluteFill>
