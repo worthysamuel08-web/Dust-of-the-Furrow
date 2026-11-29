@@ -1,318 +1,277 @@
 {
- "total": 48.571,
+ "total": 50.72,
  "beats": [
   {
    "id": "s01",
-   "start": 0.3,
    "parts": [
     {
      "text": "In one night, a lake killed 1,746 people\u2026",
-     "start": 0.3,
-     "end": 4.194
+     "start": 0.0,
+     "end": 4.6
     },
     {
      "text": "and nobody saw it coming.",
-     "start": 4.439,
-     "end": 5.942
+     "start": 4.68,
+     "end": 6.36
     }
    ],
-   "end": 6.257,
    "words": [
     {
      "text": "In",
-     "start": 0.3,
+     "start": 0.0,
      "end": 0.4
     },
     {
      "text": "one",
      "start": 0.4,
-     "end": 0.58
+     "end": 0.7
     },
     {
      "text": "night,",
-     "start": 0.58,
-     "end": 0.84
+     "start": 0.7,
+     "end": 1.02
     },
     {
      "text": "a",
-     "start": 1.12,
-     "end": 1.2
+     "start": 1.34,
+     "end": 1.48
     },
     {
      "text": "lake",
-     "start": 1.12,
-     "end": 1.26
+     "start": 1.48,
+     "end": 1.68
     },
     {
      "text": "killed",
-     "start": 1.26,
-     "end": 1.54
+     "start": 1.68,
+     "end": 2.0
     },
     {
      "text": "1,746",
-     "start": 2.07,
-     "end": 2.6
+     "start": 2.5,
+     "end": 3.0
     },
     {
      "text": "people\u2026",
-     "start": 3.66,
-     "end": 4.18
+     "start": 4.0,
+     "end": 4.6
     },
     {
      "text": "and",
-     "start": 4.439,
-     "end": 4.58
+     "start": 4.68,
+     "end": 5.22
     },
     {
      "text": "nobody",
-     "start": 4.58,
-     "end": 4.9
+     "start": 5.22,
+     "end": 5.48
     },
     {
      "text": "saw",
-     "start": 4.9,
-     "end": 5.3
+     "start": 5.48,
+     "end": 5.9
     },
     {
      "text": "it",
-     "start": 5.3,
-     "end": 5.52
+     "start": 5.9,
+     "end": 6.04
     },
     {
      "text": "coming.",
-     "start": 5.52,
-     "end": 5.78
+     "start": 6.04,
+     "end": 6.36
     }
-   ]
+   ],
+   "start": 0.0,
+   "end": 6.9
   },
   {
    "id": "s02",
-   "start": 6.257,
    "parts": [
     {
      "text": "It was 1986, in Cameroon.",
-     "start": 6.257,
-     "end": 8.455
+     "start": 6.9,
+     "end": 8.84
     },
     {
      "text": "A busy market day.",
-     "start": 8.56,
-     "end": 9.656
+     "start": 9.36,
+     "end": 10.26
     },
     {
      "text": "Everyone went to bed early.",
-     "start": 9.761,
-     "end": 10.962
+     "start": 10.68,
+     "end": 11.78
     }
    ],
-   "end": 11.242,
    "words": [
     {
      "text": "It",
-     "start": 6.257,
-     "end": 6.34
+     "start": 6.9,
+     "end": 6.98
     },
     {
      "text": "was",
-     "start": 6.34,
-     "end": 6.44
+     "start": 6.92,
+     "end": 7.04
     },
     {
      "text": "1986,",
-     "start": 6.44,
-     "end": 7.14
+     "start": 7.04,
+     "end": 7.64
     },
     {
      "text": "in",
-     "start": 7.14,
-     "end": 7.88
+     "start": 7.64,
+     "end": 8.5
     },
     {
      "text": "Cameroon.",
-     "start": 7.88,
-     "end": 8.26
+     "start": 8.5,
+     "end": 8.84
     },
     {
      "text": "A",
-     "start": 8.56,
-     "end": 8.68
+     "start": 9.36,
+     "end": 9.48
     },
     {
      "text": "busy",
-     "start": 8.68,
-     "end": 8.94
+     "start": 9.48,
+     "end": 9.7
     },
     {
      "text": "market",
-     "start": 8.94,
-     "end": 9.22
+     "start": 9.7,
+     "end": 9.96
     },
     {
      "text": "day.",
-     "start": 9.22,
-     "end": 9.56
+     "start": 9.96,
+     "end": 10.26
     },
     {
      "text": "Everyone",
-     "start": 9.8,
-     "end": 9.98
+     "start": 10.68,
+     "end": 10.9
     },
     {
      "text": "went",
-     "start": 9.98,
-     "end": 10.28
+     "start": 10.9,
+     "end": 11.2
     },
     {
      "text": "to",
-     "start": 10.28,
-     "end": 10.42
+     "start": 11.2,
+     "end": 11.32
     },
     {
      "text": "bed",
-     "start": 10.42,
-     "end": 10.52
+     "start": 11.32,
+     "end": 11.44
     },
     {
      "text": "early.",
-     "start": 10.52,
-     "end": 10.84
+     "start": 11.44,
+     "end": 11.78
     }
-   ]
+   ],
+   "start": 6.9,
+   "end": 12.24
   },
   {
    "id": "s03",
-   "start": 11.242,
    "parts": [
     {
      "text": "Then, at 9:30 at night\u2026",
-     "start": 11.242,
-     "end": 12.478
+     "start": 12.24,
+     "end": 13.88
     },
     {
      "text": "a strange boom.",
-     "start": 12.723,
-     "end": 13.831
+     "start": 14.38,
+     "end": 15.26
     }
    ],
-   "end": 14.251,
    "words": [
     {
      "text": "Then,",
-     "start": 11.242,
-     "end": 11.38
+     "start": 12.24,
+     "end": 12.48
     },
     {
      "text": "at",
-     "start": 11.5,
-     "end": 11.58
+     "start": 12.7,
+     "end": 12.94
     },
     {
      "text": "9:30",
-     "start": 11.655,
-     "end": 11.75
+     "start": 13.065,
+     "end": 13.19
     },
     {
      "text": "at",
-     "start": 11.94,
-     "end": 12.14
+     "start": 13.44,
+     "end": 13.62
     },
     {
      "text": "night\u2026",
-     "start": 12.14,
-     "end": 12.32
+     "start": 13.62,
+     "end": 13.88
     },
     {
      "text": "a",
-     "start": 12.723,
-     "end": 12.82
+     "start": 14.38,
+     "end": 14.54
     },
     {
      "text": "strange",
-     "start": 12.82,
-     "end": 13.2
+     "start": 14.54,
+     "end": 14.86
     },
     {
      "text": "boom.",
-     "start": 13.2,
-     "end": 13.62
+     "start": 14.86,
+     "end": 15.26
     }
-   ]
+   ],
+   "start": 12.24,
+   "end": 15.9
   },
   {
    "id": "s04",
-   "start": 14.251,
    "parts": [
     {
      "text": "People and animals fell to the ground.",
-     "start": 14.251,
-     "end": 15.94
+     "start": 15.9,
+     "end": 17.52
     }
    ],
-   "end": 16.36,
    "words": [
     {
      "text": "People",
-     "start": 14.28,
-     "end": 14.48
+     "start": 15.9,
+     "end": 16.12
     },
     {
      "text": "and",
-     "start": 14.48,
-     "end": 14.7
+     "start": 16.12,
+     "end": 16.32
     },
     {
      "text": "animals",
-     "start": 14.7,
-     "end": 15.02
+     "start": 16.32,
+     "end": 16.66
     },
     {
      "text": "fell",
-     "start": 15.02,
-     "end": 15.26
+     "start": 16.66,
+     "end": 16.98
     },
     {
      "text": "to",
-     "start": 15.26,
-     "end": 15.44
-    },
-    {
-     "text": "the",
-     "start": 15.44,
-     "end": 15.56
-    },
-    {
-     "text": "ground.",
-     "start": 15.56,
-     "end": 15.8
-    }
-   ]
-  },
-  {
-   "id": "s05",
-   "start": 16.36,
-   "parts": [
-    {
-     "text": "The next morning, the village was silent.",
-     "start": 16.36,
-     "end": 18.217
-    }
-   ],
-   "end": 18.637,
-   "words": [
-    {
-     "text": "The",
-     "start": 16.36,
-     "end": 16.48
-    },
-    {
-     "text": "next",
-     "start": 16.48,
-     "end": 16.68
-    },
-    {
-     "text": "morning,",
-     "start": 16.68,
-     "end": 16.96
+     "start": 16.98,
+     "end": 17.16
     },
     {
      "text": "the",
@@ -320,652 +279,693 @@
      "end": 17.26
     },
     {
-     "text": "village",
+     "text": "ground.",
      "start": 17.26,
-     "end": 17.48
+     "end": 17.52
+    }
+   ],
+   "start": 15.9,
+   "end": 18.02
+  },
+  {
+   "id": "s05",
+   "parts": [
+    {
+     "text": "The next morning, the village was silent.",
+     "start": 18.02,
+     "end": 20.08
+    }
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 18.02,
+     "end": 18.18
+    },
+    {
+     "text": "next",
+     "start": 18.18,
+     "end": 18.34
+    },
+    {
+     "text": "morning,",
+     "start": 18.34,
+     "end": 18.72
+    },
+    {
+     "text": "the",
+     "start": 19.16,
+     "end": 19.26
+    },
+    {
+     "text": "village",
+     "start": 19.26,
+     "end": 19.46
     },
     {
      "text": "was",
-     "start": 17.48,
-     "end": 17.76
+     "start": 19.46,
+     "end": 19.74
     },
     {
      "text": "silent.",
-     "start": 17.76,
-     "end": 18.08
+     "start": 19.74,
+     "end": 20.08
     }
-   ]
+   ],
+   "start": 18.02,
+   "end": 20.64
   },
   {
    "id": "s06",
-   "start": 18.637,
    "parts": [
     {
      "text": "No fire.",
-     "start": 18.637,
-     "end": 19.405
+     "start": 20.64,
+     "end": 21.2
     },
     {
      "text": "No flood.",
-     "start": 19.546,
-     "end": 20.267
+     "start": 21.62,
+     "end": 22.1
     },
     {
      "text": "No wounds.",
-     "start": 20.407,
-     "end": 21.12
-    },
-    {
-     "text": "So what happened?",
-     "start": 21.33,
-     "end": 22.171
-    }
-   ],
-   "end": 22.521,
-   "words": [
-    {
-     "text": "No",
-     "start": 18.637,
-     "end": 18.84
-    },
-    {
-     "text": "fire.",
-     "start": 18.84,
-     "end": 19.24
-    },
-    {
-     "text": "No",
-     "start": 19.546,
-     "end": 19.72
-    },
-    {
-     "text": "flood.",
-     "start": 19.857,
-     "end": 19.993
-    },
-    {
-     "text": "No",
-     "start": 20.407,
-     "end": 20.56
-    },
-    {
-     "text": "wounds.",
-     "start": 20.56,
-     "end": 20.9
-    },
-    {
-     "text": "So",
-     "start": 21.33,
-     "end": 21.5
-    },
-    {
-     "text": "what",
-     "start": 21.5,
-     "end": 21.66
-    },
-    {
-     "text": "happened?",
-     "start": 21.66,
-     "end": 22.0
-    }
-   ]
-  },
-  {
-   "id": "s07",
-   "start": 22.521,
-   "parts": [
-    {
-     "text": "The killer was hiding\u2026",
-     "start": 22.521,
-     "end": 23.509
-    },
-    {
-     "text": "in the lake.",
-     "start": 23.754,
-     "end": 24.34
-    }
-   ],
-   "end": 24.69,
-   "words": [
-    {
-     "text": "The",
-     "start": 22.521,
-     "end": 22.62
-    },
-    {
-     "text": "killer",
-     "start": 22.62,
-     "end": 22.82
-    },
-    {
-     "text": "was",
-     "start": 22.82,
+     "start": 22.5,
      "end": 23.04
     },
     {
-     "text": "hiding\u2026",
-     "start": 23.04,
-     "end": 23.3
-    },
-    {
-     "text": "in",
-     "start": 23.754,
-     "end": 23.86
-    },
-    {
-     "text": "the",
-     "start": 23.86,
-     "end": 23.98
-    },
-    {
-     "text": "lake.",
-     "start": 23.98,
-     "end": 24.22
-    }
-   ]
-  },
-  {
-   "id": "s08",
-   "start": 24.69,
-   "parts": [
-    {
-     "text": "Under the lake sits a sleeping volcano.",
-     "start": 24.69,
-     "end": 26.632
-    },
-    {
-     "text": "It leaks gas into the water.",
-     "start": 26.737,
-     "end": 28.124
+     "text": "So what happened?",
+     "start": 23.48,
+     "end": 24.32
     }
    ],
-   "end": 28.404,
    "words": [
     {
-     "text": "Under",
-     "start": 24.7,
-     "end": 24.84
+     "text": "No",
+     "start": 20.64,
+     "end": 20.86
     },
     {
-     "text": "the",
-     "start": 24.84,
-     "end": 25.02
+     "text": "fire.",
+     "start": 20.86,
+     "end": 21.2
     },
     {
-     "text": "lake",
-     "start": 25.02,
-     "end": 25.24
+     "text": "No",
+     "start": 21.62,
+     "end": 21.78
     },
     {
-     "text": "sits",
-     "start": 25.24,
-     "end": 25.4
+     "text": "flood.",
+     "start": 21.78,
+     "end": 22.1
     },
     {
-     "text": "a",
-     "start": 25.4,
-     "end": 25.64
+     "text": "No",
+     "start": 22.5,
+     "end": 22.68
     },
     {
-     "text": "sleeping",
-     "start": 25.64,
-     "end": 25.94
+     "text": "wounds.",
+     "start": 22.68,
+     "end": 23.04
     },
     {
-     "text": "volcano.",
-     "start": 25.94,
-     "end": 26.38
+     "text": "So",
+     "start": 23.48,
+     "end": 23.74
     },
     {
-     "text": "It",
-     "start": 26.737,
-     "end": 26.817
+     "text": "what",
+     "start": 23.74,
+     "end": 24.02
     },
     {
-     "text": "leaks",
-     "start": 26.737,
-     "end": 27.04
-    },
-    {
-     "text": "gas",
-     "start": 27.04,
-     "end": 27.3
-    },
-    {
-     "text": "into",
-     "start": 27.3,
-     "end": 27.56
-    },
-    {
-     "text": "the",
-     "start": 27.56,
-     "end": 27.76
-    },
-    {
-     "text": "water.",
-     "start": 27.76,
-     "end": 28.04
-    }
-   ]
-  },
-  {
-   "id": "s09",
-   "start": 28.404,
-   "parts": [
-    {
-     "text": "Like a soda bottle, filling up with fizz\u2026",
-     "start": 28.404,
-     "end": 30.493
-    },
-    {
-     "text": "for hundreds of years.",
-     "start": 30.703,
-     "end": 31.986
+     "text": "happened?",
+     "start": 24.02,
+     "end": 24.32
     }
    ],
-   "end": 32.301,
-   "words": [
-    {
-     "text": "Like",
-     "start": 28.404,
-     "end": 28.54
-    },
-    {
-     "text": "a",
-     "start": 28.54,
-     "end": 28.68
-    },
-    {
-     "text": "soda",
-     "start": 28.68,
-     "end": 28.86
-    },
-    {
-     "text": "bottle,",
-     "start": 28.86,
-     "end": 29.28
-    },
-    {
-     "text": "filling",
-     "start": 29.5,
-     "end": 29.66
-    },
-    {
-     "text": "up",
-     "start": 29.66,
-     "end": 29.9
-    },
-    {
-     "text": "with",
-     "start": 29.9,
-     "end": 30.08
-    },
-    {
-     "text": "fizz\u2026",
-     "start": 30.08,
-     "end": 30.36
-    },
-    {
-     "text": "for",
-     "start": 30.703,
-     "end": 30.94
-    },
-    {
-     "text": "hundreds",
-     "start": 30.94,
-     "end": 31.28
-    },
-    {
-     "text": "of",
-     "start": 31.28,
-     "end": 31.48
-    },
-    {
-     "text": "years.",
-     "start": 31.48,
-     "end": 31.76
-    }
-   ]
+   "start": 20.64,
+   "end": 24.82
   },
   {
-   "id": "s10",
-   "start": 32.301,
+   "id": "s07",
    "parts": [
     {
-     "text": "Then one night\u2026",
-     "start": 32.301,
-     "end": 33.027
+     "text": "The killer was hiding\u2026",
+     "start": 24.82,
+     "end": 25.74
     },
     {
-     "text": "the bottle popped.",
-     "start": 33.272,
-     "end": 34.043
+     "text": "in the lake.",
+     "start": 25.74,
+     "end": 26.72
     }
    ],
-   "end": 34.463,
-   "words": [
-    {
-     "text": "Then",
-     "start": 32.301,
-     "end": 32.46
-    },
-    {
-     "text": "one",
-     "start": 32.46,
-     "end": 32.66
-    },
-    {
-     "text": "night\u2026",
-     "start": 32.66,
-     "end": 32.94
-    },
-    {
-     "text": "the",
-     "start": 33.272,
-     "end": 33.38
-    },
-    {
-     "text": "bottle",
-     "start": 33.38,
-     "end": 33.56
-    },
-    {
-     "text": "popped.",
-     "start": 33.56,
-     "end": 33.86
-    }
-   ]
-  },
-  {
-   "id": "s11",
-   "start": 34.463,
-   "parts": [
-    {
-     "text": "The gas poured out.",
-     "start": 34.463,
-     "end": 35.525
-    },
-    {
-     "text": "It's heavier than air, so it rolled down into the villages.",
-     "start": 35.63,
-     "end": 38.421
-    }
-   ],
-   "end": 38.736,
    "words": [
     {
      "text": "The",
-     "start": 34.463,
-     "end": 34.58
+     "start": 24.82,
+     "end": 25.02
+    },
+    {
+     "text": "killer",
+     "start": 25.02,
+     "end": 25.2
+    },
+    {
+     "text": "was",
+     "start": 25.2,
+     "end": 25.44
+    },
+    {
+     "text": "hiding\u2026",
+     "start": 25.44,
+     "end": 25.74
+    },
+    {
+     "text": "in",
+     "start": 25.74,
+     "end": 26.3
+    },
+    {
+     "text": "the",
+     "start": 26.3,
+     "end": 26.42
+    },
+    {
+     "text": "lake.",
+     "start": 26.42,
+     "end": 26.72
+    }
+   ],
+   "start": 24.82,
+   "end": 27.3
+  },
+  {
+   "id": "s08",
+   "parts": [
+    {
+     "text": "Under the lake sits a sleeping volcano.",
+     "start": 27.3,
+     "end": 29.12
+    },
+    {
+     "text": "It leaks gas into the water.",
+     "start": 29.12,
+     "end": 30.88
+    }
+   ],
+   "words": [
+    {
+     "text": "Under",
+     "start": 27.3,
+     "end": 27.48
+    },
+    {
+     "text": "the",
+     "start": 27.48,
+     "end": 27.64
+    },
+    {
+     "text": "lake",
+     "start": 27.64,
+     "end": 27.86
+    },
+    {
+     "text": "sits",
+     "start": 27.86,
+     "end": 28.06
+    },
+    {
+     "text": "a",
+     "start": 28.06,
+     "end": 28.28
+    },
+    {
+     "text": "sleeping",
+     "start": 28.28,
+     "end": 28.62
+    },
+    {
+     "text": "volcano.",
+     "start": 28.62,
+     "end": 29.12
+    },
+    {
+     "text": "It",
+     "start": 29.12,
+     "end": 29.6
+    },
+    {
+     "text": "leaks",
+     "start": 29.6,
+     "end": 29.86
     },
     {
      "text": "gas",
-     "start": 34.58,
-     "end": 34.82
-    },
-    {
-     "text": "poured",
-     "start": 34.82,
-     "end": 35.08
-    },
-    {
-     "text": "out.",
-     "start": 35.08,
-     "end": 35.4
-    },
-    {
-     "text": "It's",
-     "start": 35.63,
-     "end": 35.78
-    },
-    {
-     "text": "heavier",
-     "start": 35.78,
-     "end": 35.96
-    },
-    {
-     "text": "than",
-     "start": 35.96,
-     "end": 36.2
-    },
-    {
-     "text": "air,",
-     "start": 36.2,
-     "end": 36.52
-    },
-    {
-     "text": "so",
-     "start": 36.7,
-     "end": 36.88
-    },
-    {
-     "text": "it",
-     "start": 36.88,
-     "end": 37.0
-    },
-    {
-     "text": "rolled",
-     "start": 37.0,
-     "end": 37.16
-    },
-    {
-     "text": "down",
-     "start": 37.16,
-     "end": 37.42
+     "start": 29.86,
+     "end": 30.2
     },
     {
      "text": "into",
-     "start": 37.42,
-     "end": 37.66
+     "start": 30.2,
+     "end": 30.44
     },
     {
      "text": "the",
-     "start": 37.66,
-     "end": 37.84
+     "start": 30.44,
+     "end": 30.6
     },
     {
-     "text": "villages.",
-     "start": 37.84,
-     "end": 38.16
-    }
-   ]
-  },
-  {
-   "id": "s12",
-   "start": 38.736,
-   "parts": [
-    {
-     "text": "People breathed it\u2026",
-     "start": 38.736,
-     "end": 39.601
-    },
-    {
-     "text": "and had no air left.",
-     "start": 39.846,
-     "end": 40.949
+     "text": "water.",
+     "start": 30.6,
+     "end": 30.88
     }
    ],
-   "end": 41.369,
-   "words": [
-    {
-     "text": "People",
-     "start": 38.74,
-     "end": 38.96
-    },
-    {
-     "text": "breathed",
-     "start": 38.96,
-     "end": 39.28
-    },
-    {
-     "text": "it\u2026",
-     "start": 39.28,
-     "end": 39.62
-    },
-    {
-     "text": "and",
-     "start": 39.846,
-     "end": 39.96
-    },
-    {
-     "text": "had",
-     "start": 39.96,
-     "end": 40.16
-    },
-    {
-     "text": "no",
-     "start": 40.16,
-     "end": 40.36
-    },
-    {
-     "text": "air",
-     "start": 40.36,
-     "end": 40.54
-    },
-    {
-     "text": "left.",
-     "start": 40.54,
-     "end": 40.84
-    }
-   ]
+   "start": 27.3,
+   "end": 31.1
   },
   {
-   "id": "s13",
-   "start": 41.369,
+   "id": "s09",
    "parts": [
     {
-     "text": "Today, pipes slowly let the gas out, so it can't happen again.",
-     "start": 41.369,
-     "end": 44.767
+     "text": "Like a soda bottle, filling up with fizz\u2026",
+     "start": 31.1,
+     "end": 33.04
+    },
+    {
+     "text": "for hundreds of years.",
+     "start": 33.04,
+     "end": 34.2
     }
    ],
-   "end": 45.082,
    "words": [
     {
-     "text": "Today,",
-     "start": 41.4,
-     "end": 41.68
+     "text": "Like",
+     "start": 31.1,
+     "end": 31.32
     },
     {
-     "text": "pipes",
-     "start": 41.96,
-     "end": 42.08
+     "text": "a",
+     "start": 31.32,
+     "end": 31.46
     },
     {
-     "text": "slowly",
-     "start": 42.08,
-     "end": 42.44
+     "text": "soda",
+     "start": 31.46,
+     "end": 31.68
     },
     {
-     "text": "let",
-     "start": 42.44,
-     "end": 42.7
+     "text": "bottle,",
+     "start": 31.68,
+     "end": 32.0
+    },
+    {
+     "text": "filling",
+     "start": 32.0,
+     "end": 32.3
+    },
+    {
+     "text": "up",
+     "start": 32.3,
+     "end": 32.52
+    },
+    {
+     "text": "with",
+     "start": 32.52,
+     "end": 32.68
+    },
+    {
+     "text": "fizz\u2026",
+     "start": 32.68,
+     "end": 33.04
+    },
+    {
+     "text": "for",
+     "start": 33.04,
+     "end": 33.32
+    },
+    {
+     "text": "hundreds",
+     "start": 33.32,
+     "end": 33.72
+    },
+    {
+     "text": "of",
+     "start": 33.72,
+     "end": 33.94
+    },
+    {
+     "text": "years.",
+     "start": 33.94,
+     "end": 34.2
+    }
+   ],
+   "start": 31.1,
+   "end": 34.78
+  },
+  {
+   "id": "s10",
+   "parts": [
+    {
+     "text": "Then one night\u2026",
+     "start": 34.78,
+     "end": 35.4
+    },
+    {
+     "text": "the bottle popped.",
+     "start": 35.62,
+     "end": 36.38
+    }
+   ],
+   "words": [
+    {
+     "text": "Then",
+     "start": 34.78,
+     "end": 34.92
+    },
+    {
+     "text": "one",
+     "start": 34.92,
+     "end": 35.12
+    },
+    {
+     "text": "night\u2026",
+     "start": 35.12,
+     "end": 35.4
     },
     {
      "text": "the",
-     "start": 42.7,
-     "end": 42.82
+     "start": 35.62,
+     "end": 35.8
+    },
+    {
+     "text": "bottle",
+     "start": 35.8,
+     "end": 36.02
+    },
+    {
+     "text": "popped.",
+     "start": 36.02,
+     "end": 36.38
+    }
+   ],
+   "start": 34.78,
+   "end": 36.78
+  },
+  {
+   "id": "s11",
+   "parts": [
+    {
+     "text": "The gas poured out.",
+     "start": 36.78,
+     "end": 37.72
+    },
+    {
+     "text": "It's heavier than air, so it rolled down into the villages.",
+     "start": 38.0,
+     "end": 40.44
+    }
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 36.78,
+     "end": 36.9
     },
     {
      "text": "gas",
-     "start": 42.82,
-     "end": 43.0
+     "start": 36.9,
+     "end": 37.16
     },
     {
-     "text": "out,",
-     "start": 43.0,
-     "end": 43.26
+     "text": "poured",
+     "start": 37.16,
+     "end": 37.46
+    },
+    {
+     "text": "out.",
+     "start": 37.46,
+     "end": 37.72
+    },
+    {
+     "text": "It's",
+     "start": 38.0,
+     "end": 38.22
+    },
+    {
+     "text": "heavier",
+     "start": 38.22,
+     "end": 38.4
+    },
+    {
+     "text": "than",
+     "start": 38.4,
+     "end": 38.62
+    },
+    {
+     "text": "air,",
+     "start": 38.62,
+     "end": 38.86
     },
     {
      "text": "so",
-     "start": 43.44,
-     "end": 43.68
+     "start": 38.98,
+     "end": 39.16
     },
     {
      "text": "it",
-     "start": 43.68,
-     "end": 43.82
+     "start": 39.16,
+     "end": 39.26
     },
     {
-     "text": "can't",
-     "start": 43.82,
-     "end": 44.18
+     "text": "rolled",
+     "start": 39.26,
+     "end": 39.5
     },
     {
-     "text": "happen",
-     "start": 44.18,
-     "end": 44.36
+     "text": "down",
+     "start": 39.5,
+     "end": 39.78
     },
     {
-     "text": "again.",
-     "start": 44.36,
-     "end": 44.66
-    }
-   ]
-  },
-  {
-   "id": "s14",
-   "start": 45.082,
-   "parts": [
-    {
-     "text": "And from the shore, it still looks\u2026",
-     "start": 45.082,
-     "end": 46.875
-    },
-    {
-     "text": "so calm.",
-     "start": 47.12,
-     "end": 47.671
-    }
-   ],
-   "end": 48.571,
-   "words": [
-    {
-     "text": "And",
-     "start": 45.082,
-     "end": 45.22
-    },
-    {
-     "text": "from",
-     "start": 45.22,
-     "end": 45.4
+     "text": "into",
+     "start": 39.78,
+     "end": 40.02
     },
     {
      "text": "the",
-     "start": 45.4,
-     "end": 45.56
+     "start": 40.02,
+     "end": 40.16
     },
     {
-     "text": "shore,",
-     "start": 45.56,
-     "end": 45.82
+     "text": "villages.",
+     "start": 40.16,
+     "end": 40.44
+    }
+   ],
+   "start": 36.78,
+   "end": 41.0
+  },
+  {
+   "id": "s12",
+   "parts": [
+    {
+     "text": "People breathed it\u2026",
+     "start": 41.0,
+     "end": 41.8
     },
     {
-     "text": "it",
-     "start": 46.04,
-     "end": 46.18
+     "text": "and had no air left.",
+     "start": 41.8,
+     "end": 43.12
+    }
+   ],
+   "words": [
+    {
+     "text": "People",
+     "start": 41.0,
+     "end": 41.24
     },
     {
-     "text": "still",
-     "start": 46.18,
-     "end": 46.4
+     "text": "breathed",
+     "start": 41.24,
+     "end": 41.52
     },
     {
-     "text": "looks\u2026",
-     "start": 46.4,
+     "text": "it\u2026",
+     "start": 41.52,
+     "end": 41.8
+    },
+    {
+     "text": "and",
+     "start": 41.8,
+     "end": 42.22
+    },
+    {
+     "text": "had",
+     "start": 42.22,
+     "end": 42.4
+    },
+    {
+     "text": "no",
+     "start": 42.4,
+     "end": 42.62
+    },
+    {
+     "text": "air",
+     "start": 42.62,
+     "end": 42.84
+    },
+    {
+     "text": "left.",
+     "start": 42.84,
+     "end": 43.12
+    }
+   ],
+   "start": 41.0,
+   "end": 43.64
+  },
+  {
+   "id": "s13",
+   "parts": [
+    {
+     "text": "Today, pipes slowly let the gas out, so it can't happen again.",
+     "start": 43.64,
      "end": 46.7
+    }
+   ],
+   "words": [
+    {
+     "text": "Today,",
+     "start": 43.64,
+     "end": 43.88
+    },
+    {
+     "text": "pipes",
+     "start": 44.26,
+     "end": 44.34
+    },
+    {
+     "text": "slowly",
+     "start": 44.34,
+     "end": 44.74
+    },
+    {
+     "text": "let",
+     "start": 44.74,
+     "end": 45.0
+    },
+    {
+     "text": "the",
+     "start": 45.0,
+     "end": 45.14
+    },
+    {
+     "text": "gas",
+     "start": 45.14,
+     "end": 45.34
+    },
+    {
+     "text": "out,",
+     "start": 45.34,
+     "end": 45.6
     },
     {
      "text": "so",
-     "start": 47.12,
-     "end": 47.28
+     "start": 45.7,
+     "end": 45.9
+    },
+    {
+     "text": "it",
+     "start": 45.9,
+     "end": 46.02
+    },
+    {
+     "text": "can't",
+     "start": 46.02,
+     "end": 46.26
+    },
+    {
+     "text": "happen",
+     "start": 46.26,
+     "end": 46.44
+    },
+    {
+     "text": "again.",
+     "start": 46.44,
+     "end": 46.7
+    }
+   ],
+   "start": 43.64,
+   "end": 47.16
+  },
+  {
+   "id": "s14",
+   "parts": [
+    {
+     "text": "And from the shore, it still looks\u2026",
+     "start": 47.16,
+     "end": 48.94
+    },
+    {
+     "text": "so calm.",
+     "start": 48.94,
+     "end": 49.82
+    }
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 47.16,
+     "end": 47.26
+    },
+    {
+     "text": "from",
+     "start": 47.26,
+     "end": 47.42
+    },
+    {
+     "text": "the",
+     "start": 47.42,
+     "end": 47.58
+    },
+    {
+     "text": "shore,",
+     "start": 47.58,
+     "end": 47.82
+    },
+    {
+     "text": "it",
+     "start": 48.14,
+     "end": 48.36
+    },
+    {
+     "text": "still",
+     "start": 48.36,
+     "end": 48.6
+    },
+    {
+     "text": "looks\u2026",
+     "start": 48.6,
+     "end": 48.94
+    },
+    {
+     "text": "so",
+     "start": 48.94,
+     "end": 49.5
     },
     {
      "text": "calm.",
-     "start": 47.28,
-     "end": 47.56
+     "start": 49.5,
+     "end": 49.82
     }
-   ]
+   ],
+   "start": 47.16,
+   "end": 50.72
   }
  ]
 }

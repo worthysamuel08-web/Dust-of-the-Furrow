@@ -11,6 +11,11 @@ npm run audio:nyos      # rebuild narration + sounds (scripts/build-nyos-audio.p
 ```
 Code: `src/shorts/nyos/` (`beats.tsx` one component per scene, `props.tsx` lake/hills/huts/cows/lantern/cutaway).
 
+**Voice:** ElevenLabs "Adrian – Cinematic History Storyteller" (eleven_v4, with delivery tags), pauses tightened and
+1.15x tempo with formants preserved → 50.7 s. The old Piper track is kept as `public/nyos/voice-piper.mp3`.
+Note: `npm run audio:nyos` regenerates the Piper voice (and its timing); to put an external voice back on, run
+`npm run retime -- nyos path/to/voice.mp3` — it measures every word and re-times scenes, captions and sounds to it.
+
 ## Skit: "Bro Went Dark" — two-character dialogue (vertical, 21 s)
 
 No narrator: two meme-style stick guys talk, each with his own voice (Piper `en_US-ryan-high` and `en_US-joe-medium`,
