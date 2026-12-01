@@ -70,51 +70,88 @@ const Clip: React.FC<{ seg: (typeof LAYOUT)[number]; first: boolean; last: boole
   );
 };
 
-/** Rank rows (1 at the top) in the original's positions; colours of the numbers as in the original. */
+// ---------------------------------------------------------------- TYCLIPS identity (nothing from the original's look)
+const BRAND = { yellow: "#FFD43B", magenta: "#E6297B", purpleTop: "#1B0B3A", purpleBot: "#5A1470", ink: "#14061F" };
+
+/** New heading: covers the original black title bar (y 0–318) completely. */
+const Header: React.FC = () => {
+  const f = useCurrentFrame();
+  const wob = Math.sin(f / 9) * 1.2;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 322, overflow: "hidden",
+      background: `linear-gradient(180deg, ${BRAND.purpleTop} 0%, ${BRAND.purpleBot} 100%)`, borderBottom: `8px solid ${BRAND.yellow}` }}>
+      {/* diagonal stripes for texture */}
+      <div style={{ position: "absolute", inset: 0, opacity: 0.08, background: "repeating-linear-gradient(120deg, #fff 0 18px, transparent 18px 52px)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 150, textAlign: "center", transform: `rotate(${-1.5 + wob * 0.3}deg)` }}>
+        <span style={{ display: "inline-block", fontFamily: "Inter", fontWeight: 900, fontSize: 40, letterSpacing: 8, color: "#fff",
+          background: BRAND.magenta, padding: "6px 22px 8px", borderRadius: 14, border: `4px solid ${BRAND.ink}`, transform: "translateY(-12px)" }}>RANKED</span>
+        <div style={{ fontFamily: "Inter", fontWeight: 900, fontStyle: "italic", fontSize: 92, lineHeight: 1, letterSpacing: -2, color: BRAND.yellow,
+          WebkitTextStroke: `14px ${BRAND.ink}`, paintOrder: "stroke fill", textShadow: `0 8px 0 ${BRAND.magenta}` }}>
+          CHICKEN SCREAMS
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Rank rows (1 at the top) over the softened old list; medal colours for 1–3. */
 const ROWS = [
-  { y: 652, color: "#3DDC3A" },
-  { y: 840, color: "#F7C531" },
-  { y: 1025, color: "#F04A3A" },
-  { y: 1212, color: "#FFFFFF" },
-  { y: 1400, color: "#FFFFFF" },
+  { y: 652, badge: "linear-gradient(160deg,#FFE680,#E0A800)" },
+  { y: 840, badge: "linear-gradient(160deg,#F2F4F7,#A9B1BC)" },
+  { y: 1025, badge: "linear-gradient(160deg,#F2B07A,#B5652B)" },
+  { y: 1212, badge: "linear-gradient(160deg,#B58CFF,#6A35D9)" },
+  { y: 1400, badge: "linear-gradient(160deg,#B58CFF,#6A35D9)" },
 ];
 const CLIP_STARTS = LAYOUT.filter((_, i) => i % 2 === 0).map((s) => s.start); // the five ranked clips, in play order
 
-/** The ranking list: all five numbers always shown; "Level k" pops in on row 6-k when the k-th clip starts. */
+/** The ranking list: medal badges always shown; the "LV k" pill pops in on row 6-k when the k-th clip starts. */
 const RankingList: React.FC = () => {
   const f = useCurrentFrame();
-  const outline = (w: number): React.CSSProperties => ({ WebkitTextStroke: `${w}px #111`, paintOrder: "stroke fill", textShadow: "0 4px 0 rgba(0,0,0,0.45)" });
   return (
     <AbsoluteFill>
       {ROWS.map((row, r) => {
         const k = 5 - r; // row r (0 = rank 1) holds the k-th clip played
         const at = CLIP_STARTS[k - 1];
         const shown = f >= at;
-        const pop = shown ? interpolate(f - at, [0, 5, 8], [0.4, 1.15, 1], { extrapolateRight: "clamp" }) : 0;
+        const pop = shown ? interpolate(f - at, [0, 5, 8], [0.4, 1.15, 1], { extrapolateRight: "clamp" }) : 1;
+        const live = shown && f < at + LAYOUT[(k - 1) * 2].len; // this clip is playing now
         return (
-          <React.Fragment key={r}>
-            {/* a soft slot behind each label, so not-yet-filled rows read as placeholders (and hide the softened old text) */}
-            <div style={{ position: "absolute", left: 126, top: row.y - 30, width: 196, height: 60, borderRadius: 30, background: "rgba(10,10,14,0.42)" }} />
-            <div style={{ position: "absolute", left: 58, top: row.y, transform: "translateY(-50%)", display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 76, color: row.color, lineHeight: 1, ...outline(12) }}>{r + 1}.</span>
-              {shown && (
-                <span style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 40, color: "#FFFFFF", lineHeight: 1, transform: `scale(${pop})`, transformOrigin: "left center",
-                  display: "inline-block", ...outline(8) }}>Level {k}</span>
-              )}
+          <div key={r} style={{ position: "absolute", left: 30, top: row.y, transform: "translateY(-50%)", display: "flex", alignItems: "center", gap: 12 }}>
+            {/* round medal badge with the rank */}
+            <div style={{ width: 92, height: 92, borderRadius: 46, background: row.badge, border: `6px solid ${BRAND.ink}`, display: "flex", alignItems: "center", justifyContent: "center",
+              boxShadow: live ? `0 0 0 6px ${BRAND.yellow}, 0 6px 0 rgba(0,0,0,0.35)` : "0 6px 0 rgba(0,0,0,0.35)" }}>
+              <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 52, color: BRAND.ink, lineHeight: 1 }}>{r + 1}</span>
             </div>
-          </React.Fragment>
+            {/* the level pill (a "???" placeholder until its clip plays) */}
+            <div style={{ height: 62, minWidth: 150, padding: "0 20px", borderRadius: 31, display: "flex", alignItems: "center", justifyContent: "center",
+              background: shown ? BRAND.magenta : "rgba(20,6,31,0.72)", border: `5px solid ${BRAND.ink}`, transform: `scale(${pop})`, transformOrigin: "left center" }}>
+              <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 36, letterSpacing: 1, color: shown ? "#fff" : "rgba(255,255,255,0.55)" }}>
+                {shown ? `LV ${k}` : "???"}
+              </span>
+            </div>
+          </div>
         );
       })}
     </AbsoluteFill>
   );
 };
 
-/** Channel handle where the old watermark was. */
+/** Channel handle (covers the softened old watermark). */
 const Handle: React.FC = () => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: 1652, transform: "translateY(-50%)", textAlign: "center", fontFamily: "Inter", fontWeight: 700,
-    fontSize: 44, letterSpacing: 1, color: "#FFFFFF", textShadow: "0 2px 6px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9)" }}>
-    @TYCLIPS
+  <div style={{ position: "absolute", left: 0, right: 0, top: 1652, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>
+    <div style={{ padding: "10px 30px 12px", borderRadius: 40, background: "rgba(20,6,31,0.8)", border: `4px solid ${BRAND.yellow}`,
+      fontFamily: "Inter", fontWeight: 900, fontSize: 42, letterSpacing: 2, color: "#fff" }}>
+      @TYCLIPS
+    </div>
   </div>
+);
+
+/** Soft vignette + a gentle warm/teal tint so the footage has its own look. */
+const Look: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(10,0,25,0.55) 100%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,120,60,0.06), rgba(0,140,160,0.06))", mixBlendMode: "overlay" }} />
+  </AbsoluteFill>
 );
 
 export const ChickenRanking: React.FC = () => (
@@ -124,6 +161,8 @@ export const ChickenRanking: React.FC = () => (
         <Clip seg={seg} first={i === 0} last={i === LAYOUT.length - 1} />
       </Sequence>
     ))}
+    <Look />
+    <Header />
     <RankingList />
     <Handle />
     {/* sound effects */}
