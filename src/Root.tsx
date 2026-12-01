@@ -12,6 +12,7 @@ import { ThumbAirPocket, ThumbJuliane } from "./shorts/Thumbnails";
 import { BWD_DURATION, BWD_FPS, BroWentDark } from "./shorts/browentdark/BroWentDark";
 import { PS2_DURATION, PS2_FPS, PS2Test } from "./ps2/PS2Test";
 import { NYOS_DURATION, NYOS_FPS, Nyos } from "./shorts/nyos/Nyos";
+import { CHICKEN_DURATION, CHICKEN_FPS, ChickenRanking } from "./shorts/chicken/ChickenRanking";
 import { CastSheet } from "./shorts/juliane/CastSheet";
 import { JULIANE_DURATION, JULIANE_FPS, Juliane } from "./shorts/juliane/Juliane";
 import { AIRPOCKET_DURATION, AIRPOCKET_FPS, AirPocket } from "./shorts/airpocket/AirPocket";
@@ -114,6 +115,10 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Bro-Went-Dark">
         {/* two-character dialogue skit, 1080x1920 */}
         <Composition id="BroWentDark" component={BroWentDark} durationInFrames={BWD_DURATION} fps={BWD_FPS} width={1080} height={1920} defaultProps={{ audio: true }} />
+      </Folder>
+      <Folder name="Chicken-Ranking">
+        {/* re-edit of the user's "Ranking The Funniest Chicken Scream" Short */}
+        <Composition id="ChickenRanking" component={ChickenRanking} durationInFrames={CHICKEN_DURATION} fps={CHICKEN_FPS} width={1080} height={1920} />
       </Folder>
       <Folder name="Lake-Nyos">
         {/* TRUE STORY: The Lake That Killed a Village in One Night — 1080x1920 */}
