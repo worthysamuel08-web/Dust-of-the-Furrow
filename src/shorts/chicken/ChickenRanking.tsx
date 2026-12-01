@@ -3,11 +3,15 @@
  * - Clips rearranged so the countdown builds to the loudest, longest scream (measured):
  *   #5 eye drops (kept first: "I got this" is the hook) → #4 mom & baby → #3 bike bucket → #2 water slide → #1 pool flip.
  * - The escalating tree gag (chicken → rainbow bird → rhino → lion → Godzilla) stays in order between clips.
- * - Burned-in ranking list and title left exactly as they are (the user's request).
+ * - The old burned-in ranking list and watermark are softened in the prepared source (feathered patches only),
+ *   and redrawn here: the list fills one row per clip in the NEW order, and the handle is @TYCLIPS.
  * - Colour grade baked into public/chicken/source.mp4 (contrast, saturation, warmth, sharpening, 1080p).
  * - Smooth transitions: 0.2 s zoom-blur crossfades with a whoosh; audio crossfades on every cut.
  * - Funny sounds synthesised in scripts/build-chicken-sfx.py, placed on the action.
  */
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/inter/900.css";
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -33,7 +37,7 @@ const SEGMENTS: Seg[] = [
   { name: "tree: lion", from: 14.7, to: 15.83, sfx: [{ file: "roar", at: 0.22, vol: 0.6 }] },
   // #1 — pool flip: first belly flop at 1.3 s, the big flip-flop at 4.03 s (loudest scream in the video)
   { name: "pool flip", from: 7.67, to: 12.13, sfx: [{ file: "slap", at: 1.3, vol: 0.8 }, { file: "whistle_down", at: 3.25, vol: 0.5 }, { file: "slap", at: 4.0, vol: 0.9 }, { file: "boom", at: 4.05, vol: 0.75 }] },
-  { name: "tree: Godzilla", from: 18.53, to: 19.49, sfx: [{ file: "giant_roar", at: 0.05, vol: 0.8 }] },
+  { name: "tree: Godzilla", from: 18.53, to: 19.38, sfx: [{ file: "giant_roar", at: 0.05, vol: 0.8 }] },
 ];
 
 /** Where each segment sits on the output timeline (frames), overlapping by OV for the transitions. */
@@ -66,6 +70,53 @@ const Clip: React.FC<{ seg: (typeof LAYOUT)[number]; first: boolean; last: boole
   );
 };
 
+/** Rank rows (1 at the top) in the original's positions; colours of the numbers as in the original. */
+const ROWS = [
+  { y: 652, color: "#3DDC3A" },
+  { y: 840, color: "#F7C531" },
+  { y: 1025, color: "#F04A3A" },
+  { y: 1212, color: "#FFFFFF" },
+  { y: 1400, color: "#FFFFFF" },
+];
+const CLIP_STARTS = LAYOUT.filter((_, i) => i % 2 === 0).map((s) => s.start); // the five ranked clips, in play order
+
+/** The ranking list: all five numbers always shown; "Level k" pops in on row 6-k when the k-th clip starts. */
+const RankingList: React.FC = () => {
+  const f = useCurrentFrame();
+  const outline = (w: number): React.CSSProperties => ({ WebkitTextStroke: `${w}px #111`, paintOrder: "stroke fill", textShadow: "0 4px 0 rgba(0,0,0,0.45)" });
+  return (
+    <AbsoluteFill>
+      {ROWS.map((row, r) => {
+        const k = 5 - r; // row r (0 = rank 1) holds the k-th clip played
+        const at = CLIP_STARTS[k - 1];
+        const shown = f >= at;
+        const pop = shown ? interpolate(f - at, [0, 5, 8], [0.4, 1.15, 1], { extrapolateRight: "clamp" }) : 0;
+        return (
+          <React.Fragment key={r}>
+            {/* a soft slot behind each label, so not-yet-filled rows read as placeholders (and hide the softened old text) */}
+            <div style={{ position: "absolute", left: 126, top: row.y - 30, width: 196, height: 60, borderRadius: 30, background: "rgba(10,10,14,0.42)" }} />
+            <div style={{ position: "absolute", left: 58, top: row.y, transform: "translateY(-50%)", display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: 76, color: row.color, lineHeight: 1, ...outline(12) }}>{r + 1}.</span>
+              {shown && (
+                <span style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 40, color: "#FFFFFF", lineHeight: 1, transform: `scale(${pop})`, transformOrigin: "left center",
+                  display: "inline-block", ...outline(8) }}>Level {k}</span>
+              )}
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Channel handle where the old watermark was. */
+const Handle: React.FC = () => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 1652, transform: "translateY(-50%)", textAlign: "center", fontFamily: "Inter", fontWeight: 700,
+    fontSize: 44, letterSpacing: 1, color: "#FFFFFF", textShadow: "0 2px 6px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9)" }}>
+    @TYCLIPS
+  </div>
+);
+
 export const ChickenRanking: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
     {LAYOUT.map((seg, i) => (
@@ -73,6 +124,8 @@ export const ChickenRanking: React.FC = () => (
         <Clip seg={seg} first={i === 0} last={i === LAYOUT.length - 1} />
       </Sequence>
     ))}
+    <RankingList />
+    <Handle />
     {/* sound effects */}
     {LAYOUT.flatMap((seg) =>
       seg.sfx.map((s, k) => (
