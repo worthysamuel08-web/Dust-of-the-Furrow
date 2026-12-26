@@ -8,7 +8,7 @@ await new Promise((r) => srv.on('listening', r));
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let code = 0;
 try {
   const pg = await b.newPage(); let bad; const err = new Promise((_, j) => { bad = j; }); err.catch(() => {}); pg.on('pageerror', bad); pg.on('console', (m) => { if (m.type() === 'error') console.log('page:', m.text().slice(0, 500)); });
-  await pg.goto(`http://127.0.0.1:${srv.address().port}/bean-head/rail-fire/index.html?w=${w}`); await Promise.race([err, pg.waitForFunction(() => window.ready, null, { timeout: 120000 })]);
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/bean-head/rail-fire/index.html?w=${w}&scene=${process.env.SCENE || 1}`); await Promise.race([err, pg.waitForFunction(() => window.ready, null, { timeout: 120000 })]);
   const D = await pg.evaluate(() => window.DUR), jobs = [];
   if (sel.includes('/')) { const [a, n] = sel.split('/').map(Number); for (let f = a; f < Math.round(D * fps); f += n) jobs.push([f / fps, `f${String(f).padStart(4, '0')}.jpg`]); } else for (const t of sel.split(',')) jobs.push([+t, `t${(+t).toFixed(2)}.jpg`]);
   const t0 = Date.now(); let n = 0;

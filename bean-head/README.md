@@ -14,3 +14,5 @@ A separate look from the black-silhouette film: flat characters in an inked 3D w
     node bean-head/rail-fire/render.mjs <folder> 540 24 1.2,5.6,8.5    # single moments, in seconds
 
 `rail-fire/scene1.js` holds the set, cast, camera keys and beats. Beats (`B`) and captions (`WORDS`) are word times measured from a temporary voice: re-measure them when the final voice is recorded.
+
+Scene 2 uses the same renderer: put `SCENE=2` in front of the command, then `mix2.sh` for its sound. `yard.js` is the shared set, `stage.js` the lights, sky, camera and captions, `train.js` the engine.
