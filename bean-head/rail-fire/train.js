@@ -18,6 +18,6 @@ export function makeTrain(scene) {
   const c = X.radial('255,240,170', .8), halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: X.tex(c), transparent: true, depthWrite: false, fog: false })); halo.position.set(0, 2.02, .3); halo.userData.skip = true; g.add(halo);
   const puffM = C('#d9d2ea'), puffs = Array.from({ length: 16 }, (_, i) => { const m = add(scene, ball(.42, 12), puffM); return { m, ph: i / 16 }; });
   scene.add(g);
-  g.userData.tick = (t, z, on) => { g.visible = on; g.position.set(1.1, .3 - .12 + .03 * Math.abs(Math.sin(t * 22)), z); g.rotation.z = .012 * Math.sin(t * 17); halo.scale.setScalar(1.7 + .2 * Math.sin(t * 30)); puffs.forEach(({ m, ph }) => { const u = (t * 1.1 + ph) % 1; m.visible = on; m.position.set(1.1 + .5 * Math.sin(ph * 40) * u, 3.9 + u * 2.6, z - .95 - u * 13); m.scale.setScalar((.5 + u * 2.1) * Math.min(1, (1 - u) * 3)); }); };
+  g.userData.tick = (t, z, on, speed = 1) => { g.visible = on; g.position.set(1.1, .3 - .12 + .03 * Math.abs(Math.sin(t * 22)) * speed, z); g.rotation.z = (.003 + .009 * speed) * Math.sin(t * 17); halo.scale.setScalar(1.7 + .2 * Math.sin(t * 30)); puffs.forEach(({ m, ph }) => { const u = (t * 1.1 + ph) % 1; m.visible = on; m.position.set(1.1 + .5 * Math.sin(ph * 40) * u, 3.9 + u * 2.6, z - .95 - u * 13 * speed); m.scale.setScalar((.5 + u * 2.1) * Math.min(1, (1 - u) * 3)); }); };
   return g;
 }

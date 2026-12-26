@@ -18,3 +18,9 @@ Trimmed clips from Freesound. Copy the CC BY lines into the video description.
 - `rewind`: Rewind 2 by LuKaiX (CC0), https://freesound.org/people/LuKaiX/sounds/539928/
 - `teeth`: Teeth chattering.wav by ChildProof_Food (CC0), https://freesound.org/people/ChildProof_Food/sounds/238258/
 - `chime`: Metal Windchime (Plain) - A MakeNoise Morphagene Reel by nlux (CC0), https://freesound.org/people/nlux/sounds/623686/
+- `steam`: Air (or steam) pressure release by brunoboselli (CC0), https://freesound.org/people/brunoboselli/sounds/457294/
+- `knock`: Coconuts hit together then fall onto a wood floor by JHo3000 (CC0), https://freesound.org/people/JHo3000/sounds/693517/
+- `meadow`: Summer Meadow by baryy (CC0), https://freesound.org/people/baryy/sounds/409143/
+- `pipe`: ANI Big Pipe Hit by ani_music (CC0), https://freesound.org/people/ani_music/sounds/244983/
+- `slab-thud`: Heavy Metal Thud on Ground by 7of9Designs (CC0), https://freesound.org/people/7of9Designs/sounds/640204/
+- `creak`: Creaking Metal - Slow by EagleStealthTeam (CC0), https://freesound.org/people/EagleStealthTeam/sounds/172411/

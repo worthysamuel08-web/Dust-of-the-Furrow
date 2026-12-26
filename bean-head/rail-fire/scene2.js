@@ -5,6 +5,7 @@ import { clamp, lerp, ease, ramp, toon, C, add, box, cyl, ball, bar, board, Acto
 import { makeStage, CAST, burn } from './stage.js';
 import { buildYard } from './yard.js';
 import { makeTrain } from './train.js';
+import { makeThermo } from './props.js';
 export const DUR = 7.5;
 const B = { cold: 2.55, hit: 2.85, crack: 3.2, rip: 3.6, apart: 3.9, now: 4.4, gap: 5.06, train: 5.5 };
 const WORDS = [['Last night,', 0], ['this rail', .76], ['was', 1.1], ['one long', 1.34], ['piece', 1.72], ['Then', 2.5], ['the cold', 2.68], ['came', 3.0], ['and', 3.32], ['ripped', 3.54], ['it apart!', 3.76], ['', 4.36], ['Now', 4.54], ['there\u2019s', 4.72], ['a gap', 5.02], ['and the', 5.46], ['morning', 5.74], ['train', 5.95], ['is coming!', 6.3], ['', 7.35]];
@@ -26,9 +27,7 @@ const sparks = Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, m = add
 // frost spikes that race up the rail
 const iceM = toon({ color: '#c9ecff', emissive: '#6fb8ff', emissiveIntensity: .25 }), ice = Array.from({ length: 120 }, (_, i) => { const s = i % 2 ? 1 : -1, z = 3.4 - i * .1, h = .1 + ((i * 37) % 11) * .017, m = add(D, new THREE.ConeGeometry(.026 + h * .1, h, 5), iceM, RAIL + s * (.1 + ((i * 13) % 7) * .012), .13 + h / 2, z, [((i * 7) % 5 - 2) * .14, 0, -s * .38]); m.castShadow = false; return { m, z }; });
 // joke thermometer
-const th = new THREE.Group(); th.position.set(1.86, 0, -.15); D.add(th); add(th, box(.1, 1.0, .1), C('#6b4630'), 0, .5, 0);
-board(th, X.sign(520, 1100, (c, w) => [['TOASTY', '#d9463a'], ['CHILLY', '#2f8f86'], ['BRRR', '#3b77c2'], ['NOPE', '#2d3046']].forEach(([s, k], i) => X.fit(c, s, w * .62, 190 + i * 235, w * .52, 120, k))), .84, 1.78, 0, 1.62, .06);
-add(th, cyl(.05, .05, 1.36, 14), C('#ffffff'), -.27, 1.66, .13); add(th, ball(.095), C('#e03a2f'), -.27, .94, .14); const merc = add(th, cyl(.034, .034, 1, 12), new THREE.MeshBasicMaterial({ color: '#ff3b2a' }), -.27, 1.5, .165); add(th, box(.95, .1, .22), C('#f3f7ff'), 0, 2.55, .06);
+const { th, merc } = makeThermo(D); th.position.set(1.86, 0, -.15);
 // moon, stars, glint, lantern, arrow
 const moon = add(D, ball(3.1, 28), new THREE.MeshBasicMaterial({ color: '#fff3cf', fog: false }), 9, 40, -90); moon.castShadow = false; const crater = [[-.9, .8, .6], [.9, -.3, .45], [-.2, -1.2, .5]].map(([x, y, s]) => { const m = add(moon, new THREE.CircleGeometry(s, 20), new THREE.MeshBasicMaterial({ color: '#ecd9a6', fog: false }), x, y, 3.05); return m; });
 const starM = new THREE.MeshBasicMaterial({ color: '#fff8dc', fog: false }), stars = Array.from({ length: 60 }, (_, i) => { const m = add(D, new THREE.OctahedronGeometry(.16 + (i % 4) * .07), starM, -34 + ((i * 47) % 71), 24 + ((i * 29) % 40), -95); m.castShadow = false; m.userData.skip = true; return m; });
