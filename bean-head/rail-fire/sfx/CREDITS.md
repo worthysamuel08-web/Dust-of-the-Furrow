@@ -30,3 +30,4 @@ Trimmed clips from Freesound. Copy the CC BY lines into the video description.
 - `stomp`: HeavyFootStompsInForest4.wav by GaryBran (CC0), https://freesound.org/people/GaryBran/sounds/75266/
 - `sizzle`: cig_extinguish.wav by the_semen_incident (CC0), https://freesound.org/people/the_semen_incident/sounds/155660/
 - `clank`: Shock.wav by ingudios (CC0), https://freesound.org/people/ingudios/sounds/116751/
+- `ice-cubes`: Ice Cubes Dropped in a Glass.aif by ftpalad (CC0), https://freesound.org/people/ftpalad/sounds/119917/

@@ -30,3 +30,9 @@ export function makeBendRail(p, x0, x1, split, z) {
   for (const [a, b] of [[x0, split], [split, x1]]) for (const [h, d, y, m] of [[.03, .17, .15, 0], [.13, .035, .21, 1], [.05, .09, .285, 0], [.008, .05, .313, 2]]) { const g = new THREE.BoxGeometry(b - a, h, d, 60, 1, 1); g.translate((a + b) / 2, y, z); const o = add(p, g, mats[m]); o.frustumCulled = false; parts.push({ o, src: g.attributes.position.array.slice(), left: a === x0 }); }
   return { mats, show: (v) => parts.forEach((q) => { q.o.visible = v; }), bend: (shape) => parts.forEach(({ o, src, left }) => { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const x = src[i * 3], [dx, dy, dz] = shape(x, left); a.setXYZ(i, x + dx, src[i * 3 + 1] + dy, src[i * 3 + 2] + dz); } a.needsUpdate = true; o.geometry.computeVertexNormals(); }) };
 }
+/** the sun, too cool for this */
+export function makeSun(farm) {
+const dark = C('#2d3046');
+const sunG = new THREE.Group(); farm.add(sunG); const sm = new THREE.MeshBasicMaterial({ color: '#ffd23a', fog: false }), rays = new THREE.Group(); sunG.add(rays); add(sunG, ball(.62, 28), sm); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, c = add(rays, new THREE.ConeGeometry(.13, i % 2 ? .3 : .42, 4), new THREE.MeshBasicMaterial({ color: '#ff9b21', fog: false }), Math.cos(a) * .86, Math.sin(a) * .86, 0, [0, 0, a - Math.PI / 2]); c.castShadow = false; } for (const s of [-1, 1]) add(sunG, box(.36, .22, .06), dark, s * .22, .1, .6); add(sunG, box(.95, .06, .05), dark, 0, .19, .6); add(sunG, new THREE.TorusGeometry(.17, .025, 8, 16, Math.PI), dark, 0, -.13, .6, [0, 0, Math.PI]); sunG.traverse((o) => { o.castShadow = false; });
+return { sunG, rays };
+}
