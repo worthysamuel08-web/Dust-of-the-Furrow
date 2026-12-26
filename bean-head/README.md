@@ -15,4 +15,4 @@ A separate look from the black-silhouette film: flat characters in an inked 3D w
 
 `rail-fire/scene1.js` holds the set, cast, camera keys and beats. Beats (`B`) and captions (`WORDS`) are word times measured from a temporary voice: re-measure them when the final voice is recorded.
 
-Scenes 2 and 3 use the same renderer: put `SCENE=2` or `SCENE=3` in front of the command, then `mix2.sh` or `mix3.sh` for the sound. `yard.js` is the shared set, `stage.js` the lights, sky, camera and captions, `train.js` the engine.
+Scenes 2 to 4 use the same renderer: put `SCENE=2` (or 3, 4) in front of the command, then `mix2.sh` (or 3, 4) for the sound. `farm.js` is the old track and handcar, `props.js` the shared props. `yard.js` is the shared set, `stage.js` the lights, sky, camera and captions, `train.js` the engine.

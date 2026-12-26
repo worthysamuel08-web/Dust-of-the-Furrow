@@ -24,3 +24,9 @@ Trimmed clips from Freesound. Copy the CC BY lines into the video description.
 - `pipe`: ANI Big Pipe Hit by ani_music (CC0), https://freesound.org/people/ani_music/sounds/244983/
 - `slab-thud`: Heavy Metal Thud on Ground by 7of9Designs (CC0), https://freesound.org/people/7of9Designs/sounds/640204/
 - `creak`: Creaking Metal - Slow by EagleStealthTeam (CC0), https://freesound.org/people/EagleStealthTeam/sounds/172411/
+- `punch`: PUNCH-BOXING-02.wav by newagesoup (CC0), https://freesound.org/people/newagesoup/sounds/348243/
+- `boing`: Cartoon_Spring_Bouncing 01.wav by Denis Chapon (CC0), https://freesound.org/people/Denis%20Chapon/sounds/109435/
+- `ratchet`: Rollercoaster ratchet.wav by esperar (CC0), https://freesound.org/people/esperar/sounds/171510/
+- `stomp`: HeavyFootStompsInForest4.wav by GaryBran (CC0), https://freesound.org/people/GaryBran/sounds/75266/
+- `sizzle`: cig_extinguish.wav by the_semen_incident (CC0), https://freesound.org/people/the_semen_incident/sounds/155660/
+- `clank`: Shock.wav by ingudios (CC0), https://freesound.org/people/ingudios/sounds/116751/

@@ -5,6 +5,7 @@ import { clamp, lerp, ease, ramp, toon, C, tm, add, box, cyl, ball, bar, board, 
 import { makeStage, CAST, burn } from './stage.js';
 import { buildYard } from './yard.js';
 import { makeTrain } from './train.js';
+import { buildFarm, rideCar, farmLife, hits } from './farm.js';
 import { makeThermo, level, makeArrow, pop } from './props.js';
 export const DUR = 11.9;
 const B = { drop: 1.2, thud: 1.42, man: 2.1, cold: 4.12, demo: 4.95, freeze: 5.62, bonk: 6.62, wipe: 7.22, wheels: 9.55 }, V = 4.2;
@@ -31,32 +32,10 @@ const squeeze = [makeArrow(D), makeArrow(D)], starM = new THREE.MeshBasicMateria
 // steam that rolls over the lens to change place without a cut
 const steam = Array.from({ length: 22 }, (_, i) => { const m = add(scene, ball(.2, 14), C(i % 3 ? '#f1ecfa' : '#dcd4ee')); m.castShadow = m.receiveShadow = false; return m; });
 
-// ---------------- the old track: golden fields, a gap at every joint (track runs along x)
-{ const S = new THREE.Group(); let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647, wheat = [C('#f2c04e'), C('#e0a33a'), C('#f7d06a')], red = C('#c8463a'), cream = C('#fff6e2');
-  const g = new THREE.PlaneGeometry(160, 120); g.rotateX(-Math.PI / 2); add(S, g, C('#e8b659'), 0, -.02, -35); add(S, box(80, .06, 3), tm(X.cobbles(4), 50, 2), 0, 0, 0);
-  for (let i = -52; i < 52; i++) add(S, box(.3, .13, 2.5, 1.2), wood, i * .5 + (r() - .5) * .06, .07, 0, [0, (r() - .5) * .06, 0]);
-  for (const z of [-.72, .72]) for (let k = -17; k < 17; k++) { const x = k * 1.5, L = 1.36, tilt = [0, 0, (r() - .5) * .012]; add(S, box(L, .03, .17), steel, x, .15, z, tilt); add(S, box(L, .13, .035), rust, x, .21, z, tilt); add(S, box(L, .05, .09), steel, x, .285, z, tilt); add(S, box(L, .008, .05), shine, x, .313, z, tilt); for (const s of [-1, 1]) for (const d of [.1, .22]) add(S, cyl(.022, .022, .05, 8), gold, x + s * (L / 2 - d), .215, z + .03, [Math.PI / 2, 0, 0]); }
-  for (let i = 0; i < 900; i++) { const x = -22 + r() * 46, z = -3.4 - r() * 13, h = .5 + r() * .45; add(S, new THREE.ConeGeometry(.07, h, 5), wheat[i % 3], x, h / 2, z, [(r() - .5) * .3, 0, (r() - .5) * .3]); }
-  for (let i = 0; i < 70; i++) { const h = .2 + r() * .25; add(S, new THREE.ConeGeometry(.05, h, 5), wheat[i % 3], -10 + r() * 24, h / 2, 1.75 + r() * .8, [0, 0, (r() - .5) * .4]); }
-  for (let i = -9; i < 11; i++) { add(S, box(.13, 1.05, .13), cream, i * 2, .52, -2.5); for (const y of [.45, .85]) add(S, box(2, .11, .05), cream, i * 2 + 1, y, -2.45); }
-  const barn = (x, z, s, c) => { const b = new THREE.Group(); b.position.set(x, 0, z); b.scale.setScalar(s); b.rotation.y = -.35; S.add(b); add(b, box(4, 2.6, 4.4), c, 0, 1.3, 0); { const q = new THREE.Shape(); q.moveTo(-2, 0); q.lineTo(2, 0); q.lineTo(0, 1.5); add(b, new THREE.ExtrudeGeometry(q, { depth: 4.4, bevelEnabled: false }), c, 0, 2.58, -2.2); } for (const q of [-1, 1]) add(b, box(2.8, .16, 4.8), dark, q * 1.1, 3.38, 0, [0, 0, -q * .643]); add(b, box(1.5, 1.8, .08), cream, 0, .9, 2.22); for (const q of [-1, 1]) bar(b, [-.7, .05, 2.29], [.7, 1.75, 2.29], .05, c); bar(b, [.7, .05, 2.29], [-.7, 1.75, 2.29], .05, c); };
-  barn(10, -11, 1, red); barn(-7, -13, .9, C('#3b77c2')); barn(19, -7, .8, red); for (const [x, z, a, h, c] of [[14, -34, 18, 7, '#d98b3a'], [-12, -38, 20, 9, '#c9763a'], [34, -20, 14, 6, '#cf8040'], [40, 0, 12, 4, '#d98b3a']]) add(S, ball(1, 26), C(c), x, -.5, z).scale.set(a, h, 9);
-  for (const [x, z] of [[4, -9], [-3, -8.5], [14, -9], [-11, -9], [22, -4]]) { add(S, cyl(.16, .24, 1.8, 8), wood, x, .9, z); for (const [a, b, c, s] of [[0, 2.5, 0, 1], [-.7, 2.1, .2, .7], [.7, 2.2, .1, .75]]) add(S, ball(s, 14), C('#e8693a'), x + a, b, z + c); }
-  [[.75, 'GAP'], [2.25, 'GAP'], [3.75, 'ALSO GAP'], [5.25, 'GAP AGAIN'], [-.75, 'YEP, GAP'], [-2.25, 'STILL GAP'], [-3.75, 'OUCH'], [-5.25, 'MY EGGS'], [-6.75, 'SORRY']].forEach(([x, s], i) => { add(S, box(.07, .9, .07), wood, x, .45, -1.42); board(S, X.sign(620, 260, (c, w, h) => X.fit(c, s, w / 2, h / 2 + 6, w * .84, 150, i % 2 ? '#2f7f78' : '#d9463a')), .86, .36, x, .98, -1.36, [0, i > 3 ? -.25 : -.75, (i % 2 ? 1 : -1) * .05]); });
-  old.add(bake(S)); }
-const gapArrows = [.75, 2.25, 3.75, 5.25].map(() => makeArrow(old));
-const mill = new THREE.Group(); old.add(mill); mill.position.set(4.5, 0, -14); add(mill, cyl(.5, 1.1, 5.5, 8), C('#fff6e2'), 0, 2.75, 0); add(mill, new THREE.ConeGeometry(.75, 1, 8), C('#c8463a'), 0, 5.9, 0); const sails = new THREE.Group(); sails.position.set(0, 5.3, .8); mill.add(sails); for (let i = 0; i < 4; i++) { const p = new THREE.Group(); p.rotation.z = i * Math.PI / 2; sails.add(p); add(p, box(.55, 2.3, .06), C('#e0a33a'), .2, 1.4, 0); }
-const birds = [0, 1, 2].map(() => { const g = new THREE.Group(); old.add(g); add(g, ball(.1), dark).scale.x = 1.6; const w = [-1, 1].map((s) => { const p = new THREE.Group(); g.add(p); add(p, box(.14, .02, .34), dark, 0, 0, s * .17); p.userData.s = s; return p; }); return { g, w }; });
-// handcar
-const car = new THREE.Group(); old.add(car); add(car, box(2.3, .14, 1.55, .9), wood, 0, .74, 0); add(car, box(2.36, .1, .08), C('#c8463a'), 0, .74, .8); add(car, box(.12, .95, .12), C('#c8463a'), 0, 1.25, -.1); const beam = new THREE.Group(); beam.position.set(0, 1.74, -.1); car.add(beam); add(beam, box(1.25, .08, .08), C('#c8463a')); for (const s of [-1, 1]) add(beam, cyl(.035, .035, .5, 10), gold, s * .6, .02, 0, [Math.PI / 2, 0, 0]);
-const wheels = [-.55, .55].flatMap((x) => [-.72, .72].map((z) => { const w = new THREE.Group(); w.position.set(x, .6, z); car.add(w); add(w, cyl(.28, .28, .1, 26), C('#c8463a'), 0, 0, 0, [Math.PI / 2, 0, 0]); add(w, cyl(.33, .33, .03, 26), dark, 0, 0, -.05, [Math.PI / 2, 0, 0]); add(w, cyl(.07, .07, .16, 12), gold, 0, 0, 0, [Math.PI / 2, 0, 0]); for (let i = 0; i < 3; i++) add(w, box(.48, .045, .03), C('#fff6e2'), 0, 0, .055, [0, 0, i * Math.PI / 3]); return w; }));
-const crate = new THREE.Group(); car.add(crate); add(crate, box(.74, .36, .4), C('#d9a25a'), 0, 0, 0); board(crate, X.sign(620, 280, (c, w, h) => { X.fit(c, 'EGGS', w / 2, 100, w * .6, 130, '#d9463a'); X.fit(c, 'DO NOT SHAKE', w / 2, 212, w * .84, 80, '#2d3046'); }), .68, .3, 0, 0, .2);
-const eggs = Array.from({ length: 7 }, (_, i) => { const m = add(car, ball(.085, 14), C(i % 2 ? '#fff6e2' : '#f7dcb8')); m.scale.y = 1.3; return m; }), clack = Array.from({ length: 24 }, (_, i) => { const m = add(old, box(.035, .035, .035), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffd24a' : '#ff8a2a' })); m.castShadow = false; return m; });
+const F = buildFarm(old), { gapArrows } = F;
 
 const man = new Actor(yard, CAST.man), boss = new Actor(yard, CAST.boss), ex1 = new Actor(yard, CAST.ex1), ex2 = new Actor(yard, CAST.ex2);
-const gramp = new Actor(old, { outfit: 'overalls', top: '#c8463a', pants: '#3d6bb3', hat: 'straw', beard: '#e9e4f0' }), toff = new Actor(old, { outfit: 'suit', top: '#2f8f86', shirt: '#fff6e2', tie: '#d9463a', hat: 'tophat', hatCol: '#3a3560', moustache: '#e9e4f0' });
 const q2 = (v) => Math.round(v * 60) / 60, blink = (t, o = 0) => ((t + o) % 2.3) < .11, mix = (a, b, t) => ({ a, b, t: q2(clamp(t)) }), M4 = new THREE.Matrix4(), v3 = new THREE.Vector3(), hot = new THREE.Color('#ff9a5a'), icy = new THREE.Color('#7fb4ff');
-const hits = (x) => { const u = (((.75 - x) % 1.5) + 1.5) % 1.5; return u / V; }; // seconds since this wheel last crossed a gap
 
 window.DUR = DUR;
 window.renderAt = (t) => {
@@ -89,12 +68,8 @@ window.renderAt = (t) => {
     Y.chim.forEach((c) => { const u = (t * .22 + c.ph) % 1; c.m.position.set(-3.7 - u * 1.4, 6 + u * 3, -7.8); c.m.scale.setScalar((.4 + u) * Math.min(1, (1 - u) * 3)); }); Y.bird.position.set(-3 + t * .7, 4.5 + .25 * Math.sin(t * 2), -6); Y.wings.forEach((g) => { g.rotation.x = g.userData.s * .8 * Math.sin(t * 17); });
   } else {
     const T = [7.92, 8.3, 8.62, 8.86], gx = [.75, 2.25, 3.75, 5.25]; gapArrows.forEach((a, i) => { const k = pop(t, T[i]) * (1 - ramp(t, 9.35, 9.5)); a.visible = k > .02; a.scale.setScalar(Math.max(.01, k)); a.position.set(gx[i], .42 + .07 * Math.abs(Math.sin((t - T[i]) * 9)), .72); a.rotation.y = t * 3; });
-    const h1 = hits(cx - .55), h2 = hits(cx + .55), k1 = Math.exp(-h1 * 13), k2 = Math.exp(-h2 * 13), near = 1; car.position.set(cx, .035 * (k1 + k2) * near, 0); car.rotation.z = .05 * (k2 * Math.cos(h2 * 34) - k1 * Math.cos(h1 * 34)); wheels.forEach((w, i) => { w.rotation.z = -cx / .28; const h = i < 2 ? h1 : h2; w.position.y = .6 - .05 * Math.exp(-h * 40) + .02 * Math.exp(-h * 12); });
-    const pump = Math.sin(t * 10.5); beam.rotation.z = .3 * pump; const hop = (k) => .1 * k; crate.position.set(0, 1.0 + .07 * (k1 + k2), .52); crate.rotation.z = .08 * (k1 - k2);
-    eggs.forEach((e, i) => { const p = ((t * 2.8 + i * .37) % 1), a = .22 + (i % 3) * .16; e.position.set(-.27 + i * .09, 1.22 + a * 4 * p * (1 - p), .46 + (i % 2) * .1); e.rotation.z = t * (4 + i) * (i % 2 ? 1 : -1); });
-    [[gramp, -1, k1], [toff, 1, k2]].forEach(([a, s, k]) => { const hi = -s * pump * .5 + .5; a.set({ expr: s < 0 ? (t < 10.9 ? 'laugh' : 'grin') : t < 10.6 ? 'stern' : 'shock', look: -s * .5, L: s > 0 ? mix('point', 'up', .15 + .5 * (1 - hi)) : 'hip', R: s < 0 ? mix('point', 'up', .15 + .5 * (1 - hi)) : 'up', headTilt: q2(s * 9 * k * Math.cos(t * 30)), squash: q2(.06 * k) }, cx + s * .78, .82 + hop(k) + car.position.y, -.12, camera, s * .05 * k, .84); });
-    clack.forEach((m, i) => { const s = i % 2 ? .55 : -.55, h = s < 0 ? h1 : h2, u = h / .3, gxx = cx + s + h * V, a = i * 1.7; m.visible = u < 1; m.position.set(gxx + Math.cos(a) * h * 1.6, .34 + h * (1.6 + (i % 4) * .4) - 5 * h * h, .8 + Math.abs(Math.sin(a)) * h * 1.2); m.rotation.set(t * 9 + i, t * 7, 0); m.scale.setScalar(Math.max(.01, 1.1 - u)); });
-    sails.rotation.z = t * .9; birds.forEach(({ g, w }, i) => { g.position.set(9 - t * .5 + i * .8, 4.2 + i * .35 + .15 * Math.sin(t * 2 + i), -7); g.rotation.y = Math.PI; w.forEach((p) => { p.rotation.x = p.userData.s * .8 * Math.sin(t * 14 + i); }); });
+    rideCar(F, t, cx, camera);
+    farmLife(F, t);
   }
   // steam wipe
   const wv = t < B.wipe ? ramp(t, B.wipe - .3, B.wipe - .02) : 1 - ramp(t, B.wipe + .03, B.wipe + .36); steam.forEach((m, i) => { const d = clamp(wv * 1.5 - (i % 6) * .1); m.visible = d > .01; if (!m.visible) return; const col = i % 4, row = Math.floor(i / 4); v3.set((col - 1.5) * .13 + (row % 2) * .06, (row - 2.5) * .17 + (1 - wv) * (A ? -.35 : .35), -1); m.position.copy(v3).applyQuaternion(camera.quaternion).add(camera.position); m.scale.setScalar(Math.max(.01, d * .85)); });

@@ -5,7 +5,7 @@ import { clamp, lerp, ease, ramp, toon, C, add, box, cyl, ball, bar, board, Acto
 import { makeStage, CAST, burn } from './stage.js';
 import { buildYard } from './yard.js';
 import { makeTrain } from './train.js';
-import { makeThermo } from './props.js';
+import { makeThermo, makeSplitRail } from './props.js';
 export const DUR = 7.5;
 const B = { cold: 2.55, hit: 2.85, crack: 3.2, rip: 3.6, apart: 3.9, now: 4.4, gap: 5.06, train: 5.5 };
 const WORDS = [['Last night,', 0], ['this rail', .76], ['was', 1.1], ['one long', 1.34], ['piece', 1.72], ['Then', 2.5], ['the cold', 2.68], ['came', 3.0], ['and', 3.32], ['ripped', 3.54], ['it apart!', 3.76], ['', 4.36], ['Now', 4.54], ['there\u2019s', 4.72], ['a gap', 5.02], ['and the', 5.46], ['morning', 5.74], ['train', 5.95], ['is coming!', 6.3], ['', 7.35]];
@@ -18,9 +18,7 @@ const { scene, camera, sun, setNight, fly, finish } = await makeStage();
 const Y = buildYard(scene, { leftRail: [] }), { D } = Y, dark = C('#2d3046'), base = D.getObjectByName('baseRope');
 [Y.can, Y.bucket, Y.match, Y.stream, Y.handRope, ...Y.drops, ...Y.bangs].forEach((o) => { o.visible = false; });
 Y.swap(Y.layRope, Y.ropeGeo(Array.from({ length: 11 }, (_, i) => Y.ropeAt(lerp(.28, Y.Z0, i / 10))), .03, 40));
-// the near rail in two halves that meet without a seam at z = .96
-const RAIL = .38, CUT = .96, railM = toon({ color: '#8793ab' }), footM = toon({ color: '#9a5a3c' }), topM = toon({ color: '#eef4ff' });
-const halves = [[6 - CUT, 1], [80 + CUT, -1]].map(([L, s]) => { const g = new THREE.Group(); D.add(g); const z = s * L / 2; add(g, box(.17, .03, L), railM, 0, .15, z); add(g, box(.035, .13, L), footM, 0, .21, z); add(g, box(.09, .05, L), railM, 0, .285, z); add(g, box(.05, .008, L), topM, 0, .313, z); const face = add(g, box(.075, .14, .012), toon({ color: '#ff8a4a', emissive: '#ff5a1a', emissiveIntensity: .7 }), 0, .235, s * .002); face.scale.y = 1.05; g.userData = { s, face }; return g; });
+const { RAIL, CUT, railM, footM, topM, halves } = makeSplitRail(D);
 // hairline cracks that spread before it lets go
 const cracks = [[0, .32, 0], [.03, .3, .05], [-.03, .27, .09], [.02, .24, .13]].map(([dz], i) => { const p = [[RAIL + .047, .312, CUT + dz], [RAIL + .049, .285, CUT + dz + .03], [RAIL + .049, .262, CUT + dz - .02], [RAIL + .022, .235, CUT + dz + .025], [RAIL + .022, .2, CUT + dz - .015], [RAIL + .05, .165, CUT + dz + .02]].slice(0, i ? 3 + i : 6), g = new THREE.Group(); D.add(g); for (let k = 1; k < p.length; k++) bar(g, p[k - 1], p[k], .0055, dark); bar(g, [RAIL - .03, .319, CUT + dz - .02], p[0], .0055, dark); return g; });
 const sparks = Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, m = add(D, i % 2 ? new THREE.OctahedronGeometry(.02 + (i % 3) * .008) : box(.014, .014, .05), i % 2 ? toon({ color: '#c9ecff', emissive: '#7fc8ff', emissiveIntensity: .4 }) : new THREE.MeshBasicMaterial({ color: '#ffd24a' })); m.castShadow = false; return { m, vx: Math.cos(a) * (.5 + (i % 5) * .22), vy: 1.2 + (i % 7) * .28, vz: Math.sin(a) * (.5 + (i % 4) * .2) }; });
