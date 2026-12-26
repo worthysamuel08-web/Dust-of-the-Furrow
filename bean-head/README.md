@@ -7,3 +7,10 @@ A separate look from the black-silhouette film: flat characters in an inked 3D w
 - `vendor/rick.js`: the characters, copied **unmodified** from the Ricks Clips Style Kit (MIT, see `vendor/LICENSE`). Do not redraw them; choose outfits, faces and poses through its options.
 - `scene.js`: the set, lights, camera and cast. `textures.js`: painted textures. `post.js`: ink lines, then blur.
 - Needs `npm install` and Playwright with Chromium.
+
+## Rail Fire, Scene 1 (animated)
+
+    node bean-head/rail-fire/render.mjs <frames folder> 540 24 0/1     # preview frames; use 1080 for full size
+    node bean-head/rail-fire/render.mjs <folder> 540 24 1.2,5.6,8.5    # single moments, in seconds
+
+`rail-fire/scene1.js` holds the set, cast, camera keys and beats. Beats (`B`) and captions (`WORDS`) are word times measured from a temporary voice: re-measure them when the final voice is recorded.
