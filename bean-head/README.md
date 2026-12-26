@@ -18,4 +18,4 @@ A separate look from the black-silhouette film: flat characters in an inked 3D w
 Scenes 2 to 5 use the same renderer: put `SCENE=2` (or 3, 4, 5) in front of the command, then `mix2.sh` (or 3, 4, 5) for the sound. `farm.js` is the old track and handcar, `props.js` the shared props. `yard.js` is the shared set, `stage.js` the lights, sky, camera and captions, `train.js` the engine.
 
 ## The finished film
-`python clock.py` (needs numpy) fits every scene to the final voices and writes `clock.json`. Then, from the repo root, `node bean-head/rail-fire/film.mjs <outDir> 1080 30` renders the whole film, and `python bean-head/rail-fire/mix-film.py <out.wav>` makes the sound with every effect moved to film time.
+`python clock.py` (needs numpy) fits every scene to the final voices and writes `clock.json`. Then, from the repo root, `node bean-head/rail-fire/film.mjs <outDir> 1080 30` renders the whole film, and `python bean-head/rail-fire/mix-film.py <out.wav>` makes the sound with every effect moved to film time. `python bean-head/rail-fire/assemble.py <outDir> <out.wav> <film.mp4>` joins them.

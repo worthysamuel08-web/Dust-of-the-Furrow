@@ -14,7 +14,7 @@ for s, rows in R.items():
         if l > 1.8: l = film(s, min(d + l, C[s]["t"][-1])) - x + .12  # beds follow the clock and overlap the next scene slightly
         fo = min(.12, l / 3); a += ["-stream_loop", "-1"] if l > 5 else []; a += ["-i", f"sfx/{n}.mp3"]
         f += f"[{i}]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{l:.3f},volume={v},afade=t=in:d={fi},afade=t=out:st={l - fo:.3f}:d={fo:.3f},adelay={x * 1000:.0f}:all=1[x{i}];"; m += f"[x{i}]"; i += 1
-G = f + f"{m}amix=inputs={i - 1}:normalize=0[fx0];[0]aformat=sample_rates=48000:channel_layouts=stereo,apad=pad_dur=1,asplit=2[v][k];[fx0][k]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=180[fx];[v][fx]amix=inputs=2:duration=longest:normalize=0,atrim=0:{E},afade=t=out:st={E - .06}:d=0.06"
+G = f + f"{m}amix=inputs={i - 1}:normalize=0[fx0];[0]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.5:enable='between(t,37.16,37.72)',apad=pad_dur=1,asplit=2[v][k];[fx0][k]sidechaincompress=threshold=0.025:ratio=5:attack=8:release=160[fx];[v][fx]amix=inputs=2:duration=longest:normalize=0,atrim=0:{E},afade=t=out:st={E - .06}:d=0.06"
 raw = subprocess.run(["ffmpeg", "-hide_banner", "-y", *a, "-filter_complex", G + ",loudnorm=I=-14:TP=-1.5:print_format=json[o]", "-map", "[o]", "-f", "null", "-"], capture_output=True, text=True); assert raw.returncode == 0, raw.stderr[-2000:]
 q = json.loads(raw.stderr[raw.stderr.rindex("{"):raw.stderr.rindex("}") + 1])
 subprocess.run(["ffmpeg", "-v", "error", "-y", *a, "-filter_complex", G + f",loudnorm=I=-14:TP=-1.5:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']},aresample=48000[o]", "-map", "[o]", out], check=True); print(i - 1, "effects")

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # bean-head/rail-fire/mix3.sh <out.wav>   Scene 3: voice on top, effects on the beats of scene3.js. Row = file, volume, start (ms), fade-in (s), length (s)
 set -euo pipefail; out=$(realpath -m "$1"); cd "$(dirname "$0")"
-rows=("wind 0.25 0 0.05 7.1" "campfire 0.1 0 0.1 5" "steam 0.35 0 0.02 1.4" "slab-thud 0.42 1400 0.005 0.4" "swoosh 0.4 1950 0.03 0.5" "swoosh 0.4 4020 0.03 0.4" "ice-crackle 1.1 5560 0.1 1.05" "creak 0.8 5700 0.1 0.95" "knock 1.5 6610 0.005 0.16" "steam 0.4 6980 0.12 0.75" "meadow 3.2 7250 0.3 4.6")
+rows=("wind 0.25 0 0.05 7.1" "campfire 0.1 0 0.1 5" "steam 0.35 0 0.02 1.4" "slab-thud 0.32 1400 0.005 0.4" "swoosh 0.25 1950 0.03 0.5" "swoosh 0.4 4020 0.03 0.4" "ice-crackle 1.1 5560 0.1 1.05" "creak 0.8 5700 0.1 0.95" "knock 1.5 6610 0.005 0.16" "steam 0.4 6980 0.12 0.75" "meadow 3.2 7250 0.3 4.6")
 # a knock each time an axle crosses a gap: the car moves 4.2 m/s, gaps are 1.5 m apart, axles sit 0.55 m either side of its centre
 for n in $(seq -2 5); do for base in 9928.6 9833.3; do rows+=("$(awk -v b=$base -v n=$n 'BEGIN{t=b+n*357.143; v=(t<9500)?0.35:(t>10700?1.25:0.85); printf "knock %.2f %d 0.002 0.12", v, t}')" "$(awk -v b=$base -v n=$n 'BEGIN{t=b+n*357.143; printf "pipe %.2f %d 0.002 0.14", (t<9500)?0.04:0.1, t}')"); done; done
 in=(-i temp-voice3.mp3); f=""; m=""; i=1
