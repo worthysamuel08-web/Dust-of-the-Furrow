@@ -5,3 +5,4 @@ Script is the owner's, word for word. Cars: Leo's forest-green racer with brass,
 - Sounds: `brush`, `crickets`, `laugh` were made for this film. `swoosh` and `can-drop` are CC0. `pour`: Water, Pouring, A.wav by InspectorJ (CC BY 4.0), https://freesound.org/people/InspectorJ/sounds/421184/ (credit in the video description).
 - Scene 2: `scene2.js` with `track.js` (the race ground, shared by Scenes 2-5), sound `mix2.sh`. `crowd`, `glass-tap`, `coin`, `shine`, `clap` were made for this film.
 - `birds`: estate SpringEvening NL SHORT 02 130518_01.wav by klankbeeld (CC BY 4.0), https://freesound.org/people/klankbeeld/sounds/189324/
+- Scene 3: `scene3.js` with `race.js` (slow-motion clock, gravel, dust, rock, glass cracks, motion blur; shared by Scenes 3-5), sound `mix3.sh`. `engine`, `gravel`, `slowdown`, `slow-hum`, `stone-kick`, `glass-hit`, `glass-ticks` were made for this film.
