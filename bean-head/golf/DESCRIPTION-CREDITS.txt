@@ -1,0 +1,7 @@
+Credits
+Car: "Car Concept" by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0, from the Khronos glTF Sample Assets (plate artwork removed, glass simplified)
+Sounds (CC BY 4.0, trimmed, via freesound.org):
+- "27 coins.wav" by FreqMan
+- "estate SpringEvening NL SHORT 02 130518_01.wav" by klankbeeld
+- "Wind_blowing_gusting_through_french_castle_tower.wav" by Astounded
+https://creativecommons.org/licenses/by/4.0/
