@@ -1,0 +1,10 @@
+import * as THREE from 'three';
+import { HDRLoader } from '/node_modules/three/examples/jsm/loaders/HDRLoader.js';
+import { PH, pbr } from '../golf/real.js';
+import { makeCar } from './car.js';
+const W = +(new URLSearchParams(location.search).get('w') || 540), H = W * 16 / 9, r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), preserveDrawingBuffer: true, antialias: true }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
+const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, .05, 60), e = await new HDRLoader().loadAsync(PH + 'small_workshop_1k.hdr'); e.mapping = THREE.EquirectangularReflectionMapping; s.environment = e; s.background = new THREE.Color('#555');
+const L = new THREE.DirectionalLight('#fff0d8', 3); L.position.set(3, 6, 4); L.castShadow = true; L.shadow.mapSize.set(2048, 2048); s.add(L); const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), pbr('#777', .8)); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f);
+const { car } = await makeCar(window.CAROPT); s.add(car);
+const C = [[[4, 1.7, 3.2], [-.2, .7, 0]], [[-.5, 1.4, 5], [-.3, .7, 0]], [[-1.0, 1.4, -5], [-.3, .7, 0]], [[2.0, 2.0, .8], [-.3, 1.05, 0]], [[-2.6, 2.3, 1.6], [-.4, .95, 0]], [[3.6, .9, 0], [0, .8, 0]]];
+window.DUR = 6; window.renderAt = (t) => { const [p, q] = C[Math.min(5, Math.floor(t))]; cam.position.set(...p); cam.lookAt(...q); r.render(s, cam); return document.getElementById('c').toDataURL('image/jpeg', .92); }; window.ready = true;

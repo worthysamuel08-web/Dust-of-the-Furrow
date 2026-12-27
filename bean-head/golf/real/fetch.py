@@ -1,4 +1,4 @@
-"""Download the scanned models, materials and skies used by the realistic golf scenes (Poly Haven, CC0; the car is CC BY 4.0, see CREDITS.md) into real/ph/. Skips files already there."""
+"""Download the scanned models, materials and skies used by the realistic scenes (Poly Haven, CC0; the car is CC BY 4.0, see CREDITS.md) into real/ph/. Skips files already there."""
 import json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ph')
@@ -7,8 +7,11 @@ MODELS = {  # models and materials, with texture size
     'fancy_picture_frame_01': '1k', 'Chandelier_01': '1k', 'GothicCabinet_01': '1k', 'brass_goblets': '1k', 'brass_vase_01': '1k', 'ArmChair_01': '1k', 'steel_frame_shelves_01': '1k', 'cardboard_box_01': '1k', 'garden_gloves_01': '1k', 'mounted_fluorescent_lights': '1k', 'plastic_crate_01': '1k', 'metal_trash_can': '1k',
     'herringbone_parquet': '2k', 'dark_paneled_wood': '2k', 'velour_velvet': '1k', 'worn_plaster_wall': '2k', 'wood_floor_worn': '2k', 'brown_planks_09': '1k', 'natural_walnut_veneer': '1k',
     'island_tree_01': '1k', 'tree_small_02': '1k', 'shrub_03': '1k',
-    'red_brick_03': '1k', 'grey_roof_tiles_02': '1k', 'rough_pine_door': '1k'}
-SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k'}
+    'red_brick_03': '1k', 'grey_roof_tiles_02': '1k', 'rough_pine_door': '1k',
+    # the windshield film (../../racer)
+    'caged_hanging_light': '1k', 'hanging_industrial_lamp': '1k', 'vintage_oil_lamp': '1k', 'metal_tool_chest': '1k', 'wooden_table_02': '1k', 'bench_vice_01': '1k', 'old_tyre': '1k', 'rusted_wheel_rim_01': '1k', 'oil_tin': '1k', 'metal_jerrycan': '1k', 'wooden_bucket_01': '2k', 'small_oil_can_01': '1k', 'can_rusted': '1k', 'wooden_crate_01': '1k', 'wooden_ladder_02': '1k', 'Barrel_01': '1k', 'adjustable_wrench': '1k',
+    'concrete_floor_worn_001': '2k', 'gravel_road': '2k', 'worn_brick_wall': '2k', 'worn_corrugated_iron': '1k', 'wood_planks_dirt': '1k', 'metal_plate_02': '1k'}
+SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k'}
 def get(url, path=None):
     if path:
         if os.path.exists(path): return

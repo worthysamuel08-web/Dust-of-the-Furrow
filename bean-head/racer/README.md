@@ -1,0 +1,5 @@
+# The windshield film ("The 'Dirty' Windshield That Saved a Racer's Life")
+Script is the owner's, word for word. Cars: Leo's forest-green racer with brass, the rival's crimson one with chrome (`car.js`, built from scratch); a modern car appears only in the last 3 seconds of Scene 5.
+- `scene1.js` with `garage.js`, `glue.js`, `cast.js`; `scene99.js` shows the car on its own. Props come from `../golf/real/fetch.py` (Poly Haven, CC0).
+- Preview: `FILM=racer SCENE=1 node bean-head/rail-fire/render.mjs <frames> 540 24 0/3`, sound: `mix1.sh <out.wav>`. `temp-voice1.mp3` is a stand-in for the final voice.
+- Sounds: `brush`, `crickets`, `laugh` were made for this film. `swoosh` and `can-drop` are CC0. `pour`: Water, Pouring, A.wav by InspectorJ (CC BY 4.0), https://freesound.org/people/InspectorJ/sounds/421184/ (credit in the video description).

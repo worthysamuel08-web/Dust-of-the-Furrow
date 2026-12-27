@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { HDRLoader } from '/node_modules/three/examples/jsm/loaders/HDRLoader.js';
 import { GLTFLoader } from '/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import { clamp, lerp, ease } from '../lib.js';
-export const PH = './real/ph/';
+export const PH = '/bean-head/golf/real/ph/';
 let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 export const load = async (n) => { const g = (await new GLTFLoader().loadAsync(`${PH}${n}/${n}.gltf`)).scene; g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = 8; } }); return g; };
 /** keyed camera flight: [arrive, position, look, roll, 0] */
