@@ -20,7 +20,7 @@ const car = (await new GLTFLoader().loadAsync(PH + 'car/CarConcept.glb')).scene,
 const rich = new Actor(scene, GOLFCAST.rich), man = new Actor(scene, GOLFCAST.man);
 for (const a of [rich, man]) { a.m.material.toneMapped = false; a.b.material.toneMapped = false; }
 const club = new THREE.Group(); { const k = makeIron(pbr('#d4d8dd', .22, 1), pbr('#17181b', .8)); k.rotation.z = Math.PI; k.position.y = 1.0; club.add(k); club.scale.setScalar(1.08); scene.add(club); }
-const chrome = new THREE.MeshBasicMaterial({ envMap: env, color: '#e8ecf2' }), mb = mesh(scene, new THREE.SphereGeometry(.13, 72, 48), chrome), tee = mesh(scene, new THREE.CylinderGeometry(.045, .012, .15, 20), pbr('#e8dcc0', .6)), pal = mesh(scene, dentBall(8, .11), ballMat(true));
+const chrome = new THREE.MeshBasicMaterial({ envMap: env, color: '#e8ecf2' }), mb = mesh(scene, new THREE.SphereGeometry(.13, 72, 48), chrome), tee = mesh(scene, new THREE.CylinderGeometry(.045, .012, .15, 20), pbr('#e8dcc0', .6)), pal = mesh(scene, dentBall(79, .11), ballMat(true));
 const P0 = new THREE.Vector3(.2, .3, .35), P1 = new THREE.Vector3(1.9, 9.6, -31.6);
 /** where the ball is at time t */
 const path = (t, v = new THREE.Vector3()) => { if (t < B.hit) return v.copy(P0); const u = clamp((t - B.hit) / (B.apex - B.hit)), e = 1 - (1 - u) ** 1.9, k = Math.max(0, t - B.drop) / (B.land - B.drop); v.set(lerp(P0.x, P1.x, e), lerp(P0.y, P1.y, Math.sin(e * Math.PI / 2)), lerp(P0.z, P1.z, e)); if (u >= 1) v.y += .09 * Math.sin((t - B.apex) * 9) * (t < B.drop); if (k > 0) v.y = lerp(P1.y, .16, Math.min(1, k * k)) + (k > 1 ? Math.abs(Math.sin((t - B.land) * 13)) * .2 * Math.exp(-(t - B.land) * 7) : 0); return v; };
