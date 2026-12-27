@@ -1,0 +1,62 @@
+// Scene 3: the bet, the perfect swing, and a ball that gives up. Beats are word times from temp-voice3.mp3.
+import * as THREE from 'three';
+import * as X from '../textures.js';
+import { clamp, lerp, ease, ramp, toon, C, add, box, cyl, ball, bar, Actor, hand, flap } from '../lib.js';
+import { makeStage } from '../rail-fire/stage.js';
+import { GOLFCAST, dentGeo } from './course.js';
+import { buildFairway, makeClub, mirrorEnv, textSign } from './fairway.js';
+export const DUR = 9.7;
+const B = { slap: 1.2, lose: 2.92, get: 3.7, sign: 4.06, back: 4.8, hit: 5.72, apex: 7.5, quit: 7.62, drop: 8.38, land: 8.86 };
+const WORDS = [['Longest', .02], ['shot', .4], ['wins', .82], ['my car', 1.14], ['says', 1.9], ['the rich', 2.08], ['man', 2.38], ['Lose', 2.94], ['and I get', 3.44], ['your', 3.9], ['house', 4.08], ['He swings', 4.72], ['first', 5.0], ['A perfect', 5.94], ['hit!', 6.24], ['Then', 7.05], ['his ball', 7.2], ['gives up', 7.58], ['and', 8.16], ['drops', 8.42], ['', 9.3]];
+const K = [
+  [0, [-.5, 1.12, 3.1], [-.95, 1.22, -.4], 3, 3.0], [1.05, [-.75, 1.2, 3.5], [-1.08, 1.12, -.5], -1, 3.5], [1.85, [-.8, 1.22, 3.35], [-1.08, 1.14, -.5], .4, 3.4], [2.3, [.16, 1.42, 4.55], [-.02, 1.2, 0], -1.4, 4.4], [2.85, [.12, 1.4, 4.35], [0, 1.22, 0], .4, 4.2],
+  [3.35, [.9, 1.3, 3.8], [1.2, 1.2, -.5], 2.2, 3.7], [4.0, [1.0, 1.26, 3.95], [1.35, 1.14, -.8], -.4, 4.0], [4.6, [1.05, 1.28, 3.7], [1.38, 1.15, -.8], -1, 3.8], [5.05, [.2, .74, 4.3], [-.12, 1.2, 0], 3, 4.1], [5.6, [.26, .64, 4.0], [-.08, 1.18, 0], .6, 3.6], [9.7, [.5, .8, 3.6], [.1, 1.3, 0], 0, 3.6]];
+const { scene, camera, setNight, fly, finish } = await makeStage(); setNight(0); scene.fog.near = 28; scene.fog.far = 170; const G = buildFairway(scene);
+const rich = new Actor(scene, GOLFCAST.rich), man = new Actor(scene, GOLFCAST.man);
+const club = makeClub(scene), gold = toon({ color: '#ffc62e', emissive: '#a86a10', emissiveIntensity: .4 }), white = C('#ffffff'), dark = C('#2d3046');
+const mats = [mirrorEnv('smirk', GOLFCAST.rich), mirrorEnv(null), mirrorEnv('shock', GOLFCAST.rich)], mb = add(scene, ball(.13, 48), mats[0]), tee = add(scene, cyl(.05, .014, .13, 12), C('#e8453c'));
+const pal = add(scene, dentGeo(6, .11), toon({ color: '#ffffff', vertexColors: true }));
+const P0 = new THREE.Vector3(.2, .3, .35), P1 = new THREE.Vector3(1.9, 9.6, -31.6);
+/** where the ball is at time t */
+const path = (t, v = new THREE.Vector3()) => { if (t < B.hit) return v.copy(P0); const u = clamp((t - B.hit) / (B.apex - B.hit)), e = 1 - (1 - u) ** 1.9, k = Math.max(0, t - B.drop) / (B.land - B.drop); v.set(lerp(P0.x, P1.x, e), lerp(P0.y, P1.y, Math.sin(e * Math.PI / 2)), lerp(P0.z, P1.z, e)); if (u >= 1) v.y += .09 * Math.sin((t - B.apex) * 9) * (t < B.drop); if (k > 0) v.y = lerp(P1.y, .16, Math.min(1, k * k)) + (k > 1 ? Math.abs(Math.sin((t - B.land) * 13)) * .2 * Math.exp(-(t - B.land) * 7) : 0); return v; };
+const trail = Array.from({ length: 26 }, (_, i) => { const m = add(scene, ball(.1, 10), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffd23a' : '#fff0b8' })); m.castShadow = false; m.userData.skip = true; return m; });
+const wf = new THREE.Group(); scene.add(wf); add(wf, cyl(.012, .012, .42, 8), C('#8a5a34'), 0, .21, 0); const rag = add(wf, new THREE.PlaneGeometry(.3, .2, 8, 1), white, .16, .32, 0), rag0 = rag.geometry.attributes.position.array.slice();
+const burst = Array.from({ length: 11 }, () => { const m = add(scene, new THREE.ConeGeometry(.035, .26, 4), new THREE.MeshBasicMaterial({ color: '#ffd23a' })); m.castShadow = false; return m; }), turf = Array.from({ length: 14 }, (_, i) => add(scene, new THREE.TetrahedronGeometry(.045), C(i % 2 ? '#8fa84e' : '#a8784a')));
+const dust = Array.from({ length: 12 }, () => { const m = add(scene, ball(.16, 10), C('#f0e6b8')); m.castShadow = false; return m; });
+const mine = new THREE.Group(); scene.add(mine); add(mine, box(.07, .9, .07), C('#6b4630'), 0, .1, 0); textSign(mine, .86, .56, 0, .62, .06, ['MINE', '(SOON)'], ['#6b3fa0', '#2d3046'], null, '#fff6e2', '#f0b93a', gold);
+const bird = new THREE.Group(); scene.add(bird); add(bird, ball(.2, 16), C('#3f9fd0')).scale.set(1.35, 1, 1); add(bird, ball(.14, 14), C('#3f9fd0'), .25, .13, 0); add(bird, new THREE.ConeGeometry(.05, .17, 8), C('#f0a030'), .43, .11, 0, [0, 0, -Math.PI / 2]); for (const z of [-1, 1]) { add(bird, ball(.045, 10), white, .31, .19, z * .09); add(bird, ball(.022, 8), dark, .33, .19, z * .125); } const wings = [-1, 1].map((s) => { const g = new THREE.Group(); bird.add(g); g.position.z = s * .12; add(g, box(.24, .03, .42), C('#2f7fb0'), -.03, .05, s * .2); g.userData.s = s; return g; });
+const mole = new THREE.Group(); scene.add(mole); add(mole, new THREE.CapsuleGeometry(.17, .3, 6, 18), C('#8a5a44'), 0, .12, 0); add(mole, ball(.06), C('#f7a8b8'), 0, .24, .17); for (const s of [-1, 1]) { add(mole, ball(.034), white, s * .07, .33, .13); add(mole, ball(.018), dark, s * .07, .33, .16); add(mole, ball(.045), C('#6b4434'), s * .13, .42, 0); add(mole, box(.035, .06, .02), white, s * .02, .165, .175); } textSign(mole, .52, .3, 0, .68, .02, ['MEH'], ['#d9463a'], [0, 0, -.08]); const hole = add(scene, new THREE.TorusGeometry(.2, .07, 10, 20), C('#a8784a'), 0, 0, 0, [Math.PI / 2, 0, 0]);
+const q2 = (v) => Math.round(v * 60) / 60, blink = (t, o = 0) => ((t + o) % 2.3) < .11, mix = (a, b, t) => ({ a, b, t: q2(clamp(t)) }), tp = new THREE.Vector3(), cp = new THREE.Vector3(), cl = new THREE.Vector3();
+const bang = (g, t, t0, d = .16) => { const u = clamp((t - t0) / d); return ease(u) * (1 + .35 * Math.sin(clamp((t - t0) / (d * 1.8)) * Math.PI)); };
+window.DUR = DUR;
+window.renderAt = (t) => {
+  let focus = fly(K, Math.min(t, 6.2), .03 * Math.exp(-Math.max(0, t - B.hit) * 9) * (t > B.hit) + .012 * Math.exp(-Math.max(0, t - B.slap) * 12) * (t > B.slap)); const p = path(t).clone();
+  // the camera leaves with the ball, waits with it, then falls after it
+  const w = ramp(t, B.hit + .06, B.hit + .62); if (w > 0) { const lag = path(t - .07), side = ramp(t, 6.6, 7.6), fall = ramp(t, B.land - .1, B.land + .35); cp.set(lag.x - lerp(.1, .75, side) + .62 * fall, lag.y + lerp(.5, .16, side), lag.z + lerp(2.5, 2.35, side) + 1.95 * fall); if (t > B.drop) cp.y = Math.max(lerp(cp.y, 1.0, fall), .7); cl.set(p.x + .1 - .24 * fall, p.y - .2 + .42 * fall, p.z - .4 * (1 - fall)); const q0 = camera.quaternion.clone(), s0 = camera.position.clone(); camera.position.copy(cp); camera.position.y += .012 * Math.sin(t * 5) + .05 * Math.exp(-Math.max(0, t - B.land) * 9) * Math.sin(t * 80) * (t > B.land); camera.lookAt(cl); camera.rotateZ(.06 * Math.sin(t * 1.7) * (1 - fall)); const q1 = camera.quaternion.clone(); camera.position.lerpVectors(s0, camera.position.clone(), w); camera.quaternion.copy(q0).slerp(q1, w); camera.updateMatrixWorld(); focus = lerp(focus, camera.position.distanceTo(p), w); }
+  G.life(t);
+  // ---- the rich man: slaps his car, wants a house, swings
+  const talk1 = t < 1.74, talk2 = t > 2.94 && t < 4.4, go = ramp(t, 2.0, 2.35), sp = t > 4.6, rx = sp ? -.45 : lerp(-.62, -.5, go), slap = Math.exp(-Math.max(0, t - B.slap) * 6) * (t > B.slap);
+  const back = ramp(t, B.back, B.back + .5), dn = clamp((t - B.hit + .13) / .13), th = clamp((t - B.hit) / .24);
+  let R, L, rot; if (!sp) { R = talk2 ? mix('up', 'point', ramp(t, 3.4, B.get) * (.9 + .1 * Math.sin(t * 9))) : t > 2 ? mix('hip', 'up', ramp(t, 2.8, 3.0)) : mix('hang', 'hip', ramp(t, .2, .5)); L = talk1 || t < 2.1 ? mix('wave', 'point', clamp(ramp(t, B.slap - .16, B.slap))) : 'hip'; rot = 0; }
+  else { L = 'hip'; if (t < B.hit) { R = dn > 0 ? mix('up', 'staff', dn * dn) : mix('staff', 'up', back); rot = dn > 0 ? lerp(.25, 3.5, dn * dn) : lerp(3.5, .25, back); } else { R = mix('staff', 'wave', ease(th)); rot = lerp(3.5, 6.0, 1 - (1 - th) ** 2); } }
+  rich.set({ expr: talk1 ? 'smirk' : t < 2.9 ? 'smugsmile' : t < 4.6 ? 'sly' : t < 5.55 ? 'think' : t < B.hit ? 'angry' : 'beam', look: talk1 ? .5 : t < 4.6 ? 1 : t < 5.5 ? .8 : 0, L, R, talk: talk1 || talk2 ? flap(t) : undefined, headTilt: q2((talk1 || talk2 ? 4 * Math.sin(t * 13) : 3 * Math.sin(t * 3)) + (sp ? -8 * back + 14 * dn : 0)), blink: blink(t, .3), squash: q2(.012 * Math.sin(t * 4.6) + .04 * dn * (th < 1)) }, rx, .02 * Math.abs(Math.sin(t * 9)) * (talk1 || talk2), .05, camera, sp ? .1 * back - .2 * dn : .02 * Math.sin(t * 3), 0);
+  club.visible = sp; club.position.copy(hand(rich, 1, R)); club.position.z += .06; club.rotation.set(sp && t < B.hit ? -.16 * (1 - back) : 0, 0, rot);
+  G.car.position.y = .06 * slap * Math.abs(Math.sin((t - B.slap) * 22)); G.car.rotation.z = .02 * slap * Math.sin(t * 40);
+  // ---- the man
+  man.set({ expr: t < 2 ? 'smile' : t < 2.9 ? 'think' : t < 4.0 ? 'neutral' : t < 4.7 ? 'nervous' : t < B.hit ? 'smile' : 'shock', look: t < 3.9 ? -1 : t < 4.6 ? .8 : -.8, L: 'hip', R: t > 4.05 && t < 4.7 ? mix('hip', 'up', .5 + .5 * Math.sin(t * 19)) : 'holdUp', headTilt: q2(3 * Math.sin(t * 2.3)), blink: blink(t, 1.2), squash: q2(.012 * Math.sin(t * 5)) }, sp ? 1.15 : .72, .08 * Math.exp(-Math.max(0, t - B.sign) * 8) * (t > B.sign), sp ? -.5 : -.05, camera, .015 * Math.sin(t * 2.7), 0);
+  { const h = hand(man, 1, 'holdUp'); pal.visible = !(t > 4.05 && t < 4.7); pal.position.set(h.x, h.y + .1, h.z + .05); pal.rotation.y = t; }
+  // ---- the house shakes when it is claimed
+  { const s = Math.max(0, t - B.sign), k = Math.exp(-s * 5) * (t > B.sign), u = bang(0, t, B.sign - .14); mine.visible = u > .01 && t < 6.3; mine.position.set(1.62, lerp(1.6, .42, clamp((t - B.sign + .14) / .14) ** 2), -.75); mine.rotation.z = .3 * k * Math.sin(s * 24); G.home.scale.set(1 + .05 * k * Math.sin(s * 30), 1 - .1 * k * Math.cos(s * 26), 1); G.home.rotation.z = .035 * k * Math.sin(s * 33); }
+  // ---- the ball
+  mb.visible = t > 4.5; tee.visible = mb.visible; mb.position.copy(p); tee.position.set(P0.x, P0.y - .19, P0.z); tee.rotation.z = t > B.hit ? (t - B.hit) * 14 : 0; if (t > B.hit) tee.position.y += (t - B.hit) * 1.6 - (t - B.hit) ** 2 * 5; const grow = lerp(1, 1.75, ramp(t, B.hit + .1, 6.6)); mb.scale.setScalar(grow); if (t > B.hit && t < B.hit + .12) mb.scale.set(.8, 1.2, 1.3); if (t > B.land && t < B.land + .1) mb.scale.set(2.1, 1.3, 2.1); mb.material = t < B.hit ? mats[0] : t < 7.5 ? mats[1] : mats[2]; mb.material.envMapRotation.y = t < 7.5 && t > B.hit ? t * 6 * (1 - ramp(t, 6.6, 7.5)) : .1 * Math.sin(t * 3);
+  trail.forEach((m, i) => { const a = t - .05 - i * .017; m.visible = a > B.hit && t < 7.5; if (!m.visible) return; m.position.copy(path(a, tp)); m.scale.setScalar(grow * (1 - i / 26) * .55 * (1 - ramp(t, 6.7, 7.45))); });
+  { const u = bang(0, t, B.quit, .14); wf.visible = u > .01; wf.scale.setScalar(Math.max(.01, u) * .98); wf.position.set(p.x, p.y + .19, p.z); wf.rotation.z = t < B.drop ? .28 * Math.sin((t - B.quit) * 13) : lerp(-.1, -.3, ramp(t, B.land, 9.2)); const a = rag.geometry.attributes.position, up = t > B.drop && t < B.land ? 1 : 0; for (let i = 0; i < a.count; i++) { const x = rag0[i * 3] + .15; a.setZ(i, .05 * Math.sin(t * 16 - x * 14)); a.setY(i, rag0[i * 3 + 1] + up * x * .9 + .03 * Math.sin(t * 13 - x * 12)); } a.needsUpdate = true; rag.geometry.computeVertexNormals(); }
+  const s = t - B.hit; burst.forEach((m, i) => { const a = i / 11 * Math.PI * 2, u = clamp(s / .18), d = .2 + .4 * u; m.visible = s > 0 && s < .18; m.position.set(P0.x + Math.cos(a) * d, P0.y + Math.sin(a) * d, P0.z + .1); m.rotation.z = a - Math.PI / 2; m.scale.setScalar(1.3 - u * .7); });
+  turf.forEach((m, i) => { const a = i * 2.4, v = .6 + (i % 4) * .4; m.visible = s > 0 && s < .8; m.position.set(P0.x + Math.cos(a) * v * s, .1 + (2.2 + i % 3) * s - 5 * s * s, P0.z - Math.abs(Math.sin(a)) * v * s * 2); m.rotation.set(t * 9 + i, t * 11, 0); });
+  // ---- even a bird is faster
+  bird.visible = t > 6.7 && t < 8.2; { const u = (t - 7.32) * 2.9; bird.position.set(P1.x + u, P1.y + .5 + .06 * Math.sin(t * 8), P1.z - .5); wings.forEach((g) => { g.rotation.x = g.userData.s * .9 * Math.sin(t * 26); }); }
+  const d = t - B.land; dust.forEach((m, i) => { const a = i * .55, u = clamp(d / .5); m.visible = d > 0 && u < 1; m.position.set(P1.x + Math.cos(a) * (.2 + u * .9), .1 + u * .3, P1.z + Math.sin(a) * (.2 + u * .6)); m.scale.setScalar(Math.max(.01, (1 - u) * (1 + u))); });
+  { const u = bang(0, t, 9.02, .16); mole.visible = u > .01; hole.visible = t > 8.4; hole.position.set(P1.x + .6, .02, P1.z - .1); mole.position.set(P1.x + .6, -.55 + .62 * u, P1.z - .1); mole.rotation.y = -.25; }
+  return finish(focus, WORDS, t);
+};
+window.ready = true;

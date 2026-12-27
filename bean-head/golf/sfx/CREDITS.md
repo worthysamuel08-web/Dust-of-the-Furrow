@@ -13,3 +13,7 @@ Trimmed clips from Freesound. Copy the CC BY lines into the video description.
 - `chime`: Metal Windchime (Plain) - A MakeNoise Morphagene Reel by nlux (CC0), https://freesound.org/people/nlux/sounds/623686/
 - `ratchet`: Rollercoaster ratchet.wav by esperar (CC0), https://freesound.org/people/esperar/sounds/171510/
 - `can-drop`: Scrap metal dropping / crashing by SamsterBirdies (CC0), https://freesound.org/people/SamsterBirdies/sounds/587443/
+- `drive`: golf_hitting_ball.wav by inbeeld (CC0), https://freesound.org/people/inbeeld/sounds/21877/
+- `fall`: Slide Whistle by sheepfilms (CC0), https://freesound.org/people/sheepfilms/sounds/202753/
+- `wind`: Wind_blowing_gusting_through_french_castle_tower.wav by Astounded (CC BY 4.0), https://freesound.org/people/Astounded/sounds/483479/
+- `creak`: Creaking Metal - Slow by EagleStealthTeam (CC0), https://freesound.org/people/EagleStealthTeam/sounds/172411/
