@@ -1,6 +1,6 @@
-# python assemble.py <framesDir> <sound.wav> <out.mp4>   Checks the frames, blends the scene joins over 3 frames, encodes 1080x1920 at 30 fps.
+# python assemble.py <framesDir> <sound.wav> <out.mp4>   Checks the frames, blends the scene joins over 3 frames, encodes 1080x1920 at 30 fps.  FILM=golf picks another film folder.
 import json, os, subprocess, sys, shutil, tempfile
-d, wav, out = map(os.path.abspath, sys.argv[1:4]); C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clock.json"))); N = round(C[-1]["end"] * 30)
+d, wav, out = map(os.path.abspath, sys.argv[1:4]); C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", os.environ.get("FILM", "rail-fire"), "clock.json"))); N = round(C[-1]["end"] * 30)
 f = lambda i: os.path.join(d, f"f{i:04d}.jpg"); miss = [i for i in range(N) if not os.path.exists(f(i))]; assert not miss, f"missing {len(miss)} frames: {miss[:10]}"
 t = tempfile.mkdtemp()
 for i in range(N): os.symlink(f(i), f"{t}/f{i:04d}.jpg")
