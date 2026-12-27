@@ -1,7 +1,7 @@
 """Download the scanned models and sky used by the realistic golf scenes (Poly Haven, CC0) into real/ph/."""
 import json, os, subprocess
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ph')
-MODELS = {'wine_barrel_01': '2k', 'leafy_grass': '2k', 'cross_pein_hammer': '2k', 'grass_medium_01': '1k'}
+MODELS = {'wine_barrel_01': '2k', 'leafy_grass': '2k', 'cross_pein_hammer': '2k', 'grass_medium_01': '1k', 'vintage_pocket_watch': '2k', 'outdoor_table_chair_set_01': '1k', 'brown_leather': '1k', 'wine_bottles_01': '1k', 'tea_set_01': '1k'}
 SKIES = {'limpopo_golf_course': '4k'}
 def get(url, path=None):
     if path: os.makedirs(os.path.dirname(path), exist_ok=True)
