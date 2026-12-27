@@ -53,3 +53,14 @@ No narrator. **Bolt**: a huge, fearless goat courier. **Pip**: a tiny owl naviga
 - BOLT: Last week. Terrible delivery service.
 - *Behind them the black ship lands softly. A hatch opens. A small metal arm holds out a clipboard and a pen.*
 - BLACK SHIP (tiny, polite voice): Sign here, please.
+
+## The seven looks (asked for on every video)
+| Look | Where it is |
+|---|---|
+| Procedural instancing | loose mail, parcels and rocks scattered by rule; fur and feathers grown as thousands of strands |
+| PBR textures | scanned metal, cloth, cardboard and rock (`mats.py`) |
+| Clear coat | eyes, beak, nose, windscreen, dash lights, mug |
+| Planar reflections | traced for real in metal, glass and glossy panels; scenes 3 to 6 need one clear mirror surface each |
+| Emissive bloom | `finish.py` |
+| Volumetric lights | shafts from window and lamps in `finish.py`; scene 4's searchlight and scene 5's clouds need real fog |
+| Colour grading | `finish.py`, one setting per shot |
