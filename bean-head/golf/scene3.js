@@ -1,22 +1,20 @@
 // Scene 3: the bet, the perfect swing, and a ball that gives up. Beats are word times from temp-voice3.mp3.
 import * as THREE from 'three';
-import { GLTFLoader } from '/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import { clamp, lerp, ease, ramp, Actor, hand, flap } from '../lib.js';
 import { GOLFCAST } from './course.js';
-import { PH, realStage, trees, makeCottage, makeIron, dentBall, ballMat, pbr, texMat } from './real.js';
+import { bx, makeCar, makeTurf, marker, mesh, paint, wh } from './props.js';
+import { realStage, trees, makeCottage, makeIron, dentBall, ballMat, pbr } from './real.js';
 export const DUR = 9.7;
 const B = { slap: 1.2, lose: 2.92, get: 3.7, sign: 4.06, back: 4.8, hit: 5.72, apex: 7.5, quit: 7.62, drop: 8.38, land: 8.86 };
 const WORDS = [['Longest', .02], ['shot', .4], ['wins', .82], ['my car', 1.14], ['says', 1.9], ['the rich', 2.08], ['man', 2.38], ['Lose', 2.94], ['and I get', 3.44], ['your', 3.9], ['house', 4.08], ['He swings', 4.72], ['first', 5.0], ['A perfect', 5.94], ['hit!', 6.24], ['Then', 7.05], ['his ball', 7.2], ['gives up', 7.58], ['and', 8.16], ['drops', 8.42], ['', 9.3]];
 const K = [
   [0, [-.42, 1.12, 3.3], [-.9, 1.2, -.4], 2, 0], [1.05, [-.72, 1.16, 4.0], [-1.06, 1.1, -.5], -.6, 0], [1.85, [-.78, 1.18, 3.8], [-1.08, 1.12, -.5], .4, 0], [2.3, [.22, 1.32, 4.9], [.1, 1.2, 0], -1, 0], [2.85, [.2, 1.3, 4.7], [.12, 1.22, 0], .4, 0],
   [3.35, [.62, 1.24, 4.2], [1.05, 1.3, -.5], 1.4, 0], [4.0, [.64, 1.22, 4.35], [1.14, 1.3, -.6], -.2, 0], [4.6, [.7, 1.24, 4.1], [1.16, 1.3, -.6], -.6, 0], [5.05, [.2, .7, 4.4], [-.12, 1.2, 0], 2, 0], [5.6, [.26, .6, 4.1], [-.08, 1.18, 0], .6, 0], [9.7, [.5, .8, 3.6], [.1, 1.3, 0], 0, 0]];
-const { scene, camera, contact, fly, finish, flagAt, goTo, env } = await realStage({ lawnR: 130 }), mesh = (p, g, m, x = 0, y = 0, z = 0, rot = [0, 0, 0]) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(...rot); o.castShadow = o.receiveShadow = true; p.add(o); return o; }, bx = (...a) => new THREE.BoxGeometry(...a), canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const { scene, camera, contact, fly, finish, flagAt, goTo, env } = await realStage({ lawnR: 130 });
 trees(scene, Array.from({ length: 34 }, (_, i) => { const s = i % 2 ? 1 : -1, r = (n) => Math.abs(Math.sin(i * n + 1.7)); return [s * (9.5 + r(12.9) * 13) + 1, -13 - (i >> 1) * 5.2 - r(7.1) * 3, 7.5 + r(3.3) * 5, i % 3 ? 0 : 1]; }).sort((a, b) => a[1] - b[1])); const flutter = flagAt(1.2, -52, 3.4);
 const home = await makeCottage(); home.position.set(4.3, 0, -14); home.rotation.y = -.16; scene.add(home);
 // the rich man's car
-const car = (await new GLTFLoader().loadAsync(PH + 'car/CarConcept.glb')).scene, lamps = []; car.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; if (m.transmission) { m.transmission = 0; m.transparent = true; m.opacity = .42; m.color.set('#10161c'); m.roughness = .04; m.metalness = .3; o.castShadow = false; } if (/Signallight|Headlight/.test(m.name) && !lamps.includes(m)) lamps.push(m); if (m.name === 'License') { m.map = null; m.color.set('#e9e6da'); } }); car.position.set(-1.95, .13, -3.5); car.rotation.y = .42; scene.add(car); contact(-1.95, -3.5, 2.1); const lamp0 = lamps.map((m) => [m.emissive.clone(), m.emissiveIntensity]);
-{ const b = new THREE.Box3().setFromObject(car.clone().rotateY(-.42)); console.error('car', JSON.stringify(b)); }
-
+const { car, lamps } = await makeCar(); car.position.set(-1.95, .13, -3.5); car.rotation.y = .42; scene.add(car); contact(-1.95, -3.5, 2.1); const lamp0 = lamps.map((m) => [m.emissive.clone(), m.emissiveIntensity]);
 const rich = new Actor(scene, GOLFCAST.rich), man = new Actor(scene, GOLFCAST.man);
 for (const a of [rich, man]) { a.m.material.toneMapped = false; a.b.material.toneMapped = false; }
 const club = new THREE.Group(); { const k = makeIron(pbr('#d4d8dd', .22, 1), pbr('#17181b', .8)); k.rotation.z = Math.PI; k.position.y = 1.0; club.add(k); club.scale.setScalar(1.08); scene.add(club); }
@@ -26,11 +24,10 @@ const P0 = new THREE.Vector3(.2, .3, .35), P1 = new THREE.Vector3(1.9, 9.6, -31.
 const path = (t, v = new THREE.Vector3()) => { if (t < B.hit) return v.copy(P0); const u = clamp((t - B.hit) / (B.apex - B.hit)), e = 1 - (1 - u) ** 1.9, k = Math.max(0, t - B.drop) / (B.land - B.drop); v.set(lerp(P0.x, P1.x, e), lerp(P0.y, P1.y, Math.sin(e * Math.PI / 2)), lerp(P0.z, P1.z, e)); if (u >= 1) v.y += .09 * Math.sin((t - B.apex) * 9) * (t < B.drop); if (k > 0) v.y = lerp(P1.y, .16, Math.min(1, k * k)) + (k > 1 ? Math.abs(Math.sin((t - B.land) * 13)) * .2 * Math.exp(-(t - B.land) * 7) : 0); return v; };
 // TV-style shot tracer, one tube up and one straight down
 const tube = (a, b, n) => { const c = new THREE.Curve(); c.getPoint = (u, v = new THREE.Vector3()) => path(lerp(a, b, u), v); c.getPointAt = c.getPoint; c.getTangentAt = c.getTangent; const m = new THREE.Mesh(new THREE.TubeGeometry(c, n, .011, 8), new THREE.MeshBasicMaterial({ color: '#ff5a2a', toneMapped: false, transparent: true, opacity: .85, depthWrite: false })); m.frustumCulled = false; scene.add(m); return (t) => { const u = clamp((t - .003 - a) / (b - a)); m.visible = u > 0; m.material.opacity = .85 * (b > B.drop ? 1 - ramp(t, B.land, B.land + .35) : 1 - ramp(t, 6.65, 7.1)); m.geometry.setDrawRange(0, Math.floor(u * n) * 48); }; }, up = tube(B.hit, B.apex - .02, 400), dn2 = tube(B.drop + .03, B.land, 240);
-const bits = ['#5f7a2c', '#7f9a3c', '#6b4a2c'].map((c) => pbr(c, .95)); for (const m of bits) m.side = THREE.DoubleSide; const turf = Array.from({ length: 46 }, (_, i) => mesh(scene, i % 3 === 2 ? new THREE.IcosahedronGeometry(.012 + (i % 4) * .006, 0) : new THREE.PlaneGeometry(.008, .05 + (i % 4) * .015), bits[i % 3]));
+const turf = makeTurf(scene);
 // estate agent's sign and distance marker
-const paint = (w, h, rows, bg) => new THREE.MeshStandardMaterial({ roughness: .5, map: canvasTex(900, Math.round(900 * h / w), (g, a, b) => { g.fillStyle = bg; g.fillRect(0, 0, a, b); g.textAlign = 'center'; g.textBaseline = 'middle'; rows.forEach(([s, y, k, c, f]) => { g.fillStyle = c; let q = b * k; do { g.font = `${f || 700} ${q}px Arial, Helvetica, sans-serif`; q *= .96; } while (g.measureText(s).width > a * .86); g.fillText(s, a / 2, b * y); }); }) }), wh = pbr('#efece2', .6);
 const mine = new THREE.Group(); scene.add(mine); mesh(mine, bx(.07, 1.5, .07), wh, -.42, .75, 0); mesh(mine, bx(.98, .06, .06), wh, .03, 1.36, 0); for (const x of [-.22, .38]) mesh(mine, new THREE.CylinderGeometry(.004, .004, .08, 6), pbr('#777', .4, 1), x, 1.29, 0); mesh(mine, bx(.74, .52, .025), [wh, wh, wh, wh, paint(.74, .52, [['HOUSE', .25, .3, '#1f2a44'], ['SOLD', .68, .56, '#b3201f']], '#f6f3ea'), wh], .08, .99, 0);
-const mark = new THREE.Group(); scene.add(mark); mark.position.set(P1.x + .5, 0, P1.z - .5); mesh(mark, bx(.08, .95, .08), wh, 0, .47, 0); mesh(mark, bx(.66, .36, .04), [wh, wh, wh, wh, paint(.66, .36, [['150', .4, .72, '#1f2a44'], ['YARDS', .84, .2, '#1f2a44']], '#f6f3ea'), wh], 0, .92, .05);
+marker(scene, '150', P1.x + .5, P1.z - .5);
 const q2 = (v) => Math.round(v * 60) / 60, blink = (t, o = 0) => ((t + o) % 2.3) < .11, mix = (a, b, t) => ({ a, b, t: q2(clamp(t)) }), tp = new THREE.Vector3(), cp = new THREE.Vector3(), cl = new THREE.Vector3();
 const bang = (g, t, t0, d = .16) => { const u = clamp((t - t0) / d); return ease(u) * (1 + .35 * Math.sin(clamp((t - t0) / (d * 1.8)) * Math.PI)); };
 window.DUR = DUR;

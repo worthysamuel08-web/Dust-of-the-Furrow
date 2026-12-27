@@ -33,7 +33,7 @@ export async function realStage({ sunU = .53, sunEl = 27, lawnR = 16 } = {}) {
   const paint = makePaint(renderer, W, H), finish = (words, t) => { renderer.render(scene, camera); return paint(words, t); };
   /** golf hole flag: steel pin, cloth that ripples in the wind */
   const flagAt = (x, z, h = 2.6) => { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); const pole = new THREE.Mesh(new THREE.CylinderGeometry(.014, .014, h, 12), pbr('#e9e6dc', .35, .1)); pole.position.y = h / 2; pole.castShadow = true; g.add(pole); const q = new THREE.PlaneGeometry(.62, .42, 24, 8), b = q.attributes.position.array.slice(), f = new THREE.Mesh(q, new THREE.MeshStandardMaterial({ color: '#b3262a', side: THREE.DoubleSide, roughness: .85 })); f.position.set(.33, h - .24, 0); f.castShadow = true; g.add(f); return (t) => { const p = q.attributes.position; for (let i = 0; i < p.count; i++) { const u = b[i * 3] / .62 + .5; p.setXYZ(i, b[i * 3] - u * u * .05, b[i * 3 + 1] - u * u * .07 + .012 * u * Math.sin(t * 7 - u * 5), .07 * u * Math.sin(t * 9 - u * 7 + b[i * 3 + 1] * 3)); } p.needsUpdate = true; q.computeVertexNormals(); }; };
-  return { W, H, renderer, scene, camera, sun, lawn, contact, fly, finish, flagAt, goTo, env };
+  return { W, H, renderer, scene, camera, sun, lawn, contact, fly, finish, flagAt, goTo, env, blades };
 }
 export const pbr = (color, roughness = .6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
 /** wrought-iron table with tea and wine, set on the grass */
