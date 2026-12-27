@@ -3,17 +3,8 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *; import cast3d as C
 OUT, PCT, SPP = sys.argv[-3], int(sys.argv[-2]), int(sys.argv[-1]); HERE = os.path.dirname(os.path.abspath(__file__)); PH, UI = HERE + '/tex/ph/', HERE + '/tex/ui/'
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; R = C.rndm; screen = C.screen; kit.FUR.update(len=.72, rad=.62, kids=2.2, down=.95)
-def scan(name, tex, tile, tint='#ffffff', metal=0, rough=1, mixv=.5, bump=.4, coat=0, sheen=0):
-    # a scanned surface laid on from three sides, tinted
-    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / tile,) * 3; L.new(tc.outputs['Object'], mp.inputs['Vector']); d = PH + tex + '/textures/'; fs = os.listdir(d); pick = lambda *k: d + next(f for f in fs if any(q in f for q in k))
-    def img(p, data): t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p, check_existing=True); t.projection = 'BOX'; t.projection_blend = .25; t.image.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; L.new(mp.outputs['Vector'], t.inputs['Vector']); return t.outputs['Color']
-    a = img(pick('_diff', '_col'), False); bw = N.new('ShaderNodeRGBToBW'); L.new(a, bw.inputs['Color']); r = N.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = .05; r.inputs['From Max'].default_value = .5; r.inputs['To Min'].default_value = 1 - mixv; r.inputs['To Max'].default_value = 1 + mixv * .35; L.new(bw.outputs['Val'], r.inputs['Value']); x = N.new('ShaderNodeHueSaturation'); x.inputs['Color'].default_value = COL(tint); L.new(r.outputs['Result'], x.inputs['Value']); L.new(x.outputs['Color'], b.inputs['Base Color'])
-    try: rg = img(pick('_rough', '_arm'), True); sr = N.new('ShaderNodeSeparateColor'); L.new(rg, sr.inputs['Color']); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = rough; L.new(sr.outputs['Green'], mu.inputs[0]); L.new(mu.outputs[0], b.inputs['Roughness'])
-    except StopIteration: b.inputs['Roughness'].default_value = .6 * rough
-    u = N.new('ShaderNodeBump'); u.inputs['Strength'].default_value = bump; u.inputs['Distance'].default_value = .004; L.new(bw.outputs['Val'], u.inputs['Height']); L.new(u.outputs['Normal'], b.inputs['Normal']); b.inputs['Metallic'].default_value = metal; b.inputs['Coat Weight'].default_value = coat; b.inputs['Sheen Weight'].default_value = sheen; return m
-def picture(n, emit=0): m = bpy.data.materials.new(n); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(UI + n + '.png'); L.new(t.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .25 if emit else .6; (L.new(t.outputs['Color'], b.inputs['Emission Color']), setattr(b.inputs['Emission Strength'], 'default_value', emit)) if emit else 0; return m
-M = C.shared(); M.update(spark=mat('spark', '#ffffff', .2, emit=2), white2=mat('white2', '#e9dcc4', .8), browfur=furmat('browfur', None, '#4a2c1e'), brow2=mat('brow2', '#24143f', .8), hoof=mat('hoof', '#3a2a2c', .35, coat=.3, bump=.5, bscale=40, vary=.3), coat=scan('suit', 'rough_linen', .16, '#ffae14', 0, .9, .4, 1.1, 0, .25), button=mat('button', '#1f8f8a', .25, coat=.6), leather=scan('leather', 'leather_red_03', .2, '#6d3b1f', 0, .8, .5, .6), leather2=scan('leather2', 'leather_red_03', .2, '#7d4726', 0, .8, .5, .6), brass=mat('brass', '#c79a45', .28, 1), wheel=scan('wheel', 'leather_red_03', .12, '#a81f18', 0, .7, .4, .7, .15), steel=mat('steel', '#a9aeb4', .28, 1, bump=.1, bscale=60), cream=mat('cream', '#e8e0cc', .4), bookred=mat('bookred', '#a52a24', .55), paper=mat('paper', '#f3ead6', .85, sss=.1), inkline=mat('inkline', '#3a3548', .9), cap=scan('cap', 'polar_fleece', .15, '#1d6f7c', 0, 1, .5, .6, 0, .4), capband=mat('capband', '#12303f', .35, coat=.3), wire0=mat('w0', '#1f9a88', .4), wire1=mat('w1', '#d13a5c', .4), wire2=mat('w2', '#f0b521', .4), scarf=scan('scarf', 'knitted_fleece', .12, '#b3261f', 0, 1, .6, 1.4, 0, .5),
-  amber=mat('amber', '#d58a1c', .1, coat=1, vary=.4, emit=.05), orange=mat('orange', '#f07a12', .1, coat=1, vary=.3, emit=.08), white3=mat('white3', '#d8dadb', .4, bump=.1, wear='#8f949a'), hose=mat('hose', '#22252b', .45), hose2=mat('hose2', '#c23a22', .45), reflect=mat('reflect', '#d9e0e4', .25, .5), ui1=picture('bars', 2.2), patch=picture('patch'))
+from mats import scan, picture, mats
+M = mats()
 hull = scan('hull', 'metal_plate', 1.1, '#c9ced2', .25, 1.1, .55, .5); hull2 = scan('hull2', 'metal_plate', .9, '#8d99a6', .3, 1.1, .55, .5); dark = scan('dark', 'metal_plate_02' if os.path.exists(PH + 'metal_plate_02') else 'metal_plate', .7, '#343a42', .6, .9, .5, .5); frame = scan('frame', 'blue_metal_plate', .8, '#59636e', .7, .8, .5, .4); black = mat('blk', '#0c0e11', .5); strip = mat('strip', '#dcecff', .4, emit=16); amberl = mat('amberl', '#ff9a2a', .4, emit=7); redl = mat('redl', '#ff2415', .4, emit=12)
 scr = {k: picture(k, 2.4) for k in ('warn', 'radar', 'alt', 'cargo', 'bars')}; lab = [picture('l%d' % i) for i in (1, 2, 3, 4, 5)]
 LIB = {}
@@ -26,12 +17,21 @@ def put(name, loc, rot=(0, 0, 0), s=1, par=None, only=None, off=(0, 0, 0)):
     for n, me, mw in imp(name, only): o = bpy.data.objects.new(n, me); link(o, e); o.matrix_local = Matrix.Translation(off) @ mw
     return e
 # ---- Bolt, suited
-# soft creases pressed into the suit cloth
-_N, _L = M['coat'].node_tree.nodes, M['coat'].node_tree.links; _n = _N.new('ShaderNodeTexNoise'); _n.inputs['Scale'].default_value = 7; _n.inputs['Detail'].default_value = 3; _n.inputs['Distortion'].default_value = 1.6; _t = _N.new('ShaderNodeTexCoord'); _L.new(_t.outputs['Object'], _n.inputs['Vector']); _u = _N.new('ShaderNodeBump'); _u.inputs['Strength'].default_value = .55; _u.inputs['Distance'].default_value = .05; _L.new(_n.outputs['Fac'], _u.inputs['Height']); _b = _N['Principled BSDF']; _o = _b.inputs['Normal'].links[0].from_node; _L.new(_u.outputs['Normal'], _o.inputs['Normal'])
-B = empty('Bolt', (.14, 0, 1.02), (0, .05, -.05)); C.bolt_body(M, B, True); H = empty('Head', (-.02, -.05, .70), (-.10, .09, -.03), 1, B); C.bolt_head(M, H)
-def arm(pts, r, seed, loc, rot): tube('sleeve', pts, r, M['coat'], B, 180, 44, .035, seed=seed); d = Euler(rot).to_matrix() @ Vector((0, 0, 1)); lathe('wrist', [(.09, -.05), (.112, -.045), (.118, -.03), (.118, .0), (.108, .012), (.108, .03), (.114, .035), (.114, .055), (.095, .065), (.085, .04)], M['steel'], B, loc, rot); C.hoof(M, Vector(loc) + d * .045, rot, B)
-arm([(-.2, 0, -.1), (-.36, -.03, -.27), (-.52, -.1, -.36), (-.66, -.19, -.27), (-.74, -.24, -.12)], [.125, .12, .108, .1, .1], 1, (-.755, -.25, -.09), (.25, -.42, 0)); arm([(.2, 0, -.1), (.4, -.02, -.2), (.6, -.04, -.08), (.68, -.05, .2), (.6, -.08, .5), (.5, -.12, .75), (.47, -.14, .87)], [.125, .12, .11, .108, .102, .098, .1], 4, (.465, -.145, .89), (.12, -.18, 0)); C.wheel(M, (.475, -.2, 1.24), (.1, .12, -.12), B, .225)
-P = empty('Pip', (-.52, -.3, 1.56), (-.05, -.24, .2), .93); C.pip(M, P); C.cap(M, (-.76, -.28, 2.27), (.7, -.4, .25))
+import bolt, suit, pip
+ROOT = empty('BoltRoot', (.17, .0, 1.72)); HB = empty('HeadRoot', (0, .10, -.30), (0, 0, 0), 1, ROOT); HO = empty('HeadIn', (0, -.10, .30), (0, 0, 0), 1, HB); HD = bolt.head(M, HO); suit.body(M, ROOT); WH = C.wheel(M, (0, 0, 0), (0, 0, 0), ROOT, .215); PR = empty('PipRoot', (-.55, -.32, 1.62), (0, 0, 0), .88); PH_ = pip.build(M, PR); CAP = C.cap(M, (-.74, -.25, 2.38), (.6, -.4, .25))
+BK = empty('Manual', (-.36, -.62, 1.36), (-.5, .3, .35), .95)
+for k in (-1, 1): box('cover', (k * .083, .012, 0), (.17, .008, .23), M['bookred'], (0, 0, k * .22), .004, BK); box('pages', (k * .078, -.006, 0), (.15, .022, .212), M['paper'], (0, 0, k * .22), .005, BK); [box('line', (k * .08, -.0185, .07 - i * .027), (.105 - .03 * (i == 5), .001, .006), M['inkline'], (0, 0, k * .22), 0, BK) for i in range(6)]
+TMP = []
+ss = lambda x: (lambda q: q * q * (3 - 2 * q))(max(0, min(1, x))); mixf = lambda a, b, u: tuple(x + (y - x) * u for x, y in zip(a, b))
+def act(t):
+    # Bolt laughs at the fall, notices the wheel in his hand, and stops laughing; Pip panics all the way
+    for o in TMP: me = o.data; bpy.data.objects.remove(o); me and me.users == 0 and bpy.data.meshes.remove(me)
+    TMP.clear(); old = set(bpy.data.objects); F = bolt.FACES; u, v = ss((t - 1.25) / .35), ss((t - 1.95) / .16); f = list(mixf(F['happy'], F['shocked'], v)); f[0] = (.62 + .30 * math.sin(t * 21)) * (1 - max(u, v)) + .30 * u * (1 - v) + (.95 * v) * (1 + .06 * math.sin(t * 30) * (1 - v)); f[5] += .42 * u * (1 - v * .75); f[6] += .40 * u * (1 - v * .6); f[8] += .03 * u; f[3] = f[3] + .06 * math.sin(t * 3); bolt.pose(HD, f)
+    HB.rotation_euler = (-.13 + .07 * math.sin(t * 21) * (1 - u) - .10 * u + .12 * v, .07 * math.sin(t * 4), -.46 + .72 * u - .34 * v); ROOT.location = (.17 + .012 * math.sin(t * 9), 0, 1.72 + .018 * math.sin(t * 10.5) + .03 * v)
+    w = .05 * math.sin(t * 7); p, q = suit.arm(M, ROOT, 1, ((.27, .12, -.62), (.49, .05, -.70), (.61 + w * .5, -.05, -.44), (.59 + w, -.16, -.08)), 2); WH.location = (.59 + w * 1.15, -.21, .26); WH.rotation_euler = (.08, .1 + w * 1.6, -.1); z = .10 * math.sin(t * 13) * (1 - v); suit.arm(M, ROOT, -1, ((.27, .12, -.64), (.46, .06, -.76), (.60, -.10, -.66 + z * .4), (.66, -.26, -.42 + z)), 5); suit.scarf(M, ROOT, t, .8)
+    g = list(pip.FACES['scared']); fl = math.sin(t * 27); g[8] = .75 + .62 * fl; g[7] = .62 - .15 * fl; g[0] = .95 + .12 * math.sin(t * 33); g[3] = .18 * math.sin(t * 5) - .1; pip.pose(PH_, g); PR.location = (-.55 + .03 * math.sin(t * 5), -.32, 1.62 - .035 * fl + .03 * math.sin(t * 3)); PR.rotation_euler = (-.05, -.16 + .08 * math.sin(t * 6), .22 + .06 * math.sin(t * 4)); [setattr(e, 'rotation_euler', (.5 * math.sin(t * 19 + i * 3.1), 0, 0)) for i, e in enumerate(PH_['legs'])]
+    CAP.location = (-.74 + .02 * math.sin(t * 2), -.25, 2.36 + .04 * t); CAP.rotation_euler = (.6 + .5 * t, -.4 + .3 * t, .25); BK.location = (-.36 + .03 * t, -.62, 1.33 + .035 * t); BK.rotation_euler = (-.5 + .25 * t, .3 - .3 * t, .35)
+    TMP.extend(o for o in bpy.data.objects if o not in old)
 # ---- the hull: eight sides, frames, panels with equipment on them
 HX, HZ, CZ, Y0, Y1 = 1.32, 1.7, 1.62, -2.2, 1.9; cx, cz = .62, .8; OCT = [(HX, -cz), (HX, cz), (cx, HZ), (-cx, HZ), (-HX, cz), (-HX, -cz), (-cx, -HZ), (cx, -HZ)]
 def octring(y, d, inn, m, bev=.012):
@@ -87,8 +87,8 @@ def dial(x, z, r, a):
 dial(-.23, -.11, .06, 2.0); dial(-.05, -.11, .06, 1.7); dial(.70, -.14, .055, 2.2)
 lathe('socket', [(.05, -.06), (.058, .02), (.085, .03), (.11, .02), (.12, -.02)], M['steel'], face, (.34, 0, .06), (1.571, 0, 0)); lathe('hole', [(0, 0), (.06, 0)], black, face, (.34, -.014, .06), (1.571, 0, 0))
 for i, a in enumerate((-.9, .5, -.1)): tube('w', [(.34 + a * .03, 0, .06), (.34 + a * .06, -.07, .12), (.34 + a * .15, -.09, .16), (.34 + a * .2, -.10, .09 + .05 * i)], [.006] * 4, M['wire%d' % i], face, 36, 8)
-sp = mat('spk', '#ffc65a', .5, emit=45)
-for i in range(26): a = R(i, 1) * 3.4 - .1; q = .06 + .22 * R(i, 2) ** 1.5; l = .012 + .03 * R(i, 4); tube('s', [(.34 + math.cos(a) * q, -.09, .08 + math.sin(a) * q), (.34 + math.cos(a) * (q + l), -.095, .08 + math.sin(a) * (q + l) - .004)], [.0017, .0006], sp, face, 3, 6)
+sp = mat('spk', '#ffc65a', .5, emit=45); SPK = []
+for i in range(26): a = R(i, 1) * 3.4 - .1; q = .06 + .22 * R(i, 2) ** 1.5; l = .012 + .03 * R(i, 4); tube('s', [(.34 + math.cos(a) * q, -.09, .08 + math.sin(a) * q), (.34 + math.cos(a) * (q + l), -.095, .08 + math.sin(a) * (q + l) - .004)], [.0017, .0006], sp, face, 3, 6); SPK.append(bpy.context.scene.collection.objects[-1])
 for i in range(9): # toggle switches
     x, z = .19 + (i % 9) * .038, -.165; lathe('tb', [(0, .012), (.008, .012), (.012, .006), (.012, 0)], M['steel'], face, (x, -.008, z), (1.571, 0, 0), 12); u = .5 if R(i, 8) > .4 else -.5; tube('tg', [(x, -.018, z), (x, -.034, z + u * .02), (x, -.046, z + u * .04)], [.0035, .004, .0052], M['steel'], face, 8, 10); ell('tl', (x, -.012, z + .034), (.005, .004, .005), [redl, amberl, strip][i % 3], face, nu=10, nv=6)
 for i in range(6): box('pb', (.80 + (i % 3) * .06 - .0, -.02, -.10 - (i // 3) * .055), (.044, .022, .036), [redl, M['cream'], amberl, M['cream'], strip, M['cream']][i], bevel=.005, parent=face)
@@ -118,4 +118,19 @@ sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 5; sun.angle = .01; sun.co
 area((-1.0, -2.2, 2.9), (0, 0, 1.6), .7, 60, '#fff1e0'); area((1.1, 1.5, 2.7), (.1, 0, 1.7), .7, 55, '#8fc4ff'); area((-1.0, 1.4, 2.5), (-.2, 0, 1.7), .6, 42, '#ff5a38'); area((.95, -2.1, 1.0), (.2, 0, 1.3), .9, 12, '#5f8cff'); area((0, .75, 2.35), (0, .3, 3.3), .9, 14, '#dbe8ff'); area((-3, 4.5, 6), (-.28, 8.2, 4.0), 2, 1100, '#a9ccff'); area((3, 6, 1), (-.28, 8.2, 4.0), 2, 420, '#ff8a5a')
 cam = bpy.data.cameras.new('c'); co = link(bpy.data.objects.new('c', cam)); S.camera = co; cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 36; cam.lens = 38; co.location = (-.04, -3.85, 1.95); tgt = Vector((-.01, 0, 1.56)); co.rotation_euler = ((tgt - co.location).to_track_quat('-Z', 'Y') @ Euler((0, 0, -.13)).to_quaternion()).to_euler(); cam.dof.use_dof = True; cam.dof.focus_distance = 3.5; cam.dof.aperture_fstop = 2.0; cam.clip_end = 400
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.max_bounces = 5; S.cycles.transparent_max_bounces = 8; S.cycles.sample_clamp_indirect = 4; S.cycles_curves.shape = 'RIBBONS'; S.render.resolution_x = 1080; S.render.resolution_y = 1920; S.render.resolution_percentage = PCT; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - High Contrast'; S.view_settings.exposure = float(os.environ.get('EXP', .6)); S.render.filepath = OUT; S.render.image_settings.file_format = 'PNG'
-import time; q = time.time(); bpy.ops.render.render(write_still=True); print('render s', round(time.time() - q))
+for o in list(bpy.data.objects):
+    if o.name.startswith(('letter', 'cardboard_box_01')) and not o.parent and not (abs(o.location.x) > 1.0): o['f'] = 1; o['l0'] = tuple(o.location); o['r0'] = tuple(o.rotation_euler)
+CL0, CR0 = co.location.copy(), co.rotation_euler.copy(); KL = K.location.copy()
+def world(t):
+    act(t)
+    for i, o in enumerate([o for o in bpy.data.objects if o.get('f')]): a, b, c = R(i, 21) - .5, R(i, 22) - .5, R(i, 23) - .5; l, r = o['l0'], o['r0']; o.location = (l[0] + .10 * a * t, l[1] + .10 * b * t, l[2] + .10 * c * t); o.rotation_euler = (r[0] + a * t * 1.1, r[1] + b * t * 1.1, r[2] + c * t * 1.1)
+    for i, o in enumerate(SPK): o.scale = (1,) * 3 if R(i, int(t * 12)) > .45 else (0,) * 3
+    K.location = KL + Vector((.18 * math.sin(t * 1.3), -.42 * t, -.03 * t)); K.rotation_euler = (.30, .10 + .10 * math.sin(t * 1.6), .10); sh = .0035; co.location = CL0 + Vector((sh * math.sin(t * 41) + .02 * t, .10 * t, sh * math.sin(t * 53))); co.rotation_euler = (CR0[0] + .0018 * math.sin(t * 47), CR0[1], CR0[2] + .003 * math.sin(t * 37)); cam.dof.focus_distance = 3.45 - .1 * t
+import time
+FR = os.environ.get('FRAMES')
+if FR:
+    for i in range(*map(int, FR.split(':'))):
+        p = f'{OUT}/f{i:04d}.png'
+        if os.path.exists(p): continue
+        q = time.time(); world(i / 24); S.render.filepath = p; S.cycles.seed = i; bpy.ops.render.render(write_still=True); print('frame', i, round(time.time() - q), flush=True)
+else: world(float(os.environ.get('T', .5))); q = time.time(); bpy.ops.render.render(write_still=True); print('render s', round(time.time() - q))

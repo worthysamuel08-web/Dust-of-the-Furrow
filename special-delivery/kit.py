@@ -111,3 +111,13 @@ def colour(o, f, name='col', keep=0, bare=()):
     ok = {i for i in ok if all(sum(((me.vertices[i].co[q] - c[q]) / r[q]) ** 2 for q in range(3)) > 1 for c, r in bare)}
     g = o.vertex_groups.new(name='fur'); g.add(list(ok), 1, 'REPLACE'); me.color_attributes.active_color = a; return g
 def mix(a, b, t): t = max(0, min(1, t)); A, B = COL(a) if isinstance(a, str) else a, COL(b) if isinstance(b, str) else b; return tuple(x + (y - x) * t for x, y in zip(A, B))
+
+def lid(r, m, par, up):
+    # an eyelid that slides over the ball; setlid moves its edge
+    n, k = 26, 12; V = [(0, 0, 0)] * ((n + 1) * (k + 1)); F = [(j * (k + 1) + i, j * (k + 1) + i + 1, (j + 1) * (k + 1) + i + 1, (j + 1) * (k + 1) + i) for j in range(n) for i in range(k)]; o = mesh('lid', V, F, m, True, par); o['r'] = [v * 1.045 for v in r]; o['up'] = up; s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .007; s.offset = -1; setlid(o, 1.2 if up else -1.2, 0); return o
+def setlid(o, a, tilt):
+    n, k = 26, 12; r = o['r']; up = o['up']
+    for j in range(n + 1):
+        u = (j / n - .5) * math.pi * .995; c = math.sqrt(max(0, 1 - (u / 1.22) ** 2)); e = -.08 + (a + .08 + tilt * math.sin(u)) * c; q = 2.5 if up else -2.5
+        for i in range(k + 1): b = e + (q - e) * i / k; o.data.vertices[j * (k + 1) + i].co = (r[0] * math.sin(u), -r[1] * math.cos(u) * math.cos(b), r[2] * math.cos(u) * math.sin(b))
+    o.data.update()
