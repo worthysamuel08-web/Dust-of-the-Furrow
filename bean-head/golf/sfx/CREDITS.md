@@ -17,3 +17,4 @@ Trimmed clips from Freesound. Copy the CC BY lines into the video description.
 - `fall`: Slide Whistle by sheepfilms (CC0), https://freesound.org/people/sheepfilms/sounds/202753/
 - `wind`: Wind_blowing_gusting_through_french_castle_tower.wav by Astounded (CC BY 4.0), https://freesound.org/people/Astounded/sounds/483479/
 - `creak`: Creaking Metal - Slow by EagleStealthTeam (CC0), https://freesound.org/people/EagleStealthTeam/sounds/172411/
+- `fob`: made for this film with ffmpeg (two plain electronic beeps)

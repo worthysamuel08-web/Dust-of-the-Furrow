@@ -1,11 +1,13 @@
-"""Download the scanned models, materials and skies used by the realistic golf scenes (Poly Haven, CC0) into real/ph/. Skips files already there."""
+"""Download the scanned models, materials and skies used by the realistic golf scenes (Poly Haven, CC0; the car is CC BY 4.0, see CREDITS.md) into real/ph/. Skips files already there."""
 import json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ph')
 MODELS = {  # models and materials, with texture size
     'wine_barrel_01': '2k', 'leafy_grass': '2k', 'cross_pein_hammer': '2k', 'grass_medium_01': '1k', 'vintage_pocket_watch': '2k', 'outdoor_table_chair_set_01': '1k', 'brown_leather': '1k', 'wine_bottles_01': '1k', 'tea_set_01': '1k',
     'fancy_picture_frame_01': '1k', 'Chandelier_01': '1k', 'GothicCabinet_01': '1k', 'brass_goblets': '1k', 'brass_vase_01': '1k', 'ArmChair_01': '1k', 'steel_frame_shelves_01': '1k', 'cardboard_box_01': '1k', 'garden_gloves_01': '1k', 'mounted_fluorescent_lights': '1k', 'plastic_crate_01': '1k', 'metal_trash_can': '1k',
-    'herringbone_parquet': '2k', 'dark_paneled_wood': '2k', 'velour_velvet': '1k', 'worn_plaster_wall': '2k', 'wood_floor_worn': '2k', 'brown_planks_09': '1k', 'natural_walnut_veneer': '1k'}
+    'herringbone_parquet': '2k', 'dark_paneled_wood': '2k', 'velour_velvet': '1k', 'worn_plaster_wall': '2k', 'wood_floor_worn': '2k', 'brown_planks_09': '1k', 'natural_walnut_veneer': '1k',
+    'island_tree_01': '1k', 'tree_small_02': '1k', 'shrub_03': '1k',
+    'red_brick_03': '1k', 'grey_roof_tiles_02': '1k', 'rough_pine_door': '1k'}
 SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k'}
 def get(url, path=None):
     if path:
@@ -19,6 +21,8 @@ def jobs(item):
     if sky: return [(d['hdri'][r]['hdr']['url'], f'{OUT}/{n}_{r}.hdr')]
     g = d['gltf'][r]['gltf']; assert all('..' not in p and not p.startswith('/') for p in g['include'])
     return [(g['url'], f'{OUT}/{n}/{n}.gltf')] + [(i['url'], f'{OUT}/{n}/{p}') for p, i in g['include'].items()]
+CAR = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb'  # CC BY 4.0
+get(CAR, f'{OUT}/car/CarConcept.glb')
 with ThreadPoolExecutor(6) as ex:
     todo = [j for js in ex.map(jobs, [(n, r, 0) for n, r in MODELS.items()] + [(n, r, 1) for n, r in SKIES.items()]) for j in js]
     list(ex.map(lambda j: get(*j), todo))
