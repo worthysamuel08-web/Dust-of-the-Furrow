@@ -25,7 +25,7 @@ def head(M, par):
         if mi: return '#6a1a26'
         c = COL('#f7ead2'); br = '#86583a'; x = abs(v.x)
         c = mix(c, br, sst((.062 + .05 * max(0, v.z) - x) / .03) * sst((v.z + .16) / .1) * (v.y < .25)); c = mix(c, br, .9 * sst(1.3 - math.hypot((x - .165) / .05, (v.z + .02) / .13)) * (v.y < .06))
-        c = mix(c, '#d9a59a', .85 * sst((-.47 - v.y) / .06)); d = (v - PM).dot(UP); return mix(c, '#b0716a', .9 * (v.y < -.17) * sst(1 - abs(d + .017) / .055))
+        c = mix(c, '#d9a59a', .85 * sst((-.47 - v.y) / .06)); d = (v - PM).dot(UP); c = mix(c, '#b0716a', .9 * (v.y < -.17) * sst(1 - abs(d + .017) / .055)); return mix(c, '#b87a70', .85 * (v.y < -.40) * sst((d + .085) / .03) * sst((-.012 - d) / .01))
     EY = [((k * .118, -.175, .10), (.112, .13, .122)) for k in (-1, 1)]; colour(h, pf, bare=EY + [((0, -.60, -.165), (.07, .055, .05))])
     ok = {g.index for g in h.vertex_groups}; me = h.data; dens = {v.index for v in me.vertices if any(g.group in ok for g in v.groups)}; inside = lambda v: any(sum(((v[q] - c[q]) / r[q]) ** 2 for q in range(3)) < 1 for c, r in EY)
     group(h, 'short', lambda v: 0 if inside(v) or v.y < -.565 else (.45 + .55 * sst((v.y + .45) / .4)) * (.35 if v.y < -.5 else 1))

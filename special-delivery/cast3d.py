@@ -2,7 +2,7 @@
 from kit import *
 INK = '#2a1722'
 def shared():
-    return dict(white=mat('eyewhite', '#fffdf6', .12, coat=1, sss=.05), black=mat('pupil', '#120a10', .06, coat=1), mouth=mat('mouth', '#5e0f1f', .3, sss=.2), tongue=mat('tongue', '#e8566a', .28, sss=.3, coat=.35, bump=.25, bscale=60), teeth=mat('teeth', '#fff6df', .18, coat=.6, sss=.1), brow=mat('brow', '#4a2c22', .8, sheen=.5))
+    return dict(white=mat('eyewhite', '#fffdf6', .12, coat=1, sss=.05), black=mat('pupil', '#120a10', .06, coat=1), mouth=mat('mouth', '#4d0b19', .7), tongue=mat('tongue', '#e8566a', .28, sss=.3, coat=.35, bump=.25, bscale=60), teeth=mat('teeth', '#fff6df', .18, coat=.6, sss=.1), brow=mat('brow', '#4a2c22', .8, sheen=.5))
 def eye(M, c, r, look, pr, par, lid=None, lidm=None, lidlo=.95, tilt=0, iris=None, slot=1):
     e = empty('eye', c, (0, tilt, 0), 1, par); ell('white', (0, 0, 0), r, M['white'], e); a, b = look; d = Vector((math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), math.sin(b))); p = [d[i] * r[i] for i in range(3)]; n = Vector([d[i] / r[i] for i in range(3)]).normalized(); q = n.to_track_quat('-Y', 'Z')
     if iris and iris[0] in M: i = ell('iris', (0, 0, 0), (iris[1], pr * .2, iris[1]), M[iris[0]], e); i.location = p; i.rotation_mode = 'QUATERNION'; i.rotation_quaternion = q; j = ell('ring', (0, 0, 0), (iris[1] * 1.09, pr * .16, iris[1] * 1.09), M['black'], e); j.location = p; j.rotation_mode = 'QUATERNION'; j.rotation_quaternion = q; p = list(Vector(p) + q @ Vector((0, -pr * .07, 0)))
