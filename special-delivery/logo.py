@@ -1,0 +1,3 @@
+# The sign on the side of the mail ship.
+import os; from PIL import Image, ImageDraw, ImageFont
+F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; im = Image.new('RGB', (1024, 320), '#e9dfc8'); d = ImageDraw.Draw(im); d.rectangle((0, 226, 1024, 262), fill='#b3261f'); d.rectangle((0, 276, 1024, 288), fill='#23406b'); d.text((250, 45), 'STAR MAIL', fill='#23406b', font=ImageFont.truetype(F, 118)); d.rectangle((40, 52, 220, 172), fill='#ffffff', outline='#b3261f', width=9); d.line((44, 56, 130, 120, 216, 56), fill='#b3261f', width=9); im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex/ui/starmail.png'))
