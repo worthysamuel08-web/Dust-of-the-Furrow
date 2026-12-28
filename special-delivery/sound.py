@@ -34,4 +34,23 @@ def scene1():
     m.add(whoosh(.45), 6.72, .4); m.add(creak(1.5, 34), 8.6, .16, .3); m.add(whoosh(.4), 10.5, .4); m.add(clunk(90), 10.7, .5)
     m.add(boing(), 13.12, .32, .1); m.add(fades(sweep(.7, 520, 190), .02, .2), 13.1, .10); m.add(whoosh(.7, 200, 1200), 14.2, .22, -.3); m.add(clunk(70), 15.55, .35)
     return m
+def ding(): t = T(1.6); return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((1568, .6, .45), (3136, .25, .25), (4710, .12, .12)))
+def slurp(): t = T(.55); return noise(.55, 700, 3800) * (.5 + .5 * np.sin(2 * np.pi * (16 + 14 * t) * t)) * np.sin(np.pi * t / .55)
+def clang(): t = T(1.4); return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((140, .7, .10), (417, .45, .35), (733, .35, .30), (1190, .22, .22), (1931, .14, .12))) + noise(1.4, 200, 5000) * np.exp(-t / .03)
+def scene2():
+    m = Mix(18); hit = 14.25; m.add(fades(rumble(15.2), .02, .05), 0, .40)
+    for i in range(16):
+        at = i * .9 + .1
+        if at < hit - .1: m.add(beep(880 if i % 2 else 660), at, .05 if 5.6 < at < 7.6 else .08)
+    for i in range(16): m.add(flap(), .05 + i * .11, .55 * (1 - i / 20), .2 * (-1) ** i)  # pages flying off
+    for i in range(24): m.add(spark(), .3 + 13.6 * rng.random(), .09, .35)
+    m.add(creak(.35, 60), 5.45, .3, -.4); m.add(clunk(120), 5.77, .7, -.4)
+    m.add(ding(), 7.65, .42); m.add(whoosh(.2, 600, 3000), 7.75, .3); m.add(clunk(260), 7.9, .25); m.add(fades(noise(.6, 300, 1200), .05, .1), 8.3, .16); m.add(clunk(340), 8.9, .22); m.add(fades(noise(1.2, 3000, 9000), .3, .6), 8.4, .035)
+    m.add(slurp(), 9.75, .40); m.add(whoosh(.3), 12.4, .4); m.add(whoosh(.35, 200, 1800), hit - .33, .5); m.add(clang(), hit, .85); m.add(fades(sweep(.8, 420, 60), .01, .2), hit + .05, .12)
+    for i in range(10): m.add(spark(), hit + .5 * rng.random(), .3)
+    # outside: three coughs, then the engines catch
+    m.add(fades(noise(2.8, 150, 900), .02, .3), 15.2, .10)
+    for a, d in ((15.32, .13), (15.62, .11), (15.94, .15)): m.add(fades(roar(d + .1), .01, .09), a, .9); m.add(clunk(55), a, .5)
+    r = roar(1.8); t = T(1.8); m.add(fades(r[:len(t)] * np.minimum(1, t / .3) * (1 - .35 * t / 1.8), .01, .35), 16.2, 1.25); m.add(fades(sweep(1.4, 70, 210), .1, .6), 16.2, .2); m.add(whoosh(1.4, 200, 2200), 16.4, .5, .3)
+    return m
 if __name__ == '__main__': globals()['scene' + sys.argv[1]]().save(sys.argv[2])
