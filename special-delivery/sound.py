@@ -90,4 +90,35 @@ def cel1():
     m.add(bonk(), 15.30, .8); m.add(clunk(150), 15.30, 1)
     for i in range(5): m.add(pluck(nt(91 + (0, 3, 1, 4)[i % 4]), .12), 15.46 + i * .10, .10)
     m.add(brass(nt(50), .14), 15.62, .16); m.add(brass(nt(43), .2), 15.79, .18); return m
+def motor(d, f): t = T(d); return band(((np.cumsum(f * (1 + .1 * np.sin(2 * np.pi * 9 * t))) / SR) % 1) * 2 - 1, 80, 1800) * .7
+def doom(m, at, ks=(38, 41, 44), d=.9, g=.12): [m.add(brass(nt(k), d), at, g) for k in ks]
+def cel2():
+    m = Mix(8.4); m.add(fades(rumble(8.4), .02, .2), 0, .2); tune(m, .05, (45, 0, 52, 0), g=.18)
+    m.add(fades(noise(2.6, 30, 95), .8, .2), .3, .8); [m.add(brass(nt(k), .34), at, .10) for at, k in ((1.0, 33), (1.42, 34))]; doom(m, 1.84, (33, 39, 45), .8, .13); m.add(pluck(nt(93), .4), 1.84, .3)
+    m.add(whoosh(.2, 300, 4000), 2.6, .8); m.add(clang(), 2.76, .8); m.add(roar(.6) * np.exp(-T(.6) / .15), 2.76, .8); m.add(fades(noise(5.5, 200, 1500), .1, .3), 2.8, .10)
+    m.add(pop_(), 2.92, .8); m.add(clunk(180), 3.13, .7)
+    for i in range(8): m.add(creak(.3, 40 + 26 * (i % 2)), 3.25 + i * .39, .32, .3 * (-1) ** i); m.add(slide(.36, *((260, 430) if i % 2 else (430, 260))), 3.25 + i * .39, .09)
+    m.add(fades(motor(3.1, 72), .05, .05), 3.25, .10, .4); tune(m, 3.3, (57, 64, 60, 64, 56, 64, 59, 64, 57, 64, 60, 64, 62, 65, 68, 71, 74, 77, 80, 83), g=.22)
+    m.add(twang(120), 6.36, .6); m.add(whoosh(.3, 300, 5000), 6.38, 1); m.add(pop_(), 6.60, 1.2); m.add(slide(.28, 1300, 300), 6.78, .16); m.add(clang(), 7.05, .35)
+    m.add(pluck(nt(88)), 6.88, .3); m.add(slide(.75, 300, 1500, .03), 7.2, .15); m.add(whoosh(.9, 200, 2400), 7.15, .5); m.add(pop_(), 8.1, 1.3); return m
+def cel3():
+    m = Mix(14); w = noise(10.8, 180, 1500) * (.8 + .2 * np.sin(2 * np.pi * .9 * T(10.8))); m.add(fades(w, .05, .1), 0, .26); [m.add(brass(nt(k), .3), .42, .08) for k in (72, 76, 79)]; m.add(whoosh(.5), 0, .7)
+    m.add(slide(.3, 700, 300), 1.42, .12); m.add(pluck(nt(45)), 1.75, .5); m.add(slide(.85, 1500, 500, .01), 2.02, .16); m.add(whoosh(.85, 300, 4000), 2.02, .6)
+    tune(m, 2.9, (57, 64, 60, 64, 56, 64, 59, 64, 57, 64), g=.2); [m.add(brass(nt(k), .4), 5.02, .07) for k in (64, 70, 76)]; m.add(twang(170, .5), 5.02, .2)
+    m.add(brass(nt(52), .3), 6.05, .09); m.add(brass(nt(57), .3), 6.74, .09); [m.add(brass(nt(k), .5), 7.08, .08) for k in (60, 64, 69)]
+    m.add(slide(.2, 400, 620), 8.0, .14); m.add(pluck(nt(76)), 8.1, .35); m.add(slide(.2, 400, 700), 8.62, .14); m.add(pluck(nt(79)), 8.72, .35); m.add(pluck(nt(88)), 9.07, .35); [m.add(pluck(nt(k), .5), 9.4 + i * .05, .3) for i, k in enumerate((72, 76, 79, 84))]
+    for i in range(int(3.0 / .0625)): m.add(flap(), 9.95 + i * .0625, .38 if i < 14 else .22, .2 * (-1) ** i)
+    m.add(slide(.8, 1800, 500), 9.95, .14); m.add(whoosh(.8, 300, 4000), 10.0, .7); m.add(twang(98, 1.0), 10.75, .7); m.add(boing(), 10.8, .35)
+    for i, (k, d) in enumerate(((60, .2), (64, .2), (67, .2), (72, .5), (67, .2), (72, .9))): [m.add(brass(nt(k + o), d), 11.3 + (0, .2, .4, .6, 1.05, 1.22)[i], .07) for o in (0, 4, 7)]
+    m.add(slide(.14, 900, 250), 12.93, .16); m.add(clunk(60), 13.08, 1.1); m.add(noise(.3, 60, 700) * np.exp(-T(.3) / .07), 13.08, 1)
+    for i in range(7): m.add(pluck(nt(91 + (0, 3, 1, 4)[i % 4]), .12), 13.28 + i * .10, .10)
+    return m
+def cel4():
+    m = Mix(10.2); m.add(fades(noise(10.2, 2200, 5200) * (.5 + .5 * np.sin(2 * np.pi * 3.1 * T(10.2))) ** 3, .1, .3), 0, .035); tune(m, .05, (60, 0, 67, 0, 64, 0, 67, 0), g=.16)
+    m.add(whoosh(.3), 1.42, .5); m.add(slide(.3, 400, 800), 1.42, .09); m.add(ding(), 1.95, .3); m.add(creak(.3, 70), 2.66, .15); m.add(pop_(), 2.98, 1.3); m.add(slide(.25, 400, 1400), 2.98, .14); [m.add(brass(nt(k), .5), 3.0, .08) for k in (60, 64, 67, 72)]; m.add(clunk(200), 3.36, .5); m.add(clunk(120), 3.58, .5)
+    [m.add(brass(nt(k), .22), 4.6, .07) for k in (64, 70)]; m.add(brass(nt(58), .5), 5.45, .08)
+    m.add(fades(noise(1.1, 30, 200), .6, .1), 5.8, .9); m.add(slide(.8, 1200, 180), 5.95, .11); m.add(clunk(48), 6.75, 1.3); m.add(roar(.7) * np.exp(-T(.7) / .2), 6.75, .7); doom(m, 6.78, (33, 39, 45), .75, .13)
+    for i in range(9): m.add(pluck(nt(40), .08), 6.95 + i * .07, .2)
+    m.add(fades(motor(.42, 110), .03, .05), 7.15, .16, .4); m.add(ding(), 7.64, .55); [m.add(pluck(nt(k), .5), 7.66 + i * .07, .28) for i, k in enumerate((79, 84, 88))]
+    m.add(pluck(nt(88)), 8.46, .3); [m.add(brass(nt(k), d), at, .10) for k, at, d in ((67, 9.22, .12), (64, 9.38, .12), (60, 9.54, .12), (64, 9.70, .12))]; [m.add(brass(nt(k), .32), 9.86, .09) for k in (48, 60, 64, 67)]; m.add(clunk(90), 10.0, .4); return m
 if __name__ == '__main__': globals()[sys.argv[1]]().save(sys.argv[2])

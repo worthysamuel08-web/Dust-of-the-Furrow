@@ -1,7 +1,16 @@
-# Special Delivery, episode 1: "This Way Up" (2:00)
+# Special Delivery, episode 1: "This Way Up" 
 
 No narrator. **Bolt**: a huge, fearless goat courier. **Pip**: a tiny owl navigator, afraid of flying. **The black ship**: bird-shaped, silent, chasing them.
 
+## Short version, the one being made (2026-12-28, user asked for 40-50 s)
+47.2 s, four scenes in `cel/scene1.js` to `scene4.js`, sounds `cel1` to `cel4` in `sound.py` (cel1 loses 10.6-12.0 s).
+**Why the black ship chases them:** Bolt collected his parcel without signing for it. The ship only wants the signature; Pip thinks it is a thief. Clue: the second claw waves a clipboard in scene 2.
+1. 0:00 Falling. PIP: We're falling! We're falling! BOLT: We're not falling, Pip. We're delivering. Downwards. PIP: Then STEER! BOLT: I am steering! *(wheel comes off)* ...Huh.
+2. 0:15 The parcel. PIP: Bolt? Why did it get dark? *(claw)* It wants the parcel! BOLT: Nobody touches the mail but the customer!
+3. 0:23 The drop. BOLT: Got it! Pip! You have to fly! PIP: I'm scared of flying! BOLT: Pip... you're an owl! PIP: ...Oh. *(catches him)* I'm flying!
+4. 0:37 The delivery. PIP: So who is it for? *(label: BOLT)* BOLT: Oh! My new steering wheel! PIP: You ordered it?! BLACK SHIP (tiny, polite): Sir, you forgot to sign.
+
+# The earlier two-minute script (kept for later episodes)
 ## 1. Falling (0:00-0:16)
 *Alarms. Red lights. The mail ship drops towards a planet. Letters float everywhere. Bolt is laughing.*
 - PIP: We're falling! WE'RE FALLING!
