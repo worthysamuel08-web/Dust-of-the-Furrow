@@ -1,0 +1,1 @@
+All from freesound.org, Creative Commons 0 (no credit needed). Sound ids: goat1 691476, goat2 683259, goat3 677220, smack 680108, thud 616295, timp 573282, chirp 812036, love 577768, leaves 593492, whistup 497092, whistdn 497093, gallop 479698, birds 164483. The music is made in sound.py.

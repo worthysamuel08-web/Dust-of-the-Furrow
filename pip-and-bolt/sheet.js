@@ -1,0 +1,10 @@
+const DUR = 1; const put = (x, y, s, fn, k = 1) => { cx.fillStyle = 'rgba(70,45,30,.0)'; push(); M = [s*k, 0, 0, s, x, y]; LWS = s > .8 ? .95 : .72; fn(); LWS = 1; pop(); };
+const jets = (a, y) => { for (const k of [-1]) for (let i = 0; i < 4; i++) egg(k*(190+i*62), y-i*12, 22+i*13, 20+i*12, '#fffaf0', {lw: 7, shade: '#d5dbe4'}); };
+const CHG = {sx: 1.16, sy: .9, tip: .07, head: [290, -300], ha: .86, tail: .7, feet: [[330, -46, -.3], [270, -100, -.4], [-330, -30, .5], [-270, -90, .6]], f: {lid: .34, tilt: .75, nos: 1, grit: 1, lx: .6, smile: 0, beard: 1.1, ear: .35}};
+function draw(ctx) { cx = ctx; cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#fbf1dc'; cx.fillRect(0, 0, 1080, 1920);
+  put(330, 650, .78, () => goat({f: {smile: 1.2, lid: .3}})); put(885, 540, .62, () => pip({wl: .5, wr: .5, lx: -.3}));
+  put(290, 1040, .56, () => goat(CHG)); put(820, 1000, .56, () => goat({sx: .5, sy: 1.18, head: [120, -420], ha: .12, hs: [.8, 1.1], tail: 1, feet: [[70, 0], [110, -4], [-100, 0], [-60, -4]], f: {ac: .95, spiral: 1, lid: 0, horn: .7, brow: .7, tilt: -.3, smile: -.6, ear: -.3}}));
+  put(280, 1480, .56, () => goat({f: {red: 1, grit: 1, tilt: .8, lid: .28, pup: .5, nos: 1, ear: 0, smile: 0}, over() { push(); mv(200, -505); jets(0, 0); pop(); }}));
+  put(790, 1490, .56, () => goat({lift: 1, front: true, head: [150, -440], feet: [[330, -330, -1.6], [240, -120, .4], [-230, -90, .5], [-160, -60, .3]], f: {lid: 0, brow: 1, pup: .55, lx: 0, tilt: -.3, smile: .7, ear: .2}}));
+  const y = 1840; put(120, y, .62, () => pip({lid: .46, tuft: -1.0, wl: .1, wr: .1})); put(345, y-10, .62, () => pip({puff: 1, pop: 1, pup: .22, wl: 1.35, wr: 1.35, beak: .6, tuft: .4})); put(560, y, .62, () => pip({low: .3, lid: .16, tl: -.6, tr: .7, smirk: 1, turn: .4, lx: .5, wl: .15, wr: .2}));
+  put(760, y, .62, () => pip({low: .38, hug: 1, wl: -.75, wr: -.75, wlen: .82, tuft: .3, blush: 1, hold() { apple(0, -70, .8); }})); push(); M = [1, 0, 0, 1, 0, 0]; LWS = .75; pipSmear(985, y-100, -.35, 150, .5); LWS = 1; pop(); }
