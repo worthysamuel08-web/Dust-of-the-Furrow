@@ -13,12 +13,16 @@ function path(p, closed = true, raw = false) {
   for (let i = 0; i < (closed ? n : n - 1); i++) { const a = g(i-1), b = g(i), c = g(i+1), d = g(i+2), k = 1/5.4, t1 = b[2] ? 0 : k, t2 = c[2] ? 0 : k; P.bezierCurveTo(b[0]+(c[0]-a[0])*t1, b[1]+(c[1]-a[1])*t1, c[0]-(d[0]-b[0])*t2, c[1]-(d[1]-b[1])*t2, c[0], c[1]); }
   if (closed) P.closePath(); return P;
 }
+// the lamp: [colour, width], a thin lit edge on the side away from the shadow
+let RIM = ['rgba(255,244,205,.62)', 6];
+function rim(P, lw) { cx.save(); cx.clip(P); const w = lw*.5+RIM[1]*LWS, B = new Path2D(); B.rect(-4000, -4000, 9000, 9000); B.addPath(P, new DOMMatrix([1,0,0,1,w*.75,w*.85])); cx.fillStyle = RIM[0]; cx.fill(B, 'evenodd'); cx.restore(); }
 function paint(P, fill, o = {}) {
   const lw = (o.lw ?? 9)*LWS; cx.lineJoin = cx.lineCap = 'round'; cx.strokeStyle = o.ink || INK;
   if (lw) { cx.save(); cx.translate(lw*.22, lw*.32); cx.lineWidth = lw; cx.stroke(P); cx.restore(); }
   cx.fillStyle = fill; cx.fill(P);
   if (o.shade) { cx.save(); cx.clip(P); const d = o.sd || [-20, -22], B = new Path2D(); B.rect(-4000, -4000, 9000, 9000); B.addPath(P, new DOMMatrix([1,0,0,1,d[0],d[1]])); cx.fillStyle = o.shade; cx.fill(B, 'evenodd'); cx.restore(); }
   if (o.inside) { cx.save(); cx.clip(P); o.inside(); cx.restore(); }
+  if (o.shade && RIM[1] && (o.lw ?? 9) >= 7) rim(P, lw);
   if (lw) { cx.lineWidth = lw * .82; cx.stroke(P); } return P;
 }
 const blob = (p, fill, o) => paint(path(p), fill, o);

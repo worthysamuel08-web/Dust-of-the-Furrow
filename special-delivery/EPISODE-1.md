@@ -86,3 +86,5 @@ Characters approved 2026-12-28. Scene 1 in the 2D style: `cd special-delivery/ce
 
 ## Voices and final build
 Google Gemini 3.8 Flash TTS: Bolt = Algenib, Pip = Leda, black ship = Achernar. `voice/say.py` records (free plan: 3 requests a minute), takes are in `voice/takes`, `voice/place.py` times them and writes the mouths and captions (`cel/voice.js`), `episode.sh` joins everything.
+
+**Version 3:** close-ups and cuts on the jokes (`cut()` lists in each scene), soft backgrounds, lit edges, sun rays, a tumbling fall, and a full score (`score.py`). Order: `sound.py` cel1-4 with `tune` muted, `score.py`, `voice/place.py`, `film.mjs` per scene, `episode.sh`.
