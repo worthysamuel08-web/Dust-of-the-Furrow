@@ -9,7 +9,7 @@ function draw(ctx) { cx = ctx; cx.setTransform(1,0,0,1,0,0); cx.fillStyle = '#f1
   cx.fillStyle = '#e0a577'; cx.fillRect(0, 1262, 1080, 658); cx.fillStyle = INK; cx.fillRect(0, 1258, 1080, 6);
   shadow(400, 1208, 190); shadow(815, 1208, 62); put(400, 1165, .92, () => human(STAND, B({turn: .28, lx: .5, ly: .2}))); put(815, 1204, .50, () => pipBird(O({turn: -.35, lx: -.5, ly: -.3, beak: .5, wa: .75, sp: 1})));
   shadow(165, 1866, 90); shadow(455, 1866, 80); put(165, 1838, .47, () => human(WALK, B({turn: .6, lx: .4, jaw: .12})));
-  put(455, 1840, .47, () => human({...THUMB, perch: [-1, () => { sc(.44); LWS *= .85; pipBird(O({turn: .5, lx: .6, tilt: -.5, beak: .2, pup: .75, wa: -1.15})); LWS /= .85; }]}, B({turn: -.2, lx: -.3, ly: 0, jaw: .5})));
+  put(455, 1840, .47, () => human({...THUMB, perch: [-1, () => { sc(.44); LWS *= .85; pipBird(O({turn: .5, lx: .6, tilt: -.5, beak: .2, pup: .75, wa: -1.35})); LWS /= .85; }]}, B({turn: -.2, lx: -.3, ly: 0, jaw: .5})));
   const close = (x, y, r, q, fn) => { cx.save(); cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = q; cx.fill(); cx.clip(); fn(); cx.restore(); cx.lineWidth = 8; cx.strokeStyle = INK; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.stroke(); };
   close(850, 1470, 195, '#7fb3a4', () => put(845, 2470, 1.0, () => human({...STAND, arms: [[-.14, -.08], [.16, .10]]}, B({turn: .2, jaw: .95, smile: 1.5, low: .12, brow: .5, cap: 0})))); close(850, 1790, 112, '#f1dfb8', () => put(850, 1990, .78, () => pipBird(O({turn: -.2, beak: .75, smile: 1.3}))));
   cx.fillStyle = INK; cx.font = '46px Lilita'; cx.textAlign = 'left'; cx.fillText('BOLT', 40, 1235); cx.fillText('PIP', 920, 1235); }
