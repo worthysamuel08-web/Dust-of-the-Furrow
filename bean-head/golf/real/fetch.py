@@ -10,8 +10,11 @@ MODELS = {  # models and materials, with texture size
     'red_brick_03': '1k', 'grey_roof_tiles_02': '1k', 'rough_pine_door': '1k',
     # the windshield film (../../racer)
     'caged_hanging_light': '1k', 'hanging_industrial_lamp': '1k', 'vintage_oil_lamp': '1k', 'metal_tool_chest': '1k', 'wooden_table_02': '1k', 'bench_vice_01': '1k', 'old_tyre': '1k', 'rusted_wheel_rim_01': '1k', 'oil_tin': '1k', 'metal_jerrycan': '1k', 'wooden_bucket_01': '2k', 'small_oil_can_01': '1k', 'can_rusted': '1k', 'wooden_crate_01': '1k', 'wooden_ladder_02': '1k', 'Barrel_01': '1k', 'adjustable_wrench': '1k',
-    'concrete_floor_worn_001': '2k', 'gravel_road': '2k', 'sandy_gravel_02': '2k', 'gravelly_sand': '2k', 'wood_planks_grey': '1k', 'clean_asphalt': '2k', 'worn_brick_wall': '2k', 'worn_corrugated_iron': '1k', 'wood_planks_dirt': '1k', 'metal_plate_02': '1k'}
-SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k', 'dirt_bike_track_01': '4k', 'rural_asphalt_road': '4k'}
+    'concrete_floor_worn_001': '2k', 'gravel_road': '2k', 'sandy_gravel_02': '2k', 'gravelly_sand': '2k', 'wood_planks_grey': '1k', 'clean_asphalt': '2k', 'worn_brick_wall': '2k', 'worn_corrugated_iron': '1k', 'wood_planks_dirt': '1k', 'metal_plate_02': '1k',
+    # the chip bag film (../../chips)
+    'CashRegister_01': '1k', 'wall_clock': '1k', 'sweet_potato': '1k', 'modular_industrial_pipes_01': '1k', 'propane_tank': '1k', 'wicker_basket_01': '1k', 'industrial_storage_cart': '1k', 'ceiling_fan': '1k', 'electric_stove': '1k', 'painted_wooden_shelves': '1k', 'wooden_display_shelves_01': '1k', 'metal_stool_01': '1k', 'brass_pot_01': '1k', 'hand_truck': '1k', 'fir_sapling_medium': '1k', 'rock_face_01': '1k',
+    'square_tiled_wall': '2k', 'interior_tiles': '2k', 'checkered_pavement_tiles': '2k', 'worn_tile_floor': '2k', 'yellow_plaster': '1k', 'rock_face_03': '2k', 'asphalt_02': '2k', 'rocky_terrain_02': '2k'}
+SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k', 'dirt_bike_track_01': '4k', 'rural_asphalt_road': '4k', 'abandoned_factory_canteen_01': '1k', 'fouriesburg_mountain_midday': '4k'}
 def get(url, path=None):
     if path:
         if os.path.exists(path): return

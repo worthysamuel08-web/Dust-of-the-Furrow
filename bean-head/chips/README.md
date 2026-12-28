@@ -1,0 +1,5 @@
+# The chip bag film ("The 'Half-Empty' Bag That Saved a Snack Empire")
+Script is the owner's. `stage.js` renderer and finishing pass, `bag.js` foil bags and chips, `kitchen.js` set of Scene 1, `cast.js` characters.
+- Props: `python3 ../golf/real/fetch.py`. Preview: `FILM=chips SCENE=1 node bean-head/rail-fire/render.mjs <frames> 540 24 0/3`, sound `mix1.sh <out.wav>`.
+- Narration: `voice/say.py` (Charon). `voice/takes/` holds scenes 2, 3, 4; scenes 1 and 5 use a stand-in until the daily limit resets.
+- The seven looks: chips, rollers, rivets, potatoes and shelf stock are instanced; scanned PBR surfaces; clear coat on foil and enamel; mirrored floor; neon, lamps and gas gun bloom; sunbeams; grade in `stage.js`.
