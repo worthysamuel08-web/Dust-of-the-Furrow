@@ -5,3 +5,4 @@ Script is the owner's. `stage.js` renderer and finishing pass, `bag.js` foil bag
 - The seven looks: chips, rollers, rivets, potatoes and shelf stock are instanced; scanned PBR surfaces; clear coat on foil and enamel; mirrored floor; neon, lamps and gas gun bloom; sunbeams; grade in `stage.js`.
 - Scene 2: `scene2.js` with `store.js` (packing table, poster wall, split shelves), sound `mix2.sh`. `voice2.mp3` is the Charon take, 1.12 times faster.
 - Scene 3: `scene3.js` with `road.js` (yard, cliff road, bumps the trucks really drive over) and `truck.js` (truck with a cutaway window), sound `mix3.sh`, `voice3.mp3` (Charon, 1.12 times faster). Breaking chips: `pieces()` in `bag.js`.
+- Scene 4: `scene4.js` in the store with `gas.js` (nitrogen bubbles, stale-air ribbons), sound `mix4.sh`, `voice4.mp3` (Charon, 1.12 times faster). The take still says "trapped oxygen"; `voice/say.py` holds the new lines for Scenes 4 and 5, to be recorded when the daily limit resets.

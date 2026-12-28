@@ -6,8 +6,8 @@ LINES = {
  '1': [('curious, storytelling, intrigued', 'In 1968, a small-town snack maker named Arthur filled every chip bag halfway with chips... <short pause> and pumped the rest full of gas.'), ('sarcastic', 'Customers felt cheated, calling him a scammer who was selling expensive air.')],
  '2': [('confident, upbeat', 'Across town, a giant snack company packed their bags to the absolute brim with crunchy chips.'), ('matter-of-fact, quoting a boastful poster', "No wasted space, no fake air, their posters boasted, stealing almost all of Arthur's customers overnight.")],
  '3': [('faster pace, rising tension', 'Then both brands loaded thousands of boxes onto delivery trucks bound for bumpy mountain roads. <short pause>'), ('urgent', "Inside the rival's overstuffed bags, the tightly packed chips slammed together with every single bump.")],
- '4': [('dramatic, low voice', "Worse yet, trapped oxygen turned the rival's chips soggy and stale before they even hit the shelves. <long pause>"), ('shocked, amazed', "When stores opened Arthur's half-empty bags, every single chip came out crisp and unbroken.")],
- '5': [('warm, assured', "Arthur's air was actually pure nitrogen, acting like a protective pillow that blocked oxygen and cushioned every bump. <short pause>"), ('triumphant', 'Today, every snack company on Earth copies his trick.')]}
+ '4': [('dramatic, low voice', "Worse yet, trapped air turned the rival's chips soggy and stale before they even hit the shelves. <long pause>"), ('shocked, amazed', "When stores opened Arthur's half-empty bags, every single chip came out crisp and unbroken.")],
+ '5': [('warm, assured', "Arthur's air was actually pure nitrogen, acting like a protective pillow that blocked oxygen and cushioned every bump. <short pause>"), ('triumphant', 'Today, snack companies all over the world use the same trick.')]}
 def say(k, out):
     f = f'{out}/scene_{k}.wav'
     if os.path.exists(f): return k, 'have'

@@ -5,3 +5,4 @@
 - crunch: Eating Chips (Loud) by ultradust (CC BY 4.0, credit in the video description) https://freesound.org/people/ultradust/sounds/167190/
 - thud, smack: from ../../../pip-and-bolt/sfx; cheer: from ../../racer/sfx
 - engine, gravel: from ../../racer/sfx (made for that film); door: `slab-thud` from ../../rail-fire/sfx (Heavy Metal Thud on Ground by 7of9Designs, CC0)
+- chime: from ../../golf/sfx (Metal Windchime by nlux, CC0)
