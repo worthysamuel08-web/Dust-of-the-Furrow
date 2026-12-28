@@ -1,4 +1,4 @@
-# Sound effects, all synthesised (no credits needed). python3 sound.py <scene> out.wav
+# Sound effects, all synthesised (no credits needed). python3 sound.py <function, e.g. cel1> out.wav
 import sys, wave
 import numpy as np
 SR = 48000; rng = np.random.default_rng(7)
@@ -59,20 +59,35 @@ def twang(f, d=.7): t = T(d); return sum(np.sin(2 * np.pi * f * k * t * (1 + .03
 def pop_(): t = T(.09); return np.sin(2 * np.pi * np.cumsum(300 + 1500 * t / .09) / SR) * np.exp(-t / .03)
 def pluck(f, d=.22): t = T(d); return sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * (12 + 7 * k)) / k for k in (1, 2, 3, 4))
 def brass(f, d): t = T(d); return fades(sum(np.sin(2 * np.pi * f * k * t) / k * min(1, 1.4 - k * .1) for k in range(1, 9)) * (.8 + .2 * np.sin(2 * np.pi * 6 * t)), .02, .08)
-def sceneG():
-    m = Mix(7.4); m.add(fades(rumble(7.4), .02, .3), 0, .20); n = lambda k: 440 * 2 ** ((k - 69) / 12)
-    # a scurrying pizzicato tune that stops dead when the wheel comes off
-    for i, k in enumerate((57, 64, 60, 64, 56, 64, 59, 64, 57, 64, 60, 64, 62, 59, 56, 52)): m.add(pluck(n(k)), i * .143 + .02, .30); m.add(pluck(n(k + 12), .15), i * .143 + .09, .13)
-    for t, a, b in ((.04, 500, 1500), (.44, 1500, 480)): m.add(slide(.32, a, b), t, .16); m.add(whoosh(.35), t, .5)
-    for i in range(4): m.add(creak(.22, 70 + 25 * (i % 2)), .02 + i * .286, .16)
-    m.add(slide(.2, 400, 260), 1.0, .14); m.add(whoosh(.18, 400, 4000), 1.2, .7); m.add(brass(n(76), .16), 1.32, .13); m.add(brass(n(76), .16), 1.60, .13)
-    m.add(creak(.26, 45), 2.58, .5); m.add(slide(.26, 240, 420), 2.58, .16); m.add(pop_(), 2.86, 1.1); m.add(clang(), 2.86, .5); m.add(twang(110), 2.88, .55); m.add(whoosh(.25), 2.84, .7)
-    for i, k in enumerate((72, 76, 79)): m.add(brass(n(k), .5), 2.98, .055)
-    for i in range(14): m.add(spark(), 2.9 + 4.3 * rng.random(), .16)
-    m.add(pluck(n(88)), 3.36, .35); m.add(slide(.22, 700, 900), 3.52, .08); m.add(slide(.18, 500, 150), 3.94, .22)
-    m.add(twang(196, .9), 4.12, .55); m.add(clang(), 4.14, .35); [m.add(brass(n(k), .42), 4.12, .11) for k in (59, 65, 68, 74)]; m.add(noise(.2, 200, 1200) * np.exp(-T(.2) / .05), 4.12, .8)
-    m.add(slide(.6, 640, 210), 4.70, .16); m.add(slide(.3, 260, 520), 4.95, .10); m.add(pluck(n(45)), 5.22, .5)
-    m.add(slide(.27, 1300, 420), 5.52, .22); t = T(1.4); m.add(sum(np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d in ((523, .5), (1244, .35), (2093, .2))) * .4, 5.80, .8); m.add(clunk(150), 5.80, 1)
-    for i in range(9): m.add(pluck(n(91 + (0, 3, 1, 4)[i % 4]), .12), 6.02 + i * .11, .10 * (1 - i / 14))
-    m.add(brass(n(50), .16), 6.84, .16); m.add(brass(n(43), .34), 7.02, .18); return m
-if __name__ == '__main__': globals()['scene' + sys.argv[1]]().save(sys.argv[2])
+def tune(m, at, notes, step=.143, g=.26):
+    for i, k in enumerate(notes):
+        if k: m.add(pluck(nt(k)), at + i * step, g); m.add(pluck(nt(k + 12), .15), at + i * step + step / 2, g * .42)
+def nt(k): return 440 * 2 ** ((k - 69) / 12)
+def bonk(): t = T(1.4); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d in ((523, .5), (1244, .35), (2093, .2))) * .4
+def cel1():
+    m = Mix(16); t = T(2.2)  # outside: engines, a long falling whistle, tumbling
+    m.add(fades(roar(2.2), .01, .05), 0, .50); m.add(slide(2.2, 1900, 420, .012), 0, .13); m.add(whoosh(.55), 1.02, .7); m.add(slide(.45, 500, 1400), 1.05, .10)
+    for i in range(16): m.add(flap(), .1 + i * .13, .22, .3 * (-1) ** i)
+    m.add(fades(rumble(13.8), .02, .3), 2.2, .17); tune(m, 2.2, (57, 64, 60, 64, 56, 64), g=.32)  # the panic tune
+    for i in range(4): m.add(creak(.2, 70 + 25 * (i % 2)), 2.22 + i * .22, .14)
+    for a, u, v in ((2.25, 500, 1500), (2.62, 1500, 500), (2.96, 600, 1000)): m.add(slide(.24, u, v), a, .13); m.add(whoosh(.28), a, .5)
+    m.add(pop_(), 3.12, .5); tune(m, 3.35, (45, 0, 52, 0, 45, 0, 52, 0, 44, 0, 52, 0, 44, 0, 50, 0), g=.17)  # strolling, not a care in the world
+    m.add(slide(.12, 500, 900), 5.62, .12); m.add(pluck(nt(88)), 5.68, .30); m.add(slide(.7, 900, 220), 5.85, .10); m.add(clunk(150), 5.88, .4); m.add(clunk(150), 6.23, .3)
+    m.add(brass(nt(44), .45), 6.55, .13)
+    for i in range(5): m.add(whoosh(.10, 600, 3000), 3.25 + i * .21, .20)
+    m.add(slide(.25, 420, 1100), 4.58, .09); m.add(whoosh(.3), 4.6, .4); m.add(pluck(nt(93)), 5.04, .3)
+    for i in range(4): m.add(creak(.22, 60 + 30 * (i % 2)), 8.45 + i * .3, .22)
+    m.add(slide(.10, 420, 240), 7.27, .16); m.add(whoosh(.2, 400, 4000), 7.33, .8); [m.add(brass(nt(k), .5), 7.38, .10) for k in (64, 70, 76)]; m.add(twang(150, .5), 7.38, .3); m.add(slide(.25, 500, 260), 8.05, .10)
+    tune(m, 8.4, (57, 64, 60, 64, 56, 64, 59, 64, 57), g=.28); m.add(brass(nt(76), .14), 8.62, .08); m.add(brass(nt(76), .14), 9.12, .08)
+    m.add(creak(.3, 45), 9.72, .5); m.add(slide(.32, 220, 460), 9.72, .17); m.add(pop_(), 10.05, 1.1); m.add(clang(), 10.05, .5); m.add(twang(110), 10.07, .55); m.add(whoosh(.25), 10.02, .7); [m.add(brass(nt(k), .45), 10.16, .055) for k in (72, 76, 79)]
+    for i in range(22): m.add(spark(), 10.1 + 5.7 * rng.random(), .15)
+    for i in range(10): m.add(spark(), 10.7 + .8 * rng.random(), .32)
+    for i in range(3): m.add(beep(880 if i % 2 else 660), 10.62 + i * .4, .13)
+    m.add(slide(.18, 300, 900), 10.92, .13); m.add(pluck(nt(81)), 11.27, .28); z = T(.24); m.add(fades(((z * 118 % 1) * 2 - 1) * (.6 + .4 * rng.random(len(z))) * .6 + .5 * noise(.24, 2000, 9000)), 11.52, .55); m.add(slide(.3, 900, 200), 11.78, .13)
+    m.add(pluck(nt(88)), 12.42, .32); m.add(slide(.2, 700, 900), 12.6, .07); m.add(slide(.18, 500, 150), 13.12, .22)  # looks... looks again...
+    m.add(twang(196, .9), 13.30, .55); m.add(clang(), 13.32, .35); [m.add(brass(nt(k), .42), 13.30, .11) for k in (59, 65, 68, 74)]; m.add(noise(.2, 200, 1200) * np.exp(-T(.2) / .05), 13.30, .8)
+    m.add(slide(.6, 640, 210), 13.90, .15); m.add(clunk(200), 14.30, .4, -.4); m.add(slide(.3, 260, 520), 15.0, .09); m.add(slide(.24, 1300, 420), 15.05, .22)
+    m.add(bonk(), 15.30, .8); m.add(clunk(150), 15.30, 1)
+    for i in range(5): m.add(pluck(nt(91 + (0, 3, 1, 4)[i % 4]), .12), 15.46 + i * .10, .10)
+    m.add(brass(nt(50), .14), 15.62, .16); m.add(brass(nt(43), .2), 15.79, .18); return m
+if __name__ == '__main__': globals()[sys.argv[1]]().save(sys.argv[2])

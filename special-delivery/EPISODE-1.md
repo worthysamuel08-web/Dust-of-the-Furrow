@@ -69,3 +69,5 @@ No narrator. **Bolt**: a huge, fearless goat courier. **Pip**: a tiny owl naviga
 The realistic 3D version was rejected as static. The episode is now a 2D cel cartoon in the American theatrical slapstick manner: bold ink, squash and stretch, painted mid-century backgrounds. Code is in `cel/`; first test is `cel/gag.js` (7.4 s).
 
 Characters (2026-12-28, user's notes): Bolt has a normal human-like body, arms, legs and posture in goat form (hoof-tipped fingers, hooves), with a smile, teeth and tongue. Pip stays the size of a real bird. Drawn in `cel/figure.js`, sheet in `cel/sheet.js`.
+
+Characters approved 2026-12-28. Scene 1 in the 2D style: `cd special-delivery/cel; python3 ../sound.py cel1 s.wav; node film.mjs scene1.js film out.mp4 s.wav`. Shared stagecraft (cabin, camera, actors, captions) is in `cel/play.js`.
