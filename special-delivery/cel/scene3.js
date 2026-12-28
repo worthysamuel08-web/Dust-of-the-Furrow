@@ -1,6 +1,6 @@
 // The drop: "you're an OWL." 14 seconds.
-const DUR = 14, TALK = [['bolt', .45, 1.15, 3], ['bolt', 3.0, 3.35, 1], ['bolt', 3.45, 4.25, 4], ['pip', 4.45, 5.75, 6], ['bolt', 6.05, 6.35, 1], ['bolt', 6.75, 7.55, 3], ['pip', 9.35, 9.8, 1], ['pip', 11.45, 12.75, 5]], talk = talker(TALK);
-const CAP = [[.45, 1.4, 'GOT IT!'], [3.0, 3.42, 'PIP!'], [3.45, 3.8, 'YOU HAVE'], [3.8, 4.4, 'TO FLY!'], [4.45, 4.8, "I'M SCARED", 'pip'], [4.8, 5.05, 'OF', 'pip'], [5.05, 5.95, 'FLYING!', 'pip'], [6.05, 6.65, 'PIP...'], [6.75, 7.05, "YOU'RE AN"], [7.05, 7.72, 'OWL!'], [9.35, 10.0, '...OH.', 'pip'], [11.45, 11.9, "I'M", 'pip'], [11.9, 12.85, 'FLYING!', 'pip']];
+const DUR = 14, talk = vox(3);
+const CAP = WORDS[3];
 const kick = (T, a = 1) => [[-.55-.35*sin(T*11)*a, -1.25-.3*sin(T*11-1)*a, .3, -1], [.45+.35*sin(T*11+2)*a, .15+.35*sin(T*11+1)*a, -.3, 1]];
 function two(T) { // both of them, falling
   const tb = talk('bolt', T), tp = talk('pip', T), look = T < 2.9 ? K(T, 0, [1.45, 1, .15, 's']) : 0, sh_ = T > 5.0 && T < 5.9 ? 1 : 0;

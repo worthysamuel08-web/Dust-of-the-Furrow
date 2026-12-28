@@ -1,6 +1,6 @@
 // The parcel: it gets dark, the black ship reaches in, and Bolt will not let go of the mail. 8.4 seconds.
-const DUR = 8.4, TALK = [['pip', .45, .75, 1], ['pip', 1.0, 1.75, 4], ['pip', 2.98, 3.85, 4], ['bolt', 4.05, 4.75, 4], ['bolt', 4.80, 5.95, 5]], talk = talker(TALK);
-const CAP = [[.45, .95, 'BOLT?', 'pip'], [1.0, 1.35, 'WHY DID', 'pip'], [1.35, 1.95, 'IT GET DARK?', 'pip'], [2.98, 3.35, 'IT WANTS', 'pip'], [3.35, 4.0, 'THE PARCEL!', 'pip'], [4.05, 4.42, 'NOBODY'], [4.42, 4.78, 'TOUCHES'], [4.80, 5.15, 'THE MAIL'], [5.15, 5.42, 'BUT THE'], [5.42, 6.15, 'CUSTOMER!']];
+const DUR = 8.4, talk = vox(2);
+const CAP = WORDS[2];
 function hole(T, k) { if (k <= 0) return; const P = path(Array.from({length: 18}, (_, i) => { const a = i*PI/9, r = (i%2 ? 150 : 236)*k*(.85+.3*R(i, 77)); return [965+cos(a)*r*.86, 985+sin(a)*r*1.15, 1]; })); paint(P, '#2c2f6b', {lw: 13, inside() { blob([[700, 1050], [1300, 1000], [1300, 1400], [700, 1400]], '#7a4f97', {lw: 0}); for (let i = 0; i < 9; i++) egg(800+R(i, 78)*330, 760+R(i, 79)*420, 4, 4, '#ffeec2', {lw: 0}); }}); }
 function draw(ctx, T) { start(ctx); T += 1e-6; const G_ = 14.6+T, tb = talk('bolt', T), tp = talk('pip', T), hit = 2.78, go = 6.38, fr = Math.round(T*FPS), dark = K(T, 0, [.25, .62, .5, 's'], [hit, .16, .3, 's']);
   const tug = T > 3.25 && T < go ? sin((T-3.25)*2*PI*1.25) : 0, u = K(T, 0, [go, 1, .24, 'i']), suck = K(T, 0, [7.15, 1, .75, 's']);

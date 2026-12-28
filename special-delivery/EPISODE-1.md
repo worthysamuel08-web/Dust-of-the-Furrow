@@ -83,3 +83,6 @@ The realistic 3D version was rejected as static. The episode is now a 2D cel car
 Characters (2026-12-28, user's notes): Bolt has a normal human-like body, arms, legs and posture in goat form (hoof-tipped fingers, hooves), with a smile, teeth and tongue. Pip stays the size of a real bird. Drawn in `cel/figure.js`, sheet in `cel/sheet.js`.
 
 Characters approved 2026-12-28. Scene 1 in the 2D style: `cd special-delivery/cel; python3 ../sound.py cel1 s.wav; node film.mjs scene1.js film out.mp4 s.wav`. Shared stagecraft (cabin, camera, actors, captions) is in `cel/play.js`.
+
+## Voices and final build
+Google Gemini 3.8 Flash TTS: Bolt = Algenib, Pip = Leda, black ship = Achernar. `voice/say.py` records (free plan: 3 requests a minute), takes are in `voice/takes`, `voice/place.py` times them and writes the mouths and captions (`cel/voice.js`), `episode.sh` joins everything.

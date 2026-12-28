@@ -1,6 +1,6 @@
 // Scene 1, "Falling": 16 seconds.
-const DUR = 14.6, TALK = [['pip', .35, 1.05, 3], ['pip', 1.30, 2.10, 3], ['bolt', 3.25, 4.35, 5], ['bolt', 4.65, 5.45, 4], ['bolt', 5.80, 6.45, 2], ['pip', 7.10, 7.95, 2], ['bolt', 8.62, 9.55, 4], ['bolt', 14.42, 14.85, 1]], talk = talker(TALK);
-const CAP = [[.35, .62, "WE'RE", 'pip'], [.62, 1.12, 'FALLING!', 'pip'], [1.30, 1.55, "WE'RE", 'pip'], [1.55, 2.2, 'FALLING!', 'pip'], [3.25, 3.75, "WE'RE NOT"], [3.75, 4.1, 'FALLING,'], [4.1, 4.5, 'PIP.'], [4.65, 4.95, "WE'RE"], [4.95, 5.65, 'DELIVERING.'], [5.80, 6.7, 'DOWNWARDS.'], [7.10, 7.42, 'THEN', 'pip'], [7.42, 8.25, 'STEER!', 'pip'], [8.62, 8.85, 'I'], [8.85, 9.12, 'AM'], [9.12, 9.72, 'STEERING!'], [14.42, 15.0, '...HUH.']];
+const DUR = 14.6, talk = vox(1);
+const CAP = WORDS[1];
 function outside(T) {
   CAM = {z: 1+.05*T, x: 540, y: 960, r: -.05+.03*sin(T*3), k: 12*sin(T*41)}; view(.3); cx.drawImage(SP_, -260, -120, 1700, 2300); view(.6); const g = 1.25+.32*T; cx.drawImage(PL, 540-600*g*.9, 1000-T*70, 1300*g*.9, 1300*g*.9);
   cx.lineCap = 'round'; view(1); for (let i = 0; i < 16; i++) { const u = (R(i, 3)+T*(1.6+R(i, 2)))%1, x = -100+R(i, 1+floor(R(i, 3)+T*(1.6+R(i, 2))))*1300; line([[x-u*420, 2100-u*2600], [x-u*420-46, 2100-u*2600-240]], [1, 5, 1], 'rgba(255,240,208,.6)'); }
