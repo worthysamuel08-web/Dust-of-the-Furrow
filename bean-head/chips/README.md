@@ -4,3 +4,4 @@ Script is the owner's. `stage.js` renderer and finishing pass, `bag.js` foil bag
 - Narration: `voice/say.py` (Charon). `voice/takes/` holds scenes 2, 3, 4; scenes 1 and 5 use a stand-in until the daily limit resets.
 - The seven looks: chips, rollers, rivets, potatoes and shelf stock are instanced; scanned PBR surfaces; clear coat on foil and enamel; mirrored floor; neon, lamps and gas gun bloom; sunbeams; grade in `stage.js`.
 - Scene 2: `scene2.js` with `store.js` (packing table, poster wall, split shelves), sound `mix2.sh`. `voice2.mp3` is the Charon take, 1.12 times faster.
+- Scene 3: `scene3.js` with `road.js` (yard, cliff road, bumps the trucks really drive over) and `truck.js` (truck with a cutaway window), sound `mix3.sh`, `voice3.mp3` (Charon, 1.12 times faster). Breaking chips: `pieces()` in `bag.js`.

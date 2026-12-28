@@ -10,10 +10,10 @@ import { Reflector } from '/node_modules/three/examples/jsm/objects/Reflector.js
 import { PH, makeFly, makePaint } from '../golf/real.js';
 export const OVER = 1; // layer: see-through things (gas, sparkles) that must also cover the characters
 const VS = 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }';
-export async function makeStage({ hdr, env = .5, exposure = 1.05, bg = '#1a2238', bloom = [.3, .55, 1.25], grade = {}, fov = 46 }) {
+export async function makeStage({ hdr, env = .5, exposure = 1.05, bg = '#1a2238', bloom = [.3, .55, 1.25], grade = {}, fov = 46, sky = 0 }) {
   await document.fonts.load('40px Lilita'); const W = +(new URLSearchParams(location.search).get('w') || 540), H = W * 16 / 9;
   const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), preserveDrawingBuffer: true, antialias: true }); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = exposure;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, W / H, .05, 300), e = await new HDRLoader().loadAsync(PH + hdr + '.hdr'); e.mapping = THREE.EquirectangularReflectionMapping; scene.environment = e; scene.environmentIntensity = env; scene.background = new THREE.Color(bg);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, W / H, .05, 300), e = await new HDRLoader().loadAsync(PH + hdr + '.hdr'); e.mapping = THREE.EquirectangularReflectionMapping; scene.environment = e; scene.environmentIntensity = env; scene.background = sky ? e : new THREE.Color(bg); if (sky) scene.backgroundIntensity = sky;
   const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 })); comp.addPass(new RenderPass(scene, camera)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), ...bloom)); comp.addPass(new OutputPass());
   // grade: cool navy shadows, warm highlights, a little contrast, fine grain
   const G = { cool: new THREE.Vector3(.93, 1.0, 1.1), warm: new THREE.Vector3(1.07, 1.0, .9), sat: 1.1, con: .22, ...grade };
