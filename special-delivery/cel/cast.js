@@ -1,3 +1,4 @@
+let NOHORN = false, VEST = false;
 // Bolt and Pip, drawn the 1940s way: simple masses, rubber limbs, faces that can go anywhere.
 const C = {brown:'#a8602f', brownS:'#7f4322', cream:'#f7e3c0', creamS:'#dcb98d', suit:'#f0a526', suitS:'#c9771c', scarf:'#d8322c', scarfS:'#a01f27', horn:'#d9b98c', hornS:'#ad8558', hoof:'#4a3340', hoofS:'#33222e', mouth:'#6d1220', tongue:'#ee6a72', white:'#fffaf0', eye:'#ffe98a',
   owl:'#7d58cf', owlS:'#5a3aa6', lav:'#dccbf5', lavS:'#b49ae0', beak:'#ff9b2b', beakS:'#d86f16', leg:'#f08a24', steel:'#c9d3d6', steelS:'#8a9aa3', bag:'#8a4b2a'};
@@ -13,13 +14,13 @@ function eyeball(x, y, rx, ry, px, py, pr, lid, low, col, lidc, tilt, ink = LINE
 function boltHead(f, T) {
   const t = f.turn, n = f.nod, X = t*58, Y = n*34, S = {shade: C.brownS};
   // horns and ears swing the other way when the head turns
-  for (const k of [-1, 1]) { const u = f.horn, bx = k*58-t*22, by = -262+n*-8; hose([[bx, by+20], [bx+k*24, by-62-40*u], [bx+k*(88-50*u), by-120-80*u], [bx+k*(160-120*u), by-118-150*u]], [30, 25, 16, 3], C.horn, {shade: C.hornS, sd: [-9, -7]}); for (let i = 0; i < 4; i++) { const q = [[bx+k*8, by-22-12*u], [bx+k*28, by-60-40*u], [bx+k*54, by-92-60*u], [bx+k*86-k*44*u, by-114-84*u]][i], w = [25, 21, 17, 12][i], a = -k*(.3+i*.28*(1-u)); line([[q[0]-w*cos(a), q[1]-w*sin(a)], [q[0], q[1]+5], [q[0]+w*cos(a), q[1]+w*sin(a)]], [2, 4, 2]); } }
+  if (!NOHORN) for (const k of [-1, 1]) { const u = f.horn, bx = k*58-t*22, by = -262+n*-8; hose([[bx, by+20], [bx+k*24, by-62-40*u], [bx+k*(88-50*u), by-120-80*u], [bx+k*(160-120*u), by-118-150*u]], [30, 25, 16, 3], C.horn, {shade: C.hornS, sd: [-9, -7]}); for (let i = 0; i < 4; i++) { const q = [[bx+k*8, by-22-12*u], [bx+k*28, by-60-40*u], [bx+k*54, by-92-60*u], [bx+k*86-k*44*u, by-114-84*u]][i], w = [25, 21, 17, 12][i], a = -k*(.3+i*.28*(1-u)); line([[q[0]-w*cos(a), q[1]-w*sin(a)], [q[0], q[1]+5], [q[0]+w*cos(a), q[1]+w*sin(a)]], [2, 4, 2]); } }
   for (const k of [-1, 1]) { push(); mv(k*104-t*26, -188-n*10); rot(k*(-.05-f.ear)); sc(k, 1); blob([[-14, -26], [46, -44], [118, -34], [168, 2, 1], [112, 30], [44, 34], [-14, 24]], C.brown, {shade: C.brownS, sd: [-4, -14]}); blob([[22, -14], [70, -20], [126, -2, 1], [70, 14], [24, 12]], '#eda087', {lw: 0}); pop(); }
   // skull
   blob([[-118, -170], [-104, -252], [-48, -296], [48, -296], [104, -252], [118, -170], [104, -96], [0, -60], [-104, -96]], C.brown, S);
   blob([[-34+X*.5, -292], [34+X*.5, -292], [30+X, -200], [44+X, -130], [-44+X, -130], [-30+X, -200]], C.cream, {lw: 0});
   // forelock
-  blob([[-52, -272], [-66, -322, 1], [-30, -314], [-26, -362, 1], [6, -326], [40, -366, 1], [42, -318], [78, -330, 1], [56, -270], [30, -240, 1], [6, -262], [-20, -232, 1]].map(p => [p[0]+X*.35, p[1]]), C.white, {shade: C.lav, sd: [-8, -10]});
+  if (!NOHORN) blob([[-52, -272], [-66, -322, 1], [-30, -314], [-26, -362, 1], [6, -326], [40, -366, 1], [42, -318], [78, -330, 1], [56, -270], [30, -240, 1], [6, -262], [-20, -232, 1]].map(p => [p[0]+X*.35, p[1]]), C.white, {shade: C.lav, sd: [-8, -10]});
   // jaw drops with the mouth
   const J = f.jaw, W = f.wide, jx = X*1.25, top = -84+Y, cu = f.smile*34, dp = 14+J*165;
   const bx = jx+f.beard*30; blob([[jx-46, top+dp+4], [jx-52+f.beard*8, top+dp+60], [bx-34, top+dp+104, 1], [bx-16, top+dp+92], [bx-4, top+dp+150, 1], [bx+18, top+dp+94], [bx+36, top+dp+112, 1], [jx+52, top+dp+56], [jx+46, top+dp+4]], C.white, {shade: C.lav, sd: [-10, -6]});
@@ -61,6 +62,7 @@ function pip(f, T) {
   blob([[-104, -20], [-128, -120], [-132, -230], [-110, -318], [-50, -348], [50, -348], [110, -318], [132, -230], [128, -120], [104, -20], [0, 14]], C.owl, {shade: C.owlS, sd: [-24, -14]});
   blob([[-66+X, -146], [66+X, -146], [80+X*.8, -70], [50+X*.6, -10], [-50+X*.6, -10], [-80+X*.8, -70]], C.lav, {lw: 0, inside() { for (let r = 0; r < 3; r++) for (let i = -2; i <= 2; i++) line([[X+i*36+(r%2)*18-16, -112+r*34], [X+i*36+(r%2)*18, -98+r*34], [X+i*36+(r%2)*18+16, -112+r*34]], [1, 5, 1], C.lavS); }});
   hose([[-118, -170], [-30, -104], [60, -58], [110, -40]], [9, 9], C.bag, {lw: 6}); blob([[72, -62, 1], [150, -66, 1], [154, 8, 1], [78, 12, 1]], C.bag, {shade: '#63321d', sd: [-8, -8]}); line([[74, -40], [112, -22], [152, -44]], [3, 4, 3]);
+  if (VEST) vest();
   // white mask, eyes, beak
   blob([[-112+X*.8, -240], [-70+X, -318], [0+X, -300], [70+X, -318], [112+X*.8, -240], [70+X, -166], [0+X, -156], [-70+X, -166]], C.lav, {lw: 0});
   const b = f.beak, bx = X*1.7, by = -186; if (b > .04) { blob([[bx-40*f.bw, by], [bx-34*f.bw, by+20+b*70], [bx, by+34+b*104], [bx+34*f.bw, by+20+b*70], [bx+40*f.bw, by]], C.beak, {shade: C.beakS}); blob([[bx-28*f.bw, by+4], [bx-22*f.bw, by+14+b*58], [bx, by+18+b*84], [bx+22*f.bw, by+14+b*58], [bx+28*f.bw, by+4]], C.mouth, {lw: 6, inside() { egg(bx, by+26+b*82, 20, 26*b+6, C.tongue, {lw: 5}); }}); }
