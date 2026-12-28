@@ -64,3 +64,6 @@ No narrator. **Bolt**: a huge, fearless goat courier. **Pip**: a tiny owl naviga
 | Emissive bloom | `finish.py` |
 | Volumetric lights | shafts from window and lamps in `finish.py`; scene 4's searchlight and scene 5's clouds need real fog |
 | Colour grading | `finish.py`, one setting per shot |
+
+## Style change (2026-12-28)
+The realistic 3D version was rejected as static. The episode is now a 2D cel cartoon in the American theatrical slapstick manner: bold ink, squash and stretch, painted mid-century backgrounds. Code is in `cel/`; first test is `cel/gag.js` (7.4 s).

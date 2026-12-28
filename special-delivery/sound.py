@@ -53,4 +53,26 @@ def scene2():
     for a, d in ((15.32, .13), (15.62, .11), (15.94, .15)): m.add(fades(roar(d + .1), .01, .09), a, .9); m.add(clunk(55), a, .5)
     r = roar(1.8); t = T(1.8); m.add(fades(r[:len(t)] * np.minimum(1, t / .3) * (1 - .35 * t / 1.8), .01, .35), 16.2, 1.25); m.add(fades(sweep(1.4, 70, 210), .1, .6), 16.2, .2); m.add(whoosh(1.4, 200, 2200), 16.4, .5, .3)
     return m
+# ---- the 2D cartoon: slapstick sounds that land on the poses
+def slide(d, f0, f1, w=0): t = T(d); f = f0 * (f1 / f0) ** (t / d) * (1 + w * np.sin(2 * np.pi * 7 * t)); p = 2 * np.pi * np.cumsum(f) / SR; return fades(np.sin(p) + .18 * np.sin(2 * p) + .04 * noise(d, 1500, 6000), .02, .05)
+def twang(f, d=.7): t = T(d); return sum(np.sin(2 * np.pi * f * k * t * (1 + .03 * np.sin(2 * np.pi * 11 * t))) * np.exp(-t * (4 + 2 * k)) / k for k in range(1, 7))
+def pop_(): t = T(.09); return np.sin(2 * np.pi * np.cumsum(300 + 1500 * t / .09) / SR) * np.exp(-t / .03)
+def pluck(f, d=.22): t = T(d); return sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * (12 + 7 * k)) / k for k in (1, 2, 3, 4))
+def brass(f, d): t = T(d); return fades(sum(np.sin(2 * np.pi * f * k * t) / k * min(1, 1.4 - k * .1) for k in range(1, 9)) * (.8 + .2 * np.sin(2 * np.pi * 6 * t)), .02, .08)
+def sceneG():
+    m = Mix(7.4); m.add(fades(rumble(7.4), .02, .3), 0, .20); n = lambda k: 440 * 2 ** ((k - 69) / 12)
+    # a scurrying pizzicato tune that stops dead when the wheel comes off
+    for i, k in enumerate((57, 64, 60, 64, 56, 64, 59, 64, 57, 64, 60, 64, 62, 59, 56, 52)): m.add(pluck(n(k)), i * .143 + .02, .30); m.add(pluck(n(k + 12), .15), i * .143 + .09, .13)
+    for t, a, b in ((.04, 500, 1500), (.44, 1500, 480)): m.add(slide(.32, a, b), t, .16); m.add(whoosh(.35), t, .5)
+    for i in range(4): m.add(creak(.22, 70 + 25 * (i % 2)), .02 + i * .286, .16)
+    m.add(slide(.2, 400, 260), 1.0, .14); m.add(whoosh(.18, 400, 4000), 1.2, .7); m.add(brass(n(76), .16), 1.32, .13); m.add(brass(n(76), .16), 1.60, .13)
+    m.add(creak(.26, 45), 2.58, .5); m.add(slide(.26, 240, 420), 2.58, .16); m.add(pop_(), 2.86, 1.1); m.add(clang(), 2.86, .5); m.add(twang(110), 2.88, .55); m.add(whoosh(.25), 2.84, .7)
+    for i, k in enumerate((72, 76, 79)): m.add(brass(n(k), .5), 2.98, .055)
+    for i in range(14): m.add(spark(), 2.9 + 4.3 * rng.random(), .16)
+    m.add(pluck(n(88)), 3.36, .35); m.add(slide(.22, 700, 900), 3.52, .08); m.add(slide(.18, 500, 150), 3.94, .22)
+    m.add(twang(196, .9), 4.12, .55); m.add(clang(), 4.14, .35); [m.add(brass(n(k), .42), 4.12, .11) for k in (59, 65, 68, 74)]; m.add(noise(.2, 200, 1200) * np.exp(-T(.2) / .05), 4.12, .8)
+    m.add(slide(.6, 640, 210), 4.70, .16); m.add(slide(.3, 260, 520), 4.95, .10); m.add(pluck(n(45)), 5.22, .5)
+    m.add(slide(.27, 1300, 420), 5.52, .22); t = T(1.4); m.add(sum(np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d in ((523, .5), (1244, .35), (2093, .2))) * .4, 5.80, .8); m.add(clunk(150), 5.80, 1)
+    for i in range(9): m.add(pluck(n(91 + (0, 3, 1, 4)[i % 4]), .12), 6.02 + i * .11, .10 * (1 - i / 14))
+    m.add(brass(n(50), .16), 6.84, .16); m.add(brass(n(43), .34), 7.02, .18); return m
 if __name__ == '__main__': globals()['scene' + sys.argv[1]]().save(sys.argv[2])
