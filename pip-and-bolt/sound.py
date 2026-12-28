@@ -44,4 +44,14 @@ def s1():
     m.add(whoosh(.36, 200, 2200), 10.0, .5); m.add(brass(['C2', 'C3'], .2), 10.24, .34); m.add(brass(['C2', 'Gb2', 'C3'], .5), 10.42, .42); m.add(rec('timp', 0, 1), 10.42, .35); m.add(rec('goat1'), 10.84, .75)
     run(m, ['C3', 'Db3', 'C3', 'Db3', 'D3', 'Eb3'], 11.48, .12, pizz, .5); m.add(trem('C3', .75), 11.48, .3); m.add(snare(.75), 11.48, .2); [m.add(block(420), 11.5+i*.09, .16) for i in range(8)]
     return m
+def cm():
+    m = Mix(6.4); H = 3.22; P = 4.35; st = np.pi/25; lick = ['C4', 'E4', 'G4', 'A4', 'Bb4', 'A4', 'G4', 'E4', 'D4', 'F4', 'A4', 'C5', 'B4', 'A4', 'G4', 'F4', 'E4', 'G4', 'C5', 'E5']
+    run(m, lick, .02, st, xylo, .30, .3); run(m, ['C3', 'G2']*5, .02, 2*st, pizz, .62, -.2)
+    for i in range(20): m.add(rec('thud', 0, .2, 1.9), i*st, .22, -.2); m.add(block(1500+200*(i % 2)), i*st+.06, .10, .4)
+    for i, c in enumerate([['E4', 'G4', 'C5'], ['F4', 'A4', 'D5'], ['F4', 'B4', 'D5'], ['G4', 'C5', 'E5']]): m.add(brass(c, .16, 2000), .27+i*.503, .10)
+    m.add(rec('whistup', 0, 1.1, 1.9), 2.38, .30); m.add(whoosh(.5, 300, 4000), 2.4, .4); m.add(xylo('C6'), 3.05, .3); m.add(reed([(('C5', 'C6'), .5)], 9, .03, 2600), 2.68, .20); m.add(O.creak(.5, 150), 2.7, .22); m.add(snare(.5), 2.7, .25)
+    m.add(rec('timp', 0, 2), H, .9); m.add(rec('smack'), H, .9); m.add(rec('thud', 0, 1, .8), H, .8); m.add(O.clang(), H, .30); m.add(brass(['C3', 'Gb3', 'C4'], .28, 1900), H, .3); m.add(boingoing(.8, 170), H+.42, .45); [m.add(block(1100+90*i), H+.36+i*.05, .10) for i in range(9)]
+    m.add(rec('whistdn', 0, 1.1, 1.7), 3.70, .26); m.add(O.clang(), P, .85); m.add(rec('smack'), P, .6); m.add(bell('G5', 1.8), P, .30); [m.add(rec('chirp', 0, .3, 1.35+.1*(i % 2)), P+.35+i*.16, .13, -.4+.2*i) for i in range(5)]
+    run(m, ['C4', 'G3', 'G3', 'A3', 'G3'], 5.02, .13, pizz, .55); m.add(pizz('B3'), 5.82, .6); m.add(xylo('B5'), 5.82, .2); m.add(pizz('C4'), 6.0, .7); m.add(xylo('C6'), 6.0, .3); m.add(brass(['C4', 'E4', 'G4'], .3, 2200), 6.0, .22)
+    return m
 if __name__ == '__main__': globals()[sys.argv[1]]().save(sys.argv[2])
