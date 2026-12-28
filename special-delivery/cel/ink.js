@@ -1,5 +1,5 @@
 // Ink and paint: shapes are point lists, bent by a matrix BEFORE they are inked, so squash and stretch never thins the line.
-const INK = '#1d1320'; let cx, M = [1, 0, 0, 1, 0, 0]; const ST = [];
+const INK = '#1d1320'; let LWS = 1; let cx, M = [1, 0, 0, 1, 0, 0]; const ST = [];
 const {sin, cos, PI, exp, abs, max, min, hypot, atan2, floor} = Math;
 const mul = (A, B) => [A[0]*B[0]+A[2]*B[1], A[1]*B[0]+A[3]*B[1], A[0]*B[2]+A[2]*B[3], A[1]*B[2]+A[3]*B[3], A[0]*B[4]+A[2]*B[5]+A[4], A[1]*B[4]+A[3]*B[5]+A[5]];
 const push = () => ST.push(M), pop = () => M = ST.pop(), mv = (x, y) => M = mul(M, [1,0,0,1,x,y]), rot = a => M = mul(M, [cos(a),sin(a),-sin(a),cos(a),0,0]), sc = (x, y = x) => M = mul(M, [x,0,0,y,0,0]);
@@ -14,7 +14,7 @@ function path(p, closed = true, raw = false) {
   if (closed) P.closePath(); return P;
 }
 function paint(P, fill, o = {}) {
-  const lw = o.lw ?? 9; cx.lineJoin = cx.lineCap = 'round'; cx.strokeStyle = o.ink || INK;
+  const lw = (o.lw ?? 9)*LWS; cx.lineJoin = cx.lineCap = 'round'; cx.strokeStyle = o.ink || INK;
   if (lw) { cx.save(); cx.translate(lw*.22, lw*.32); cx.lineWidth = lw; cx.stroke(P); cx.restore(); }
   cx.fillStyle = fill; cx.fill(P);
   if (o.shade) { cx.save(); cx.clip(P); const d = o.sd || [-20, -22], B = new Path2D(); B.rect(-4000, -4000, 9000, 9000); B.addPath(P, new DOMMatrix([1,0,0,1,d[0],d[1]])); cx.fillStyle = o.shade; cx.fill(B, 'evenodd'); cx.restore(); }
