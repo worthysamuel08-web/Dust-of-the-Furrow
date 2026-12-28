@@ -2,3 +2,5 @@
 - pour: Pouring Cereal Into Bowl by swiftoid (CC0) https://freesound.org/people/swiftoid/sounds/184306/
 - bag: Opening_Bag_PotatoChips by vcspran (CC0) https://freesound.org/people/vcspran/sounds/344598/
 - swoosh, crowd, crowd-gasp, stretch, coin: from ../../racer/sfx; ratchet: from ../../golf/sfx (see its CREDITS.md)
+- crunch: Eating Chips (Loud) by ultradust (CC BY 4.0, credit in the video description) https://freesound.org/people/ultradust/sounds/167190/
+- thud, smack: from ../../../pip-and-bolt/sfx; cheer: from ../../racer/sfx
