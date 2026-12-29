@@ -1,3 +1,4 @@
+- music: Short Pizzicato Song by DanJFilms (CC0) https://freesound.org/people/DanJFilms/sounds/529008/, first half played twice
 - gas, puff: Air (or steam) pressure release by brunoboselli (CC0) https://freesound.org/people/brunoboselli/sounds/457294/
 - pour: Pouring Cereal Into Bowl by swiftoid (CC0) https://freesound.org/people/swiftoid/sounds/184306/
 - bag: Opening_Bag_PotatoChips by vcspran (CC0) https://freesound.org/people/vcspran/sounds/344598/
