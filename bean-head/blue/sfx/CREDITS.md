@@ -1,3 +1,5 @@
 - drip: Water Dripping in Cave by Sclolex (CC0) https://freesound.org/people/Sclolex/sounds/177958/
 - run: Footsteps on Tiles by RutgerMuller (CC0) https://freesound.org/people/RutgerMuller/sounds/50725/
 - brush, laugh: from ../../racer/sfx (made for that film); swoosh, puff, thud: from ../../chips/sfx (see its CREDITS.md)
+- coins: 27 coins.wav by FreqMan (CC BY 4.0, credit in the video description) https://freesound.org/people/FreqMan/sounds/31377/
+- coin, cheer, boing: from ../../chips/sfx (see its CREDITS.md)

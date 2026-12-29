@@ -4,3 +4,4 @@ Script is the owner's, used word for word at their request. No record was found 
 - Preview: `FILM=blue SCENE=1 node bean-head/rail-fire/render.mjs <frames> 540 24 0/3`, sound `mix1.sh <voice.wav> <out.wav>`.
 - Narration: `../chips/voice/own_voice.py`, then `voice.py <out.wav> <takes>` (owner's own voice; recordings are never committed).
 - The seven looks: barrels, sleepers and bolts are instanced; scanned PBR brick, setts and iron; clear coat on wet paint; mirrored wet floor; lantern bloom; daylight shafts; grade in `stage.js`.
+- Scene 2: `scene2.js` with `yard.js` (two tunnel mouths in one brick front, gold, falling banner), sound `mix2.sh`. The rival's line: `cast_voice.py` (Google Fenrir).
