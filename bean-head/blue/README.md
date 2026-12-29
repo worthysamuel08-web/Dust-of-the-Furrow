@@ -8,3 +8,5 @@ Script is the owner's, used word for word at their request. No record was found 
 - Scene 3: `scene3.js` with `train.js` (electric locomotive with a cab, dials and headlight), sound `mix3.sh`. `makeTube({bend})` gives a curving line.
 - Music: `music.sh` lays one running track (`sfx/music.mp3`) under each scene and dips it under the voice. Scene starts: 0, 11.9, 22.8 s.
 - Scene 4: `scene4.js` (starts at 31.7 s), sound `mix4.sh`. Its music filter fades out from 3.3 to 4.0 s and returns at 5.0 s: `volume='if(lt(t,3.3),0.55,if(lt(t,4.0),0.55*(1-(t-3.3)/0.7),if(lt(t,5.0),0,min(1.1,(t-5.0)*5))))':eval=frame`
+- Scene 5: `scene5.js` (starts at 41.1 s), sound `mix5.sh`, music filter `volume=0.75`. The split screen draws the bare tunnel, stashes it, then draws the blue one (`finish(null, t)` and the `over` hook). `U.grid`/`U.gz` = the grid of light.
+- `clock.json`: scene starts for `../rail-fire/film.mjs` (scene time runs 1:1).

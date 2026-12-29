@@ -22,12 +22,12 @@ export async function makeStage({ hdr, env = .5, exposure = 1.05, bg = '#1a2238'
   const fly = makeFly(camera), paint = makePaint(renderer, W, H), depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }), cards = []; camera.layers.enable(OVER);
   /** characters: flat cards that keep their own colours */
   const cast = (...a) => { for (const k of a) { k.m.material.toneMapped = false; cards.push(k); } return a.length > 1 ? a : a[0]; };
-  const finish = (words, t) => {
+  const finish = (words, t, over) => { // words = null: draw only, for the first half of a split screen; over(ctx): 2D drawing under the captions
     gp.uniforms.t.value = t % 1; camera.layers.disable(OVER); comp.render(); camera.layers.enable(OVER);
     const auto = renderer.autoClear, sh = renderer.shadowMap.enabled, bgc = scene.background; renderer.autoClear = false; renderer.shadowMap.enabled = false; scene.background = null; renderer.setRenderTarget(null); renderer.clearDepth();
     const off = [], on = cards.filter((k) => k.m.visible); scene.traverseVisible((o) => { if ((o.isMesh || o.isPoints || o.isSprite) && (o.userData.skipDepth || (o.material.transparent && !o.userData.solid) || o.layers.isEnabled(OVER))) off.push(o); }); for (const o of off) o.visible = false;
     if (on.length) { scene.overrideMaterial = depthOnly; noMirror.on = true; renderer.render(scene, camera); scene.overrideMaterial = null; for (const o of off) o.visible = true; const hid = []; for (const o of scene.children) if (!on.some((k) => k.m === o) && o.visible) { hid.push(o); o.visible = false; } for (const k of on) k.m.visible = true; renderer.render(scene, camera); for (const o of hid) o.visible = true; camera.layers.set(OVER); renderer.render(scene, camera); camera.layers.set(0); camera.layers.enable(OVER); noMirror.on = false; } else for (const o of off) o.visible = true;
-    scene.background = bgc; renderer.autoClear = auto; renderer.shadowMap.enabled = sh; return paint(words, t); };
+    scene.background = bgc; renderer.autoClear = auto; renderer.shadowMap.enabled = sh; return words && paint(words, t, over); };
   return { W, H, renderer, scene, camera, fly, finish, cast, env: e };
 }
 const noMirror = { on: false };

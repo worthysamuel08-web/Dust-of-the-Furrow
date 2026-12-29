@@ -9,3 +9,4 @@
 - crowd-gasp: from ../../chips/sfx (see its CREDITS.md); heart: made for this film
 - music: from Quirky cinematic song by Daniel Prellball (CC0) https://freesound.org/people/Daniel%20Prellball/sounds/701691/
 - chime: from ../../chips/sfx (see its CREDITS.md)
+- scan: made for this film
