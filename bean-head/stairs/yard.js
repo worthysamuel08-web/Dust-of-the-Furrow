@@ -1,0 +1,20 @@
+// The Scottish hillside around the watchtower: golden sky, wet cobbles that mirror the tower, grass, a low stone wall.
+import * as THREE from 'three';
+import { load, texMat } from '../golf/real.js';
+import { makeStage, mirror, shaft } from '../chips/stage.js';
+import { stones, h01, TAU } from './tower.js';
+const Q = Math.PI / 2, D = new THREE.Object3D();
+export async function makeYard({ hdr = 'golden_gate_hills_4k', sky = .8, env = .75, exposure = .95, ground = true } = {}) {
+  const st = await makeStage({ hdr, env, exposure, sky, bg: '#0b0d18', bloom: [.22, .5, 1.5], fov: 46, grade: { sat: 1.14, con: .2 } }), { scene } = st, M = await stones(), add = (g, m, x = 0, y = 0, z = 0, r = [0, 0, 0], p = scene) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(...r); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const key = new THREE.DirectionalLight('#ffd9a0', 3.6); key.position.set(7, 9, 9); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 12, bottom: -6, near: 1, far: 40 }); key.shadow.bias = -.0004; key.shadow.normalBias = .03; key.shadow.radius = 4; key.target.position.set(0, 4, 0); scene.add(key, key.target); let G;
+  if (ground) { const [cob, grass] = await Promise.all([texMat('cobblestone_floor_04', 9, 9), texMat('leafy_grass', 40, 40)]); cob.roughness = .5; cob.color.set('#a8a29c'); G = mirror(add(new THREE.CircleGeometry(9, 64), cob, 0, 0, 0, [-Q, 0, 0]), { k: .55, blur: .012, size: 512 }); add(new THREE.CircleGeometry(90, 64), grass, 0, -.03, 0, [-Q, 0, 0]);
+    const tuft = await load('grass_medium_01'), ms = []; tuft.traverse((o) => { if (o.isMesh && ms.length < 3) ms.push(o); }); ms.forEach((m, j) => { const n = 120, I = new THREE.InstancedMesh(m.geometry, m.material, n); I.receiveShadow = true; I.frustumCulled = false; for (let i = 0; i < n; i++) { const a = h01(i + j * 200) * TAU, r = 8.8 + 9 * h01(i * 3 + j) ** 1.5; D.position.set(Math.cos(a) * r, -.03, Math.sin(a) * r); D.rotation.set(0, i, 0); D.scale.setScalar(1 + h01(i + 9)); D.updateMatrix(); I.setMatrixAt(i, D.matrix); } scene.add(I); }); }
+  const beams = [[-4, 9, -1.5, 1], [4.5, 9.5, 1, .8]].map(([x, y, bx, w]) => shaft(scene, [x + 5, y + 2, 1], [bx - 1, .2, 2.5], w, w * 2.4, '#ffdca0', .035));
+  return { ...st, M, add, key, ground: G, beams };
+}
+/** a glowing ribbon that winds up with a stair; draw(from, to) shows part of it (0..1) and puts the arrowhead at the end */
+export function swirl(scene, stair, { r = 2.0, a0 = 0, a1 = TAU, y = .5, color = '#ffb52e', w = .13, glow = 2.2 } = {}) {
+  const N = 260, P = [], pts = new Float32Array((N + 1) * 6), idx = [], at = (u) => { const c = a0 + (a1 - a0) * u, a = stair.a0 + stair.dir * c; return [r * Math.cos(a), stair.rise * c / TAU + stair.h * 1.5 + y, r * Math.sin(a)]; }; for (let i = 0; i <= N; i++) { const [x, Y, z] = at(i / N); pts.set([x, Y - w, z, x, Y + w, z], i * 6); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pts, 3)); g.setIndex(idx); const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(glow), side: THREE.DoubleSide }), o = new THREE.Mesh(g, m), s = new THREE.Shape(); s.moveTo(0, w * 2.4); s.lineTo(w * 3.6, 0); s.lineTo(0, -w * 2.4); s.closePath(); const h = new THREE.Mesh(new THREE.ShapeGeometry(s), m); o.frustumCulled = h.frustumCulled = false; scene.add(o, h);
+  return { o, h, m, at, draw(from, to) { const v = to > from + .004; o.visible = h.visible = v; if (!v) return; const i0 = Math.round(from * N), i1 = Math.round(to * N); g.setDrawRange(i0 * 6, Math.max(0, i1 - i0) * 6); const p = new THREE.Vector3(...at(to)), q = new THREE.Vector3(...at(to + .004)), X = q.sub(p).normalize(), Zv = new THREE.Vector3(p.x, 0, p.z).normalize(), Y = new THREE.Vector3().crossVectors(Zv, X).normalize(); h.position.copy(p); h.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y))); } };
+}

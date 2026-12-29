@@ -1,0 +1,31 @@
+// Scene 1: a watchtower stacks itself out of flying stone blocks, its front bursts open, the tight right-hand spiral winds up inside, and three nobles complain all the way up it.
+import * as THREE from 'three';
+import { clamp, lerp, ease, ramp, hand } from '../lib.js';
+import { puffs } from '../chips/stage.js';
+import { makeYard, swirl } from './yard.js';
+import { makeStair, makeWall, torch, h01, TAU } from './tower.js';
+import { CAST, dressed } from './cast.js';
+const WORDS = [['In', 0], ['1340,', 0.14], ['a', 1.04], ['Scottish', 1.12], ['fortress', 1.46], ['builder', 1.78], ['constructed', 2.1], ['a', 2.58], ['tall', 2.76], ['stone', 3], ['watchtower...', 3.28], ['', 3.86], ['and', 3.94], ['forced', 4.1], ['every', 4.36], ['narrow', 4.7], ['spiral', 5], ['staircase', 5.32], ['to', 5.92], ['twist', 6.14], ['tightly', 6.42], ['to', 6.82], ['the', 6.98], ['right.', 7.1], ['', 7.5], ['Nobles', 7.68], ['complained', 7.98], ['nonstop—', 8.4], ['calling', 9.14], ['the', 9.36], ['cramped,', 9.54], ['awkward', 9.9], ['climb', 10.22], ['a', 10.6], ['clumsy', 10.76], ['eyesore.', 11.06], ['', 11.75]];
+const Q = Math.PI / 2, S = await makeYard(), { scene, camera, fly, finish, cast, M, add, key } = S, F = 13.2, stair = makeStair(M, { turns: 4.2, a0: 1.2 }), wall = makeWall(M, { H: F, slits: [[-Q, 2.4], [-Q - .5, 5.4], [-Q + .4, 8.4]] }); scene.add(stair.g, wall.g);
+// battlements, a floor inside, arrow slits full of sky
+const cap = makeWall(M, { r0: 1.75, r1: 2.75, H: .42, n: 22 }), mer = makeWall(M, { r0: 2.35, r1: 2.75, H: .84, n: 22 }); cap.g.position.y = F; mer.g.position.y = F + .42; scene.add(cap.g, mer.g); add(new THREE.CylinderGeometry(1.8, 1.8, .06, 48), M.step, 0, .03, 0);
+const T = [torch(scene, M, -1.5, 1.95, .55, { k: 5, dirv: [.35, .5] }), torch(scene, M, 1.45, 4.3, .6, { k: 5, dirv: [-.3, .5] }), torch(scene, M, -1.45, 7.3, .6, { k: 5, dirv: [.3, .5] })];
+const [bd, n1, n2, n3] = cast(...['builder', 'noble1', 'noble2', 'noble3'].map((k) => dressed(scene, CAST[k]))), rib = swirl(scene, stair, { r: 1.86, a0: -.3, a1: TAU * 2.1, y: .3, w: .075, glow: 1.5, color: '#ff9d1e' });
+const dust = puffs(scene, 40, '#e6d6b8', (i, t) => { const t0 = i < 20 ? .15 * i : OPEN + .1 + (i % 7) * .05, u = (t - t0) / 1.3; if (u < 0 || u > 1) return null; const a = i < 20 ? i * 2.4 : .3 + (i - 20) / 20 * 2.5, r = 2.5 + (i < 20 ? .6 : 2) * u; return [Math.cos(a) * r, i < 20 ? .3 + 4.2 * (t0) * .6 : .6 + (i % 6) * .9, Math.sin(a) * r, .7 + 1.4 * u, .22 * (1 - u)]; });
+const OPEN = 4.0, NB = 7.5, q2 = (v) => Math.round(v * 60) / 60, blink = (t, o = 0) => ((t + o) % 2.3) < .11, mix = (a, b, t) => ({ a, b, t: q2(clamp(t)) }), b = (t, s, o = 0) => .5 + .5 * Math.sin(t * s + o), front = (a) => Math.abs(Math.atan2(Math.sin(a - Q), Math.cos(a - Q)));
+const K = [[0, [.6, 1.3, 8.6], [.1, 2.6, 0], 2, 0], [2.4, [.2, 2.0, 14.5], [0, 5.3, 0], 0, 0], [3.7, [0, 2.2, 15.8], [0, 6.1, 0], 0, 0], [5.0, [.5, 3.0, 8.4], [0, 3.4, 0], -1, 0], [6.9, [-.4, 4.4, 7.4], [0, 4.6, 0], 1, 0], [7.9, [.25, 4.9, 6.0], [.08, 5.1, .3], 0, 0], [10.3, [-.1, 5.1, 5.6], [-.02, 5.2, .3], 0, 0], [11.9, [-.1, 5.2, 5.4], [-.08, 5.28, .3], 0, 0]];
+window.DUR = 11.9;
+window.renderAt = (t) => {
+  const land = OPEN; fly(K, t, .012 * (t > land && t < land + .35 ? 1 : 0)); S.beams.forEach((k) => { k.material.uniforms.t.value = t; }); dust(t);
+  // courses fly in from outside and stack; later the front half shoots out and is gone
+  const rise = (y, i) => clamp((t + .55 - y / F * 3.1 - .25 * h01(i)) / .55); const st = (off) => (c, a, i, y) => { const Y = y + off, u = rise(Y, i); if (u <= 0) return null; const e = 1 - (1 - u) ** 3; let out = (1 - e) * 3.2, dy = (1 - e) * 2.4 * (h01(i + 5) - .1), sp = (1 - e) * 3; const f = front(a); if (f < 1.42) { const v = (t - OPEN - .5 * f - .03 * Math.abs(Y - 3) - .1 * h01(i)) / .8; if (v > 0) { if (v > 1) return null; out += 7 * v * v + 1.2 * v; dy += 1.5 * v - 3 * v * v; sp += 4 * v; } } return [out, dy, sp]; };
+  wall.place(st(0)); cap.place(st(F)); mer.place((c, a, i, y) => (Math.floor(((a % TAU) + .001) / (TAU / 11)) % 1 === 0 && Math.round(a / (TAU / 22)) % 2 ? st(F + .42)(c, a, i, y) : null));
+  const inside = t > OPEN - .2; stair.g.visible = inside; stair.place((i) => (t - OPEN - .25 - i * .035) / .5); T.forEach((k) => { k.g.visible = inside; k.tick(t, ramp(t, OPEN + .4, OPEN + 1)); }); const cut = ramp(t, OPEN + .3, OPEN + 1.4); key.intensity = lerp(3.6, 2.6, cut);
+  rib.draw(ramp(t, 6.9, 7.9) * .999, clamp((t - 4.75) / 1.75));
+  bd.m.visible = bd.b.visible = t < 4.6; bd.set({ expr: t < 3.4 ? 'grin' : 'beam', look: t < 2 ? .4 : -.6, L: t < 2.2 ? mix('hip', 'point', ramp(t, .2, .6)) : mix('point', 'up', ramp(t, 2.2, 2.7)), R: t < 2.2 ? mix('up', 'wave', b(t, 9)) : 'hip', headTilt: q2(5 * Math.sin(t * 4)), blink: blink(t), squash: q2(.014 * Math.sin(t * 9)) }, lerp(.92, 1.0, ramp(t, 0, 3)), lerp(0, 0, 0), lerp(5.4, 9.2, ramp(t, .6, 3.2)), camera);
+  const go = t > 6.6; const E = [[[7.5, 'nervous'], [7.9, 'angry'], [9.5, 'stern'], [10.95, 'shock']], [[7.5, 'bored'], [8.3, 'angry'], [9.9, 'nervous'], [10.85, 'shock']], [[7.5, 'nervous'], [8.6, 'angry'], [9.8, 'bored'], [10.7, 'shock']]];
+  // on "clumsy" the last one trips and the three topple into each other
+  [n1, n2, n3].forEach((a, i) => { a.m.visible = a.b.visible = go; if (!go) return; const c = [1.06, .33, -.42][i] + TAU + .1 * (t - NB) - .3, [x, y, z] = stair.pos(c, 1.15), tr = t - [10.95, 10.85, 10.7][i], hit = tr > 0 ? Math.exp(-tr * 2.2) * Math.sin(Math.min(tr * 9, Math.PI * .5 + Math.max(0, tr - .17) * 7)) : 0; let ex = 'nervous'; for (const [q, e] of E[i]) if (t >= q) ex = e; const fuss = t > 7.8 && tr < 0; a.set({ expr: ex, look: tr > 0 ? 0 : [-.7, .5, -.5][i], L: tr > 0 ? mix('up', 'wave', b(t, 24, i)) : i === 1 ? (fuss ? mix('up', 'holdUp', b(t, 10)) : 'hip') : fuss ? mix('holdUp', 'up', b(t, 9, i)) : 'hip', R: tr > 0 ? mix('wave', 'up', b(t, 23, i)) : i === 1 ? 'hip' : fuss ? mix('holdUp', 'wave', b(t, 8, i)) : 'hang', headTilt: q2(6 * Math.sin(t * 7 + i * 2) + 10 * hit), walk: tr > 0 ? null : q2((t * .9 + i * .3) % 1), blink: blink(t, i * .7), squash: q2(.015 * Math.sin(t * 9 + i) + .06 * hit) }, x - .1 * hit, y + .05 * Math.abs(hit), z, camera, .03 * Math.sin(t * 5 + i) + .24 * hit); });
+  return finish(WORDS, t);
+};
+window.renderAt(0); window.ready = true;

@@ -1,0 +1,5 @@
+# The castle staircase film ("The Staircase Mistake That Lost a Castle")
+Script is the owner's, used word for word. The two fortresses, the lord and the siege are made up. The "clockwise stairs helped defenders" explanation is a popular theory that castle historians dispute (Neil Guy, Castle Studies Group Journal 25; Triskele Heritage, Mediaeval Mythbusting 3), so the description must say so.
+- `tower.js` stair, wall of separate blocks and torches (all instanced; `dir: 1` = clockwise going up, pillar on the climber's right), `yard.js` hillside with wet cobbles and the glowing ribbon, `cast.js` kit characters with medieval headgear drawn over the finished drawing. Props: `python3 ../golf/real/fetch.py`.
+- Preview: `FILM=stairs SCENE=1 node bean-head/rail-fire/render.mjs <frames> 540 24 0/3`, sound `mix1.sh <voice.wav> <out.wav>`, then `music.sh <mix> <voice> <scene start> <out>`.
+- Narration: `../chips/voice/own_voice.py`, then `voice.py` (owner's own voice; recordings are never committed). The rival lord's line: `cast_voice.py` (Google Orus).

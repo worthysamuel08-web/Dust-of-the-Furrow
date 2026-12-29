@@ -17,8 +17,10 @@ MODELS = {  # models and materials, with texture size
     # the blue tunnel film (../../blue)
     'Lantern_01': '1k', 'wooden_barrels_01': '1k', 'wooden_bucket_02': '1k', 'cobblestone_floor_08': '2k', 'medieval_red_brick': '2k', 'dark_brick_wall': '2k', 'rusty_metal_04': '1k', 'stone_wall_04': '1k',
     # the bank vault film (../../vault)
-    'vintage_hand_drill': '1k', 'mantel_clock_01': '1k', 'vintage_cabinet_01': '1k', 'marble_01': '2k', 'Chandelier_02': '1k', 'desk_lamp_arm_01': '1k', 'metal_toolbox': '1k'}
-SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k', 'dirt_bike_track_01': '4k', 'rural_asphalt_road': '4k', 'abandoned_factory_canteen_01': '1k', 'fouriesburg_mountain_midday': '4k'}
+    'vintage_hand_drill': '1k', 'mantel_clock_01': '1k', 'vintage_cabinet_01': '1k', 'marble_01': '2k', 'Chandelier_02': '1k', 'desk_lamp_arm_01': '1k', 'metal_toolbox': '1k',
+    # the castle staircase film (../../stairs)
+    'antique_estoc': '1k', 'kite_shield': '1k', 'large_castle_door': '1k', 'wooden_lantern_01': '1k', 'brass_goblets': '1k', 'ornate_medieval_mace': '1k', 'treasure_chest': '1k', 'castle_brick_01': '1k', 'castle_brick_07': '1k', 'medieval_blocks_02': '1k', 'castle_wall_slates': '1k', 'medieval_blocks_05': '1k', 'cobblestone_floor_04': '1k', 'medieval_wood': '1k'}
+SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k', 'dirt_bike_track_01': '4k', 'rural_asphalt_road': '4k', 'abandoned_factory_canteen_01': '1k', 'fouriesburg_mountain_midday': '4k', 'golden_gate_hills': '4k'}
 def get(url, path=None):
     if path:
         if os.path.exists(path): return
