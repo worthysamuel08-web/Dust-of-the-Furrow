@@ -6,3 +6,4 @@
 - thud, smack: from ../../../pip-and-bolt/sfx; cheer: from ../../racer/sfx
 - engine, gravel: from ../../racer/sfx (made for that film); door: `slab-thud` from ../../rail-fire/sfx (Heavy Metal Thud on Ground by 7of9Designs, CC0)
 - chime: from ../../golf/sfx (Metal Windchime by nlux, CC0)
+- boing: from ../../rail-fire/sfx (Cartoon Spring Bouncing by Denis Chapon, CC0)

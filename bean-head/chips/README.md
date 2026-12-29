@@ -6,3 +6,5 @@ Script is the owner's. `stage.js` renderer and finishing pass, `bag.js` foil bag
 - Scene 2: `scene2.js` with `store.js` (packing table, poster wall, split shelves), sound `mix2.sh`. `voice2.mp3` is the Charon take, 1.12 times faster.
 - Scene 3: `scene3.js` with `road.js` (yard, cliff road, bumps the trucks really drive over) and `truck.js` (truck with a cutaway window), sound `mix3.sh`, `voice3.mp3` (Charon, 1.12 times faster). Breaking chips: `pieces()` in `bag.js`.
 - Scene 4: `scene4.js` in the store with `gas.js` (nitrogen bubbles, stale-air ribbons), sound `mix4.sh`, `voice4.mp3` (Charon, 1.12 times faster). The take still says "trapped oxygen"; `voice/say.py` holds the new lines for Scenes 4 and 5, to be recorded when the daily limit resets.
+- Scene 5: `scene5.js` in the store, then `earth.js`, sound `mix5.sh <out.wav> [voice file]`. `temp-voice5.mp3` is a stand-in (Piper), to be replaced by Charon and retimed.
+- Earth pictures (git-ignored, in `../golf/real/ph/earth/`): `npm pack three-globe`, then copy `example/img/{earth-blue-marble.jpg,earth-topology.png,earth-water.png}` and `example/clouds/clouds.png` there. The globe picture is NASA Blue Marble.
