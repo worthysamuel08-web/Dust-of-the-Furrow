@@ -5,4 +5,6 @@
 - tick: from ClockTickSound_01.wav by abyeditsound (CC0) https://freesound.org/people/abyeditsound/sounds/450509/
 - boom: from Fire door closing by wlabarron (CC0) https://freesound.org/people/wlabarron/sounds/475313/
 - creak: from dorm door opening.wav by pagancow (CC0) https://freesound.org/people/pagancow/sounds/15419/
-- swoosh, thud, crowd-gasp, puff: from ../blue/sfx; ratchet: from ../chips/sfx (see their CREDITS.md)
+- weld: from Welding_Electric Sparks.wav by weaveofkev (CC0) https://freesound.org/people/weaveofkev/sounds/396240/
+- knock: made from boom
+- swoosh, thud, crowd-gasp, puff, cheer, brush, laugh: from ../blue/sfx; ratchet: from ../chips/sfx (see their CREDITS.md)
