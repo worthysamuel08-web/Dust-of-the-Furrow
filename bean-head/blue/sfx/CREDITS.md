@@ -8,3 +8,4 @@
 - whistle: Steam Whistle.mp3 by Bidone (CC0) https://freesound.org/people/Bidone/sounds/71778/
 - crowd-gasp: from ../../chips/sfx (see its CREDITS.md); heart: made for this film
 - music: from Quirky cinematic song by Daniel Prellball (CC0) https://freesound.org/people/Daniel%20Prellball/sounds/701691/
+- chime: from ../../chips/sfx (see its CREDITS.md)
