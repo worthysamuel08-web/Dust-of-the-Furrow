@@ -5,3 +5,5 @@ Script is the owner's, used word for word at their request. No record was found 
 - Narration: `../chips/voice/own_voice.py`, then `voice.py <out.wav> <takes>` (owner's own voice; recordings are never committed).
 - The seven looks: barrels, sleepers and bolts are instanced; scanned PBR brick, setts and iron; clear coat on wet paint; mirrored wet floor; lantern bloom; daylight shafts; grade in `stage.js`.
 - Scene 2: `scene2.js` with `yard.js` (two tunnel mouths in one brick front, gold, falling banner), sound `mix2.sh`. The rival's line: `cast_voice.py` (Google Fenrir).
+- Scene 3: `scene3.js` with `train.js` (electric locomotive with a cab, dials and headlight), sound `mix3.sh`. `makeTube({bend})` gives a curving line.
+- Music: `music.sh` lays one running track (`sfx/music.mp3`) under each scene and dips it under the voice. Scene starts: 0, 11.9, 22.8 s.

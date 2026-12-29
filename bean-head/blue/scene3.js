@@ -1,0 +1,34 @@
+// Scene 3: the rival's train at full speed through bare, dark brick. The driver freezes, the dials go wild, the walls blur into a void, and a curve jumps out. Beats are word times of the narration.
+import * as THREE from 'three';
+import { clamp, lerp, ease, ramp, Actor, flap } from '../lib.js';
+import { makeTube } from './tube.js';
+import { makeTrain } from './train.js';
+const WORDS = [['Then', 0], ['the', .13], ['trains', .24], ['started', .42], ['running', .7], ['at', .9], ['full', 1.08], ['speed', 1.28], ['through', 1.58], ['the', 1.8], ['pitch-black', 1.94], ['underground.', 2.38], ['', 2.98], ['Inside', 3.2], ['the', 3.46], ['rival’s', 3.62], ['bare', 3.98], ['brick', 4.18], ['tunnels,', 4.4], ['drivers', 4.86], ['began', 5.08], ['freezing', 5.38], ['up,', 5.7], ['unable', 6.04], ['to', 6.3], ['tell', 6.4], ['how', 6.56], ['fast', 6.72], ['they', 6.94], ['were', 7.1], ['moving,', 7.2], ['or', 7.52], ['where', 7.74], ['the', 7.92], ['curves', 8.04], ['were!', 8.26], ['', 8.65]];
+// the line: straight, then a hard right-hander
+const Zc = -92, R = 17, cx = (z) => { const u = Math.max(0, Zc - z); return u < 9 ? u * u / (2 * R) : 81 / (2 * R) + (u - 9) * 9 / R; }, hd = (z) => Math.atan(Math.min(9, Math.max(0, Zc - z)) / R), pos = (t) => -6 - 10.6 * t;
+const S = await makeTube({ near: 16, far: -124, nz: 280, bend: cx, dayOn: false, lampsOn: false, keyOn: false, soot: .75, env: .05, exposure: 1.2 }), { scene, camera, fly, finish, cast, U, brick } = S; U.f.value = -50; scene.fog.density = .05; scene.fog.color.set('#04060d'); S.setts.color.set('#3c3a3c');
+const T = await makeTrain(scene, {}), driver = cast(new Actor(scene, { outfit: 'suit', top: '#2f3348', shirt: '#e9dcc0', tie: '#8a2f2a', hat: 'pilot', moustache: '#7a4a28' })), h01 = (n) => { const q = Math.sin(n * 127.1 + 3.3) * 43758.5; return q - Math.floor(q); };
+// camera keys live in the train's own space (it faces -z)
+const A = [[0, [.55, .8, -19], [0, 1.2, 0], 0, 0], [1.5, [.62, .85, -6.6], [0, 1.45, 0], -3, 0], [2.4, [.45, 1.0, -5.2], [0, 1.5, 0], 2, 0], [3.3, [-.2, 1.72, -3.9], [0, 1.72, 0], 0, 0], [4.6, [.1, 1.86, -3.25], [0, 1.82, 0], -1.5, 0], [6.0, [0, 1.9, -2.85], [0, 1.86, 0], 1, 0]];
+const B = [[6, [0, 1.96, -.1], [0, 1.8, -4], 0, 0], [7.3, [0, 1.95, -.4], [0, 1.78, -4], 0, 0], [7.9, [0, 1.94, -.45], [.35, 1.78, -4], 0, 0], [8.35, [0, 1.94, -.5], [.55, 1.78, -4], 0, 0]], C = [[8.3, [.15, 1.82, -3.6], [0, 1.8, 0], 7, 0], [8.95, [0, 1.88, -2.75], [0, 1.84, 0], 9, 0]];
+// dust hanging in the headlight, smeared by speed; sparks off the wheels in the curve
+const D = new THREE.Object3D(), dust = new THREE.InstancedMesh(new THREE.BoxGeometry(.006, .006, .5), new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false }), 170), spk = new THREE.InstancedMesh(new THREE.BoxGeometry(.011, .011, .16), new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 3.2, .7) }), 160); for (const m of [dust, spk]) { m.frustumCulled = false; m.layers.set(0); T.g.add(m); }
+const loc = new THREE.Vector3(), q0 = new THREE.Quaternion(), q2 = (v) => Math.round(v * 60) / 60, mix = (a, b, t) => ({ a, b, t: q2(clamp(t)) });
+window.DUR = 8.9;
+window.renderAt = (t) => {
+  const z = pos(t), shot = t < 6 ? 0 : t < 8.3 ? 1 : 2, curve = ramp(t, 7.85, 8.25), sh = .004 + .012 * ramp(t, 4.8, 6) + .02 * curve;
+  // three blinks of darkness hide the changes of view
+  const blackout = Math.max(0, 1 - Math.abs(t - 6.0) / .085, 1 - Math.abs(t - 8.3) / .07), flick = t > 4.6 && t < 6 ? .72 + .28 * Math.sin(t * 37) * Math.sin(t * 23) : 1, pw = clamp(1 - blackout * 1.3) * flick;
+  T.g.position.set(cx(z), .012 * Math.sin(t * 31), z); T.g.rotation.set(0, -hd(z), .012 * Math.sin(t * 17) + .07 * curve); T.g.updateMatrixWorld(true); T.roll(-z); U.blur.value = lerp(.35, .93, ramp(t, 4.4, 6.4)) * (1 - .55 * curve); brick.normalScale.setScalar(1.5 * (1 - U.blur.value * .85));
+  T.power(pw * (shot === 1 ? lerp(.9, .42, ramp(t, 6.1, 7.2)) + 3.2 * curve : 1), shot === 1 ? 1 : lerp(1, .22, ramp(t, .5, 1.5))); if (shot === 1) { T.bounce.intensity = 7 * pw * (1 + 1.4 * curve); T.bounce.position.set(0, 1.7, -4.4); } else T.bounce.position.set(.5, 1.9, -4.2); T.cab.intensity = 1.6 * clamp(1 - blackout * 1.3); T.lens.visible = shot !== 1;
+  fly(shot === 0 ? A : shot === 1 ? B : C, t, sh); if (shot === 1) camera.rotateZ(.09 * Math.sin((t - 6) * 3.4) * ramp(t, 6.1, 6.8) - .16 * curve); camera.fov = shot === 1 ? lerp(58, 74, ramp(t, 6, 7.6)) : 50; camera.updateProjectionMatrix(); camera.updateMatrix(); camera.matrix.premultiply(T.g.matrixWorld); camera.matrix.decompose(camera.position, camera.quaternion, camera.scale); camera.updateMatrixWorld(true);
+  // dials: steady, then the speed needle has no idea
+  T.speed(t < 4.8 ? .45 + .25 * ramp(t, 0, 3) + .02 * Math.sin(t * 20) : clamp(.62 + .36 * Math.sin(t * 7.3) * Math.sin(t * 3.1 + 1) + .05 * Math.sin(t * 41))); T.volts(.7 + .06 * Math.sin(t * 27)); T.lever.rotation.y = lerp(.9, -.5, ramp(t, 0, 1.2));
+  for (let i = 0; i < 170; i++) { const zz = -2.2 - ((h01(i) * 14 - (-z) * 1 % 14 + 28) % 14), a = h01(i + 300) * 6.283, r = .25 + 1.5 * Math.sqrt(h01(i + 600)); D.position.set(Math.cos(a) * r, 1.35 + Math.sin(a) * r * .8, zz); D.rotation.set(0, 0, 0); D.scale.set(1, 1, 1 + U.blur.value); D.updateMatrix(); dust.setMatrixAt(i, D.matrix); } dust.instanceMatrix.needsUpdate = true; dust.visible = blackout < .4;
+  const sp = Math.max(curve, .4 * ramp(t, .9, 1.3) * (1 - ramp(t, 2.2, 2.7))); spk.count = Math.round(160 * sp); for (let i = 0; i < spk.count; i++) { const u = (t * 2.7 + h01(i)) % 1, s = i % 2 ? 1 : -1, v = h01(i + 40), w = h01(i + 80); D.position.set(s * (.6 + u * (.25 + .5 * v)), .22 + 1.5 * u * w - 1.3 * u * u, -1.1 + u * 2.6 - (shot === 2 ? 1.4 * v : 0)); D.rotation.set(-.5 * w, s * .3, 0); D.scale.setScalar(1 - u * .7); D.updateMatrix(); spk.setMatrixAt(i, D.matrix); } spk.instanceMatrix.needsUpdate = true;
+  // the driver: cheerful, then stiff as a board
+  driver.m.visible = shot !== 1; driver.b.visible = false; const fz = ramp(t, 5.0, 5.5), jit = t > 5 ? .006 * Math.sin(t * 70) : 0; loc.set(jit, .42, -.92).applyMatrix4(T.g.matrixWorld);
+  driver.set({ expr: t < 3.6 ? 'grin' : t < 4.5 ? 'think' : t < 5.4 ? 'nervous' : 'shock', look: t < 3.6 ? 0 : fz > .5 ? 0 : q2(Math.round(Math.sin(t * 5)) * .9), L: mix('holdUp', 'hold', fz), R: mix('hold', 'holdUp', shot === 2 ? 1 : fz * .4), headTilt: q2(shot === 2 ? 9 : 4 * Math.sin(t * 5) * (1 - fz)), blink: t < 5 && (t % 1.7) < .1 }, loc.x, loc.y, loc.z, camera, 0, loc.y); driver.m.quaternion.setFromRotationMatrix(camera.matrixWorld); driver.m.updateMatrixWorld(); const b = (shot === 2 ? .95 : .9) * clamp(1 - blackout * 1.4) * lerp(1, flick, .5); driver.m.material.color.setRGB(b, b * .93, b * .84);
+  return finish(WORDS, t);
+};
+window.renderAt(0); window.ready = true;

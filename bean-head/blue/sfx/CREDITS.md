@@ -3,3 +3,8 @@
 - brush, laugh: from ../../racer/sfx (made for that film); swoosh, puff, thud: from ../../chips/sfx (see its CREDITS.md)
 - coins: 27 coins.wav by FreqMan (CC BY 4.0, credit in the video description) https://freesound.org/people/FreqMan/sounds/31377/
 - coin, cheer, boing: from ../../chips/sfx (see its CREDITS.md)
+- train: made from Brockenbahn.wav by viertelnachvier (CC0) https://freesound.org/people/viertelnachvier/sounds/267219/
+- screech: made from Creaking Metal - Slow by EagleStealthTeam (CC0) https://freesound.org/people/EagleStealthTeam/sounds/172411/
+- whistle: Steam Whistle.mp3 by Bidone (CC0) https://freesound.org/people/Bidone/sounds/71778/
+- crowd-gasp: from ../../chips/sfx (see its CREDITS.md); heart: made for this film
+- music: from Quirky cinematic song by Daniel Prellball (CC0) https://freesound.org/people/Daniel%20Prellball/sounds/701691/
