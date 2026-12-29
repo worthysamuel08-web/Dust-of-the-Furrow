@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# bean-head/blue/mix-film.sh <folder with s1-5.wav and mix1-5.wav> <out.wav>   Whole-film sound: the five scene mixes end to end, one unbroken music track under them, dipping under the voice and silent for the near miss.
+set -euo pipefail; d=$(realpath "$1"); out=$(realpath -m "$2"); cd "$(dirname "$0")"; L=(11.9 10.9 8.9 9.4 10.25); E=51.35; in=(); f=""; a=""; b=""
+for i in 0 1 2 3 4; do in+=(-i "$d/mix$((i+1)).wav" -i "$d/s$((i+1)).wav"); F="aformat=channel_layouts=stereo:sample_rates=48000,apad=whole_dur=${L[$i]},atrim=0:${L[$i]}"; f+="[$((i*2))]$F[a$i];[$((i*2+1))]$F[b$i];"; a+="[a$i]"; b+="[b$i]"; done
+V="volume='if(lt(t,31.7),1,if(lt(t,35.0),0.35,if(lt(t,35.7),0.35*(1-(t-35.0)/0.7),if(lt(t,36.7),0,min(1,(t-36.7)*5)))))*if(lt(t,41.1),1,if(lt(t,49.6),0.8,1.1))':eval=frame"
+G="$f${a}concat=n=5:v=0:a=1[A];${b}concat=n=5:v=0:a=1[k];[10]aformat=channel_layouts=stereo:sample_rates=48000,atrim=0:$E,volume=-7.5dB,$V[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=300[mu];[A][mu]amix=inputs=2:duration=first:normalize=0"
+p=$(ffmpeg -hide_banner -y "${in[@]}" -i sfx/music.mp3 -filter_complex "$G,loudnorm=I=-14:TP=-1.5:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p'); g() { python3 -c "import json,sys; print(json.loads(sys.argv[1])[sys.argv[2]])" "$p" "$1"; }
+ffmpeg -v error -y "${in[@]}" -i sfx/music.mp3 -filter_complex "$G,loudnorm=I=-14:TP=-1.5:linear=true:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset),aresample=48000[o]" -map "[o]" "$out"
