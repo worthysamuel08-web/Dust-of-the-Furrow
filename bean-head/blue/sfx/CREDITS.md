@@ -1,0 +1,3 @@
+- drip: Water Dripping in Cave by Sclolex (CC0) https://freesound.org/people/Sclolex/sounds/177958/
+- run: Footsteps on Tiles by RutgerMuller (CC0) https://freesound.org/people/RutgerMuller/sounds/50725/
+- brush, laugh: from ../../racer/sfx (made for that film); swoosh, puff, thud: from ../../chips/sfx (see its CREDITS.md)

@@ -1,0 +1,6 @@
+# The blue tunnel film ("Why the World's First Subway Had to Be Painted Blue")
+Script is the owner's, used word for word at their request. No record was found of a real tunnel painted blue, so the description must call it a made-up story.
+- `tube.js` tunnel set and spreading paint, `cast.js` characters, renderer and finishing pass from `../chips/stage.js`. Props: `python3 ../golf/real/fetch.py`.
+- Preview: `FILM=blue SCENE=1 node bean-head/rail-fire/render.mjs <frames> 540 24 0/3`, sound `mix1.sh <voice.wav> <out.wav>`.
+- Narration: `../chips/voice/own_voice.py`, then `voice.py <out.wav> <takes>` (owner's own voice; recordings are never committed).
+- The seven looks: barrels, sleepers and bolts are instanced; scanned PBR brick, setts and iron; clear coat on wet paint; mirrored wet floor; lantern bloom; daylight shafts; grade in `stage.js`.
