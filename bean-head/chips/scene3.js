@@ -1,4 +1,5 @@
 // Scene 3: both brands load up and take the bumpy mountain road; inside the rival's bags the packed chips smash each other. Beats are word times from voice3.mp3 (Charon).
+import { say, speaking } from './stage.js';
 import * as THREE from 'three';
 import { clamp, lerp, ease, ramp, Actor, hand, flap } from '../lib.js';
 import { makeRoad } from './road.js';
@@ -36,7 +37,7 @@ window.renderAt = (t) => {
   loads.forEach((l) => l(t)); const j = jolt(t, CRACK), k = kick(t, CRACK); hero.set({ p: 1.0 + .1 * k, lumps: 1.7, fill: .95 * sink(t), jig: 9 * j }); hero.o.scale.set(1 - .07 * k, 1 + .035 * k, 1 + .06 * k); const xr = ramp(t, 4.9, 5.25); hero.o.visible = xr > 0; hero.o.scale.multiplyScalar(Math.max(.01, xr)); for (const [o, x0, y0, soft, dx] of mates) { o.visible = xr > 0; o.scale.setScalar(Math.max(.01, xr)); const lb = soft ? kick(t, LB) : k; o.position.set(x0 - (soft ? 0 : Math.sign(dx) * .05 * k), y0 + (soft ? .12 : .035) * lb, o.position.z); o.rotation.z = soft ? .08 * jolt(t, LB) : .05 * j * Math.sign(dx); } if (t > 5) { whole.at(t); bits.forEach((b) => b.at(t)); } else whole.at(-9);
   for (const [o, h, sx, sy] of stars) { const u = (t - h) / .24; o.visible = u > 0 && u < 1; o.position.set(sx, sy, HZ + .42); o.scale.setScalar(.34 * ease(Math.min(1, u * 3)) * (1 - .3 * u)); o.material.opacity = 1 - clamp(u * 2 - 1); }
   const yard = t < 2.9, off = ramp(t, 2.3, 2.8), hopY = .5 * Math.sin(off * Math.PI); for (const a of [arthur, boss]) a.m.visible = a.b.visible = yard; const thr = (o) => .5 + .5 * Math.sin(t * 12 + o); if (yard) { arthur.set({ expr: 'grin', look: .6, L: mix('hold', 'up', thr(0)), R: mix('hold', 'up', thr(.5)), headTilt: q2(5 * Math.sin(t * 6)), blink: blink(t), squash: q2(.03 * Math.sin(t * 12)) }, -3.9, .03 * thr(1) + hopY, -1.42 - 3.2 * off, camera, 0, 0); boss.set({ expr: 'laugh', look: -.6, L: 'hip', R: mix('wave', 'up', thr(2)), headTilt: q2(5 * Math.sin(t * 7 + 1)), squash: q2(.02 * Math.sin(t * 9)) }, -3.9, hopY, 1.42 + 3.2 * off, camera, 0, 0); }
-  for (const [a, T, L, ex] of [[da, blue, LB, 'smile'], [db, red, HIT, 'laugh']]) { a.m.visible = t > 2.9; if (!a.m.visible) continue; const kk = kick(t, L), p = new THREE.Vector3(1.28, .52 + .1 * kk, .42).applyMatrix4(T.body.matrixWorld); a.set({ expr: kk > .35 ? 'shock' : ex, look: .8, L: 'hold', R: 'holdUp', headTilt: q2(12 * jolt(t, L)), blink: blink(t, 1) }, p.x, p.y, p.z, camera, 0, p.y); a.b.visible = false; }
+  for (const [a, T, L, ex] of [[da, blue, LB, 'smile'], [db, red, HIT, 'laugh']]) { a.m.visible = t > 2.9; if (!a.m.visible) continue; const kk = kick(t, L), p = new THREE.Vector3(1.28, .52 + .1 * kk, .42).applyMatrix4(T.body.matrixWorld); a.set({ expr: kk > .35 ? 'shock' : ex, look: .8, L: 'hold', R: 'holdUp', headTilt: q2(12 * jolt(t, L)), blink: blink(t, 1), talk: a === db ? say('boss2') : undefined }, p.x, p.y, p.z, camera, 0, p.y); a.b.visible = false; }
   return finish(WORDS, t);
 };
 window.renderAt(0); window.ready = true;

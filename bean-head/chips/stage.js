@@ -31,6 +31,8 @@ export async function makeStage({ hdr, env = .5, exposure = 1.05, bg = '#1a2238'
   return { W, H, renderer, scene, camera, fly, finish, cast, env: e };
 }
 const noMirror = { on: false };
+/** mouth opening while `name`'s line is heard in the finished film (window.FILM.who/open); `idle` is used in scene previews and, with chat, while nobody else speaks */
+export const say = (name, idle, chat) => { const F = window.FILM; return !F ? idle : F.who === name ? F.open : chat && !F.who ? idle : undefined; }, speaking = (name) => !!window.FILM && window.FILM.who === name;
 /** make a flat, polished surface reflect the room: `mesh` is a plane facing +z in its own space; k = strength, blur in texture units */
 export function mirror(mesh, { k = .5, blur = .006, size = 512, fres = 1 } = {}) {
   const r = new Reflector(mesh.geometry, { textureWidth: size, textureHeight: Math.round(size * 16 / 9), multisample: 0 }), draw = r.onBeforeRender.bind(r), U = { tR: { value: r.getRenderTarget().texture }, mR: r.material.uniforms.textureMatrix };

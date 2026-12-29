@@ -1,4 +1,5 @@
 // Scene 1: Arthur half-fills his bags, pumps them up with gas, and his customers feel cheated. Beats are word times from temp-voice1.mp3.
+import { say, speaking } from './stage.js';
 import * as THREE from 'three';
 import { clamp, lerp, ease, ramp, Actor, hand, flap } from '../lib.js';
 import { makeKitchen, BELT, BZ } from './kitchen.js';
@@ -9,7 +10,7 @@ export const DUR = 11.2;
 const WORDS = [['In', 0], ['1968,', .3], ['a small', 1.38], ['town', 1.63], ['snack', 1.87], ['maker', 2.19], ['named', 2.44], ['Arthur', 2.73], ['filled', 3.0], ['every', 3.32], ['chip', 3.68], ['bag', 3.88], ['halfway', 4.12], ['with', 4.38], ['chips...', 4.67], ['', 5.2], ['and', 5.5], ['pumped', 5.86], ['the rest', 6.1], ['full', 6.41], ['of', 6.62], ['gas.', 6.75], ['', 7.35], ['Customers', 7.72], ['felt', 8.06], ['cheated,', 8.3], ['calling', 8.85], ['him', 9.08], ['a', 9.26], ['scammer', 9.39], ['who was', 9.68], ['selling', 9.9], ['expensive', 10.14], ['air.', 10.6], ['', 11.1]];
 const K = [
   [0, [.42, 1.44, 2.35], [-.14, 1.33, .1], -2, 0], [1.25, [.25, 1.46, 2.75], [-.25, 1.38, .1], 1, 0], [2.7, [-.1, 1.52, 3.15], [-.33, 1.4, 0], 0, 0], [4.1, [.42, 1.5, 2.55], [-.16, 1.32, .15], 1.5, 0], [5.1, [.36, 1.36, 1.95], [-.03, 1.2, .25], 0, 0],
-  [6.0, [.3, 1.44, 2.75], [-.24, 1.36, .1], -1.5, 0], [7.0, [.45, 1.42, 2.45], [-.18, 1.33, .15], .5, 0], [7.95, [2.85, 1.56, 3.75], [2.98, 1.47, 0], 1.5, 0], [9.3, [3.1, 1.55, 3.3], [3.0, 1.47, 0], -1, 0], [10.2, [3.3, 1.5, 2.75], [2.98, 1.4, .1], .8, 0], [11.2, [3.36, 1.47, 2.45], [3.0, 1.37, .1], 0, 0]];
+  [6.0, [.3, 1.44, 2.75], [-.24, 1.36, .1], -1.5, 0], [7.0, [.45, 1.42, 2.45], [-.18, 1.33, .15], .5, 0], [7.8, [2.4, 1.56, 3.45], [2.5, 1.47, 0], 1.5, 0], [9.15, [2.46, 1.55, 3.15], [2.52, 1.46, 0], -1, 0], [9.75, [3.12, 1.53, 3.0], [2.98, 1.45, 0], 0, 0], [10.2, [3.3, 1.5, 2.75], [2.98, 1.4, .1], .8, 0], [11.2, [3.36, 1.47, 2.45], [3.0, 1.37, .1], 0, 0]];
 const S = await makeKitchen(), { scene, camera, fly, finish, cast, brass, rubber } = S;
 const mat = foil(art({ ...ARTHUR, win: true }), { transparent: true }), back = foil(art({ ...ARTHUR, back: true }));
 // the row of bags on the belt; bag 0 is being pumped as the film opens, bag -1 is next
@@ -41,10 +42,10 @@ window.renderAt = (t) => {
   // customers
   const shop = t > 6.9; for (const a of [lady, man, big, teen, granny]) a.m.visible = a.b.visible = shop; sadG.visible = shop;
   if (shop) { const sh = t > 8.9 ? .5 + .5 * Math.sin(t * 24) : 0, up = ramp(t, 8.0, 8.5), P = (s, a, b) => mix(a, b, .5 + .5 * Math.sin(t * s));
-    const mR = mix('hold', 'wave', .94 * up + .06 * sh * (t < 10 ? 1 : .2)); man.set({ expr: t < 8.3 ? 'think' : t < 9.4 ? 'angry' : t < 10.1 ? 'stern' : 'shock', look: t < 9.4 ? .3 : .5, L: t < 9 ? 'hip' : P(9, 'hip', 'holdUp'), R: mR, headTilt: q2(5 * Math.sin(t * 7)), blink: blink(t, .2), talk: t > 8.8 && t < 9.9 ? flap(t) : undefined }, 2.74, 0, -.02, camera, 0, 0);
+    const mR = mix('hold', 'wave', .94 * up + .06 * sh * (t < 10 ? 1 : .2)); man.set({ expr: speaking('man1') ? 'angry' : t < 8.3 ? 'think' : t < 9.4 ? 'angry' : t < 10.1 ? 'stern' : 'shock', look: t < 9.4 ? .3 : .5, L: t < 9 ? 'hip' : P(9, 'hip', 'holdUp'), R: mR, headTilt: q2(5 * Math.sin(t * 7)), blink: blink(t, .2), talk: say('man1', t > 8.8 && t < 9.9 ? flap(t) : undefined) }, 2.74, 0, -.02, camera, 0, 0);
     const mh = hand(man, 1, mR); sadG.position.set(mh.x + .02, mh.y + .0, mh.z + .012); const flip = Math.PI * ramp(t, 8.35, 8.95); sadG.rotation.set(0, .15, flip + .12 * sh * (t > 9 && t < 10.1 ? 1 : .15) * Math.sin(t * 24)); sad.o.position.y = lerp(-.5, -.03, ramp(t, 8.35, 8.95)); sadG.scale.setScalar(.72); sad.set({ p: lerp(.9, .3, ramp(t, 10.1, 10.6)), mouth: 1, fill: .1, jig: t * 20 });
-    lady.set({ expr: 'angry', look: -.8, L: P(12, 'point', 'wave'), R: 'hip', headTilt: q2(6 * Math.sin(t * 11)), talk: flap(t + .2) }, 2.18, .01 * Math.abs(Math.sin(t * 12)), -.42, camera, 0, 0); big.set({ expr: t < 9.4 ? 'angry' : 'stern', look: -.5, L: P(10, 'up', 'wave'), R: 'hip', headTilt: q2(5 * Math.sin(t * 9 + 1)), talk: flap(t + .5) }, 3.86, .014 * Math.abs(Math.sin(t * 10)), -.45, camera, 0, 0);
-    teen.set({ expr: 'shock', look: .4, L: 'hang', R: P(8, 'holdUp', 'up'), headTilt: q2(4 * Math.sin(t * 8 + 2)) }, 3.5, 0, -1.25, camera, 0, 0); granny.set({ expr: 'angry', look: -.4, L: P(14, 'point', 'wave'), R: 'hip', headTilt: q2(6 * Math.sin(t * 10 + 3)), talk: flap(t + .8) }, 4.4, 0, -.9, camera, 0, 0); }
+    lady.set({ expr: 'angry', look: -.8, L: P(12, 'point', 'wave'), R: 'hip', headTilt: q2(6 * Math.sin(t * 11)), talk: say('lady', flap(t + .2)) }, 2.18, .01 * Math.abs(Math.sin(t * 12)), -.42, camera, 0, 0); big.set({ expr: t < 9.4 ? 'angry' : 'stern', look: -.5, L: P(10, 'up', 'wave'), R: 'hip', headTilt: q2(5 * Math.sin(t * 9 + 1)), talk: say('', flap(t + .5), 1) }, 3.86, .014 * Math.abs(Math.sin(t * 10)), -.45, camera, 0, 0);
+    teen.set({ expr: 'shock', look: .4, L: 'hang', R: P(8, 'holdUp', 'up'), headTilt: q2(4 * Math.sin(t * 8 + 2)) }, 3.5, 0, -1.25, camera, 0, 0); granny.set({ expr: 'angry', look: -.4, L: P(14, 'point', 'wave'), R: 'hip', headTilt: q2(6 * Math.sin(t * 10 + 3)), talk: say('', flap(t + .8), 1) }, 4.4, 0, -.9, camera, 0, 0); }
   drop.at(t); air(t); return finish(WORDS, t);
 };
 window.renderAt(0); window.ready = true;
