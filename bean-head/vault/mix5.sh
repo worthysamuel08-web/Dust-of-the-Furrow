@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/vault/mix5.sh <voice.wav> <out.wav>   Scene 5. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+rows=("gears 0.18 0 0.1 4.2" "swoosh 0.3 300 0.05 0.6" "ding 0.4 1180 0.005 0.5" "swoosh 0.3 1600 0.05 0.5" "ding 0.4 1840 0.005 0.5" "swoosh 0.3 2300 0.05 0.5" "ding 0.4 2480 0.005 0.5" "swoosh 0.35 2950 0.05 0.6" "crowd-gasp 0.4 3020 0.02 0.9" "swoosh 0.35 4130 0.05 0.5" "ratchet 0.25 4250 0.03 0.35" "crack 0.7 4590 0.002 0.7" "knock 0.5 5270 0.005 0.3" "knock 0.45 5360 0.005 0.3" "knock 0.5 5440 0.005 0.3" "knock 0.45 5530 0.005 0.3" "knock 0.5 5610 0.005 0.3" "knock 0.45 5700 0.005 0.3" "knock 0.5 5780 0.005 0.3" "boom 0.5 5870 0.005 1.0" "crack 0.5 6560 0.002 0.5" "shatter 0.4 7000 0.02 0.8" "chime 0.4 7450 0.02 1.6" "cheer 0.22 7700 0.2 3.2" "boom 0.55 9850 0.005 1.0" "coins 0.4 10000 0.05 0.9")
+D=10.9; source "$(dirname "$0")/mix.sh"
