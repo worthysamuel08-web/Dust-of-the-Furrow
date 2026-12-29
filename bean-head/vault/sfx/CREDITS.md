@@ -1,0 +1,8 @@
+# Sound credits (Freesound, CC0)
+
+- music: from Undercover.wav by furbyguy (CC0) https://freesound.org/people/furbyguy/sounds/331874/
+- gears: from Grinding Gears and Steady Clinking.wav by Ted_Erski (CC0) https://freesound.org/people/Ted_Erski/sounds/535021/
+- tick: from ClockTickSound_01.wav by abyeditsound (CC0) https://freesound.org/people/abyeditsound/sounds/450509/
+- boom: from Fire door closing by wlabarron (CC0) https://freesound.org/people/wlabarron/sounds/475313/
+- creak: from dorm door opening.wav by pagancow (CC0) https://freesound.org/people/pagancow/sounds/15419/
+- swoosh, thud, crowd-gasp, puff: from ../blue/sfx; ratchet: from ../chips/sfx (see their CREDITS.md)

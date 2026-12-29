@@ -1,0 +1,4 @@
+# shared by mix1-5.sh: needs rows and D; $1 = voice, $2 = out
+set -euo pipefail; voice=$(realpath "$1"); out=$(realpath -m "$2"); cd "$(dirname "${BASH_SOURCE[0]}")"; in=(-i "$voice"); f=""; m=""; i=1
+for r in "${rows[@]}"; do read -r n v d a l <<<"$r"; in+=(-i "sfx/$n.mp3"); f+="[$i]aformat=channel_layouts=stereo,atrim=0:$l,volume=$v,afade=t=in:d=$a,afade=t=out:st=$(python3 -c "print(max(0,$l-0.15))"):d=0.15,adelay=$d:all=1[x$i];"; m+="[x$i]"; i=$((i+1)); done
+ffmpeg -v error -y "${in[@]}" -filter_complex "$f$m amix=inputs=$((i-1)):normalize=0[fx0];[0]aformat=channel_layouts=stereo,aresample=48000,asplit=2[v][k];[fx0][k]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=160[fx];[v][fx]amix=inputs=2:duration=longest:normalize=0,apad,atrim=0:$D,afade=t=out:st=$(python3 -c "print($D-.1)"):d=0.1,loudnorm=I=-14:TP=-2,aresample=48000[o]" -map "[o]" "$out"
