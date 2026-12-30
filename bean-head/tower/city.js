@@ -11,10 +11,10 @@ const Q = Math.PI / 2, D = new THREE.Object3D(); export const h01 = (i) => { con
 export function facade({ cell = [.24, .285], win = [.55, .6], depth = .035, glass = '#26384a', lit = .06, rough = .85, metal = 0, ribs = 0, night = 0 } = {}) {
   const m = new THREE.MeshPhysicalMaterial({ roughness: rough, metalness: metal, envMapIntensity: 1 }); m.userData.U = { uLit: { value: lit }, uNight: { value: night } };
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, m.userData.U, { uGlass: { value: new THREE.Color(glass) } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 bP,bN,bW,bS; varying float bSeed;').replace('#include <begin_vertex>', `#include <begin_vertex>
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 bP,bN,bW; flat varying vec3 bS; flat varying float bSeed;').replace('#include <begin_vertex>', `#include <begin_vertex>
  { mat4 im=instanceMatrix; bS=vec3(length(im[0].xyz),length(im[1].xyz),length(im[2].xyz)); bP=(position+vec3(0.,.5,0.))*bS; bN=normal; bW=(modelMatrix*im*vec4(position,1.)).xyz; bSeed=fract(sin(im[3].x*12.9+im[3].z*78.2)*4375.5); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
- varying vec3 bP,bN,bW,bS; varying float bSeed; uniform vec3 uGlass; uniform float uLit,uNight; float gW=0.,gR=0.; vec3 gE=vec3(0.);
+ varying vec3 bP,bN,bW; flat varying vec3 bS; flat varying float bSeed; uniform vec3 uGlass; uniform float uLit,uNight; float gW=0.,gR=0.; vec3 gE=vec3(0.);
  float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}`)
     .replace('#include <map_fragment>', `#include <map_fragment>
  { vec3 V=normalize(bW-cameraPosition); float g=.86+.2*nn(bP.xy*3.+bP.z*3.)+.1*(nn(vec2(bP.x+bP.z,bP.y)*22.)-.5); diffuseColor.rgb*=g*mix(.82,1.,smoothstep(0.,.8,bP.y));

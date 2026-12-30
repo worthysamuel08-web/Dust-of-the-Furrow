@@ -7,3 +7,4 @@ Script is the owner's, used word for word at their request (Scene 3 reworded by 
 - Shown simplified: the real tower also has a central core that carries about half of the gravity load, and a two-storey truss above the stilts.
 - Film: `FILM=tower node bean-head/rail-fire/film.mjs <frames> 1080 24 i/3`, sound `mix-film.sh <folder with s1-6.wav, m1-6.wav> <out.wav>`, then `FILM=tower FPS=24 CRF=19 python3 bean-head/rail-fire/assemble.py <frames> <wav> <out.mp4>`.
 - `ocean.js`: Atlantic from orbit, coastline in `coast.json` (Natural Earth, public domain). `crowd.js`: instanced crowd of kit characters.
+- 4K master: render with width 2160 (`HD` in chips/stage.js switches on sharper textures, less glow and grain, a light unsharp pass), assemble with `SIZE=2160:3840`; the 1080p file is scaled down from the same frames.

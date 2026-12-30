@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { clamp, lerp, ease, ramp, hand } from '../lib.js';
 import { sparks } from '../stairs/fight.js';
-import { OVER } from '../chips/stage.js';
+import { OVER, HD } from '../chips/stage.js';
 import { makeCity, makeChurch, h01 } from './city.js';
 import { makeTower } from './citi.js';
 import { makeFrame } from './frame.js';
@@ -20,7 +20,7 @@ const pick = new THREE.Group(), wood = new THREE.MeshPhysicalMaterial({ color: '
 const mt = makeTower(O.g), mf = makeFrame(mt.g); mt.place(undefined, () => null, 0); mf.arrows.end(); mf.vees.flat().forEach((o) => { o.visible = false; }); mf.masts.forEach((o) => { o.visible = false; }); mt.g.scale.setScalar(.115); O.put(mt.g, ...O.NYC, O.R * 1.002, new THREE.Vector3(0, 1, 0));
 // people everywhere under and around the tower
 const spots = []; for (let i = 0; spots.length < 520 && i < 4000; i++) { const x = (h01(i * 2 + 1) - .5) * 11, z = 7.6 - 10.5 * h01(i * 2 + 2) ** 1.1; if (x < -.3 && x > -1.6 && z < 1.7 && z > .2) continue; if (Math.abs(x) < 1.45 && Math.abs(z) < 1.45 && (Math.abs(x) < .35 || Math.abs(z) < .35)) continue; if (Math.hypot(x - 1.26, z - 3.0) < .45) continue; if (spots.some(([a, b]) => Math.hypot(a - x, b - z) < .19)) continue; spots.push([x, z]); } spots.sort((a, b) => a[1] - b[1]); const people = makeCrowd(scene, spots, .3);
-const rain = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#bcd2f0', transparent: true, opacity: .34 })), RN = 420, RP = new Float32Array(RN * 6); rain.geometry.setAttribute('position', new THREE.BufferAttribute(RP, 3)); rain.layers.set(OVER); rain.frustumCulled = false; scene.add(rain);
+const rain = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#bcd2f0', transparent: true, opacity: .34 })), RT = HD ? 3 : 1, RN = 420 * RT, RP = new Float32Array(RN * 6); rain.geometry.setAttribute('position', new THREE.BufferAttribute(RP, 3)); rain.layers.set(OVER); rain.frustumCulled = false; scene.add(rain);
 const Y = DY, KA = [[0, [1.5, Y + 1.7, 5.0], [1.5, Y + 1.5, 0], 0, 0], [tS + .3, [1.5, Y + 1.7, 4.7], [1.5, Y + 1.5, 0], 1, 0], [tT + .02, [1.8, Y + 1.5, 3.7], [1.8, Y + 1.28, .3], 0, 0], [tA, [1.85, Y + 1.5, 3.5], [1.82, Y + 1.27, .3], 0, 0]];
 const V = (p) => [p.x, p.y, p.z], KB = [[tA, V(O.geo(-64.5, 19, 29.5)), V(O.geo(-66.8, 32, 20)), 0, 0], [tV, V(O.geo(-67.5, 18, 29.5)), V(O.geo(-68.6, 32.5, 20)), 0, 0], [tG, V(O.geo(-73.2, 36.5, 22.2)), V(O.geo(-73.9, 40.6, 20.6)), 0, 0]];
 const KC = [[tG, [.5, 1.05, 9.3], [.2, 1.5, 0], 0, 0], [6.1, [.3, 1.35, 9.6], [.2, 2.1, 0], 0, 0], [tU, [.25, 1.2, 9.3], [.2, 3.0, 0], 0, 0], [end, [.35, .85, 8.9], [.25, 3.5, 0], 0, 0]];
@@ -36,7 +36,7 @@ window.renderAt = (t) => {
   } else { pick.visible = false; fx.forEach((f) => f(t, 99, [0, 0, 0])); }
   if (B) { fly(KB, t, 0); const up = O.geo(lerp(-66, -73, ramp(t, tV, tG)), 26, 1); camera.up.copy(new THREE.Vector3(0, 1, 0)); const g = ramp(t, tF - .5, tF + 1.3); O.set(t, .02 + .3 * ease(clamp((t - tA) / (tG - tA + .6))), .12 + .92 * g, ramp(t, 3.35, 4.3)); key.position.set(10, 15, 12.5).multiplyScalar(2); key.target.position.set(0, 0, 0); key.target.updateMatrixWorld(); mt.g.rotation.z += 0; }
   if (C) { fly(KC, t, .004 + .012 * bolt); key.position.copy(sun0); key.target.position.set(0, 4, 0); key.target.updateMatrixWorld(); T.g.rotation.z = .018 * Math.sin((t - tG) * 2.4) - .035 * ramp(t, tU - .3, end); T.g.rotation.x = .03 * ramp(t, tU - .3, end); people.set(t, camera);
-    for (let i = 0; i < RN; i++) { const x = (h01(i) - .5) * 9, z = 7 * h01(i + 500) - .5, y = 9 * (1 - ((t * 1.5 + h01(i + 900)) % 1)); RP.set([x + (9 - y) * -.16, y, z, x + (9 - y - .32) * -.16 + .0, y + .32, z], i * 6); } rain.geometry.attributes.position.needsUpdate = true;
+    for (let i = 0; i < RN; i++) { const j = Math.floor(i / RT), z = 7 * h01(j + 500) - .5, x = (h01(j) - .5) * 9 + (i % RT) * .00022 * (camera.position.z - z), y = 9 * (1 - ((t * 1.5 + h01(j + 900)) % 1)); RP.set([x + (9 - y) * -.16, y, z, x + (9 - y - .32) * -.16 + .0, y + .32, z], i * 6); } rain.geometry.attributes.position.needsUpdate = true;
     you2.set({ expr: 'shock', look: -.6, L: mix('up', 'holdUp', osc(t, 12)), R: mix('holdUp', 'up', osc(t, 11)), headTilt: q2(-4 + 3 * Math.sin(t * 7)), blink: blink(t), squash: q2(.02 * Math.sin(t * 12)) }, 1.26, .08, 2.6, camera, .03 * Math.sin(t * 9)); }
   return finish(WORDS, t);
 };

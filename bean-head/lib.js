@@ -26,7 +26,7 @@ export function bake(group) {
   group.traverse((o) => { if (o.isMesh) { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(g); } });
   const out = new THREE.Group(); for (const [m, gs] of by) add(out, mergeGeometries(gs), m); return out;
 }
-const PX = 1.5, CW = 760, CH = 900;
+const PX = +(new URLSearchParams(location.search).get('w') || 540) > 1080 ? 3 : 1.5, CW = 760, CH = 900;
 const blob = X.tex(X.radial('32,18,62', .55));
 /** a kit character on a flat card; `rick` itself is never altered */
 export class Actor {
