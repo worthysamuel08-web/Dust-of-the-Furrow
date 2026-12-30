@@ -3,3 +3,5 @@ Script is the owner's, used word for word at their request. Points where it is l
 - `city.js` a Manhattan block at toy scale (1 unit = 18.5 m; +z west, -x north): instanced buildings with ray-marched window reveals, mirror-wet asphalt, cabs, water towers, the 1905 church on the north-west corner. `citi.js` the tower: 9 storeys in a 3 x 3 grid (corners can be cut), 41 above, 45-degree roof. `cast.js` kit characters.
 - Preview: `FILM=tower SCENE=1 node bean-head/rail-fire/render.mjs <frames> 540 24 0/3`, sound `mix1.sh <voice.wav> <out.wav>`, then `music.sh <mix> <voice> <scene start> <out>`.
 - Narration: `../chips/voice/own_voice.py`, then `voice.py` (owner's own voice; recordings are never committed).
+- Clarity rule (owner's request): one idea at a time, the named part is highlighted, and the city is pushed back while something is explained. `frame.js` has the stilts, masts, V's, weight arrows (red = unsupported, yellow = carried), x-ray facade and navy veil.
+- Shown simplified: the real tower also has a central core that carries about half of the gravity load, and a two-storey truss above the stilts.
