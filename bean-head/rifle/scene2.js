@@ -1,0 +1,33 @@
+// Scene 2: the fire dies but the brass stays pressed to the steel (red lines). The claw hooks the rim, tugs, and tears it off; the next round rams into the stuck case.
+import * as THREE from 'three';
+import { clamp, lerp, ease, ramp } from '../lib.js';
+import { sparks } from '../stairs/fight.js';
+import { puffs } from '../chips/stage.js';
+import { makeLab, CY } from './lab.js';
+import { makeSteel, makeCase, makeBolt, makeArrows, tornFace, steelMat, caseR, wallR, LC } from './chamber.js';
+import { WORDS, W2 } from './words2.js';
+const L = await makeLab(), { scene, fly, finish, add } = L, GAP = .085, M = new THREE.Group(); M.position.set(0, CY, 0); scene.add(M); makeSteel(M, L.plate, { gap: GAP });
+const { glued: tG, claw: tC, yank: tY, rip: tR, jam: tJ, fatal: tF, end } = W2, CUT = .112, tS = tY + .33; window.DUR = end;
+const K = makeCase(M), R = makeCase(M), N = makeCase(M), B = makeBolt(M, L.plate), stuck = (s) => (s < .24 ? 0 : (wallR(s, GAP) - caseR(s)) * (s < .4 ? (s - .24) / .16 : 1)); K.shape(stuck); R.shape(stuck); R.bullet.visible = false; const tA = tornFace(K.g, .245), tB = tornFace(R.g, .245); tA.position.x = -CUT - .012; tB.position.x = -CUT + .012; R.hi.value = CUT;
+const touch = [1, -1].map((k) => { const p = []; for (let s = .22; s <= LC; s += .03) p.push(new THREE.Vector3(-s, k * wallR(s, GAP), .03)); const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 90, .021, 8), new THREE.MeshBasicMaterial({ color: '#f00' })); M.add(o); return o; });
+// the rail the bolt runs on, and a red warning lamp
+const rm = steelMat(L.plate, '#41506b', { roughness: .42 }), org = new THREE.MeshPhysicalMaterial({ color: '#e07b1c', roughness: .3, metalness: .2, clearcoat: 1, clearcoatRoughness: .08 }); add(new THREE.BoxGeometry(4.9, .12, .5), rm, 2.75, CY - .56, -.2); add(new THREE.BoxGeometry(4.9, .03, .08), org, 2.75, CY - .49, .02); for (const x of [.9, 2.7, 4.6]) add(new THREE.BoxGeometry(.2, CY - .62, .3), rm, x, (CY - .62) / 2, -.2); add(new THREE.BoxGeometry(5.0, .1, .8), rm, 2.8, .05, -.2);
+const lampM = new THREE.MeshPhysicalMaterial({ color: '#ff2020', transparent: true, opacity: .8, roughness: .1, clearcoat: 1, emissive: '#ff1010', emissiveIntensity: 0 }), lamp = add(new THREE.SphereGeometry(.16, 32, 20, 0, 6.3, 0, 1.6), lampM, -.45, CY + .84, -.2); add(new THREE.CylinderGeometry(.19, .21, .08, 32), rm, -.45, CY + .8, -.2); lamp.castShadow = false; const alarm = new THREE.PointLight('#ff1a10', 0, 7, 1.5); alarm.position.set(-.2, CY + 1.2, .9); scene.add(alarm);
+const pull = makeArrows(M, 1, new THREE.Color(1.5, .9, .1)), ember = new THREE.PointLight('#ff4a1a', 0, 4, 1.7); ember.position.set(-1, CY, .7); scene.add(ember); const fx = [0, 1, 2].map(() => sparks(scene, 50));
+const steam = puffs(scene, 16, '#aebbd0', (i, t) => { const s = .1 + i * .13, u = (t - s) / 1.3; return u < 0 || u > 1 ? null : [-1.8 + 1.8 * ((i * .37) % 1), CY + .1 + .8 * u, .3, .2 + .5 * u, .1 * (1 - u)]; }), dust = puffs(scene, 18, '#c9b9a8', (i, t) => { const u = (t - tJ - i * .012) / 1.1, a = i * 2.4; return u < 0 || u > 1 ? null : [-.05 + Math.cos(a) * .7 * u, CY + Math.sin(a) * .5 * u + .25 * u, .3 + .3 * u, .2 + .6 * u, .2 * (1 - u)]; });
+const KF = [[0, [-1.0, 2.2, 3.9], [-1.08, 1.8, 0], 0, 0], [.5, [-1.05, 2.28, 3.7], [-1.1, 1.86, 0], 0, 0], [2.3, [-.75, 2.55, 2.75], [-.85, 2.06, 0], 0, 0], [tC, [.8, 2.5, 4.0], [.2, 1.92, 0], 0, 0], [tR - .1, [.7, 2.45, 3.3], [.16, 1.98, 0], 0, 0], [tR + .55, [.75, 2.45, 3.6], [.3, 1.9, 0], 0, 0], [tJ - .08, [1.7, 2.7, 7.6], [1.05, 1.75, 0], 0, 0], [tF, [1.4, 2.5, 6.9], [.95, 1.78, 0], 0, 0], [end, [.75, 2.45, 5.2], [.3, 1.86, 0], 0, 0]];
+window.renderAt = (t) => {
+  L.tick(t); L.rim.intensity = 11; let j = 0; const tugs = [tY, tY + .33, tY + .66, tY + .98]; for (const a of tugs) if (t > a) j = Math.max(j, Math.exp(-(t - a) * 7)); const tn = tugs.filter((a) => t > a).length, rip = t > tR, slam = t > tJ ? Math.exp(-(t - tJ) * 6) : 0; fly(KF, t, .004 * j + .022 * slam + (rip ? .02 * Math.exp(-(t - tR) * 7) : 0));
+  // the stuck case: still glowing, then cold but red where it grips
+  const cool = 1 - ramp(t, .1, 1.0); K.state({ hot: .75 * cool, bulletOn: 0 }); K.lo.value = t > tS ? CUT : -1; K.head.forEach((o) => { o.visible = t <= tS; }); tA.visible = t > tS; ember.intensity = 4 * cool; const gl = (.8 + .2 * Math.sin(t * 9)) * (1 + .7 * Math.exp(-Math.abs(t - tG - .2) * 5)); touch.forEach((o) => { o.material.color.setRGB(1.35 * gl, .008, .02); }); steam(t);
+  // claw in, tug, tear
+  const inn = 1 - ease(clamp((t - 2.45) / .8)), away = clamp((t - tR) / .5), str = .014 * Math.max(0, tn - 1) * (rip ? 0 : 1) + (tn > 1 ? .02 : .003) * j * (rip ? 0 : 1), next = t > tJ - .45, fwd = clamp((t - tJ + .42) / .42), hx = lerp(5.6, 2.9, fwd * fwd) + (t > tJ ? .05 * Math.exp(-(t - tJ) * 6) * Math.abs(Math.sin((t - tJ) * 26)) : 0); B.g.position.x = next ? hx : rip ? .06 + 3.6 * away * away : 3.0 * inn + str; B.claw(next ? 0 : rip ? .5 * Math.max(0, away * 2 - .6) : ramp(t, 2.4, 2.6) * (1 - ease(clamp((t - tC - .05) / .14)))); B.g.rotation.z = !rip && !next ? .006 * j * Math.sin(t * 70) : 0; B.amber.emissiveIntensity = .35 + .9 * Math.exp(-Math.abs(t - tC - .15) * 5);
+  // the rim: stretches with every tug, goes with the claw, then tumbles down
+  const u = t - tR; R.g.visible = t > tS && u < 1.3; R.state({ bulletOn: 0 }); if (!rip) { R.g.position.set(str, 0, 0); R.g.rotation.set(0, 0, 0); } else { const d = Math.max(0, u - .16); R.g.position.set(.06 + 3.6 * Math.min(u, .16) ** 2 / .25 + 1.5 * d, 1.5 * d - 4.6 * d * d, 1.5 * d); R.g.rotation.set(d * 5, d * 7, -d * 9); } const hot = Math.min(1, tn / 4) * (rip ? Math.exp(-u * 1.6) : 1); tA.material.emissiveIntensity = tB.material.emissiveIntensity = 1.6 * hot;
+  pull.o.visible = t > tY - .1 && t < tR + .3; pull.put(0, .2 + Math.min(.3, str * 4) + (rip ? 3 * away : 0), 1.0, .15, -Math.PI / 2, 2.2 + .35 * j);
+  // the next round slams into the stuck case
+  N.g.visible = next; N.state({}); N.g.position.x = hx; N.g.rotation.z = t > tJ ? .035 * (1 - Math.exp(-(t - tJ) * 14)) : 0; M.position.x = -.03 * slam * Math.cos(t * 60); dust(t); fx[0](t, tR, [-.08, CY + .25, .3], .8); fx[1](t, tJ, [-.1, CY, .4], .9); fx[2](t, 99, [0, 0, 0]);
+  const al = t > tJ ? .65 + .35 * Math.sin((t - tJ) * 9 + .4) : 0; lampM.emissiveIntensity = .1 + 4 * al; alarm.intensity = 9 * al; L.key.intensity = lerp(17, 27, ramp(t, .6, 2.2)) * (t > tJ ? .7 : 1); L.front.intensity = lerp(6, 11, ramp(t, 2.2, 3.2));
+  return finish(WORDS, t);
+};
+scene.traverse((o) => { if (o.layers.isEnabled(1)) o.layers.set(0); }); window.renderAt(0); window.ready = true;

@@ -3,5 +3,5 @@
 - shot: one shot from SemiAutoRifleShot.wav by SuperPhat (CC0) https://freesound.org/people/SuperPhat/sounds/421710/
 - shells: Bouncing Shell Casings (Various Sizes) by GryffDavid (CC0) https://freesound.org/people/GryffDavid/sounds/318964/
 - hiss: G39-23-Steam Hiss.wav by craigsmith (CC0) https://freesound.org/people/craigsmith/sounds/438640/
-- stretch: made for this film
+- stretch, alarm: made for this film
 - the rest: from ../../tower/sfx and ../../vault/sfx (see their CREDITS.md)

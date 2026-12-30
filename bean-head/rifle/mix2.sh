@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/rifle/mix2.sh <voice.wav> <out.wav>   Scene 2. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+rows=("hiss 0.24 0 0.02 1.4" "strain 0.2 900 0.1 1.6" "slab 0.3 1100 0.005 0.4" "swoosh 0.28 2420 0.05 0.6" "ratchet 0.2 2500 0.03 0.7" "slab 0.36 3200 0.005 0.3" "bonk 0.4 3400 0.005 0.3" "creak 0.3 3950 0.01 0.3" "slab 0.24 3960 0.005 0.25" "creak 0.32 4280 0.01 0.3" "slab 0.26 4290 0.005 0.25" "creak 0.34 4610 0.01 0.3" "slab 0.28 4620 0.005 0.25" "creak 0.38 4930 0.01 0.3" "strain 0.3 3950 0.05 1.3" "crack 0.6 5190 0.005 0.6" "boom 0.34 5200 0.005 0.6" "swoosh 0.32 5230 0.02 0.5" "shells 0.4 5900 0.02 0.7" "swoosh 0.34 5980 0.04 0.45" "boom 0.55 6410 0.005 0.8" "slab 0.5 6420 0.005 0.4" "crack 0.2 6430 0.005 0.4" "alarm 0.2 6700 0.05 1.75")
+D=8.5; source "$(dirname "$0")/mix.sh"
