@@ -21,8 +21,10 @@ MODELS = {  # models and materials, with texture size
     # the castle staircase film (../../stairs)
     'antique_estoc': '1k', 'kite_shield': '1k', 'large_castle_door': '1k', 'wooden_lantern_01': '1k', 'brass_goblets': '1k', 'ornate_medieval_mace': '1k', 'treasure_chest': '1k', 'castle_brick_01': '1k', 'castle_brick_07': '1k', 'medieval_blocks_02': '1k', 'castle_wall_slates': '1k', 'medieval_blocks_05': '1k', 'cobblestone_floor_04': '1k', 'medieval_wood': '1k',
     # the skyscraper film (../../tower)
-    'fire_hydrant': '1k', 'street_lamp_01': '1k', 'covered_car': '1k', 'trashbag': '1k', 'portable_welding_cart': '1k', 'asphalt_02': '1k', 'concrete_pavement_02': '1k', 'church_bricks_02': '1k', 'roof_slates_02': '1k', 'concrete_panels': '1k', 'granite_tile_03': '1k'}
-SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k', 'dirt_bike_track_01': '4k', 'rural_asphalt_road': '4k', 'abandoned_factory_canteen_01': '1k', 'fouriesburg_mountain_midday': '4k', 'golden_gate_hills': '4k'}
+    'fire_hydrant': '1k', 'street_lamp_01': '1k', 'covered_car': '1k', 'trashbag': '1k', 'portable_welding_cart': '1k', 'asphalt_02': '1k', 'concrete_pavement_02': '1k', 'church_bricks_02': '1k', 'roof_slates_02': '1k', 'concrete_panels': '1k', 'granite_tile_03': '1k',
+    # the fluted-chamber film (../../rifle)
+    'old_military_crate': '1k', 'wooden_military_crate': '1k', 'ammo_box': '1k', 'metal_jerrycan_green': '1k', 'dead_tree_trunk': '1k', 'dead_tree_trunk_02': '1k', 'concrete_road_barrier': '1k', 'brown_mud_leaves_01': '2k', 'rough_linen': '1k'}
+SKIES = {'limpopo_golf_course': '4k', 'old_hall': '1k', 'small_workshop': '1k', 'dirt_bike_track_01': '4k', 'rural_asphalt_road': '4k', 'abandoned_factory_canteen_01': '1k', 'fouriesburg_mountain_midday': '4k', 'golden_gate_hills': '4k', 'kloofendal_misty_morning_puresky': '2k'}
 def get(url, path=None):
     if path:
         if os.path.exists(path): return
