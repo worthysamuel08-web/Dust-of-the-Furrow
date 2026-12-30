@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/tower/mix6.sh <voice.wav> <out.wav>   Scene 6. Row = file, volume, start (ms), fade-in (s), length (s).
+rows=("rain 0.1 0 0.1 2.3" "crowd 0.18 0 0.1 1.3" "crowd-gasp 0.28 1300 0.03 0.95" "run 0.34 1350 0.05 0.9" "crowd 0.36 1350 0.05 0.9" "swoosh 0.26 2240 0.04 0.4" "city 0.07 2300 0.1 1.9" "run 0.1 2350 0.05 1.1" "chime 0.18 3880 0.01 0.5" "weld 0.26 3540 0.02 0.7" "slab 0.4 4540 0.005 0.4" "boom 0.3 4540 0.005 0.6" "weld 0.26 4620 0.03 0.7" "chime 0.24 5250 0.01 0.5" "chime 0.16 5500 0.01 0.5" "storm 0.26 5950 0.1 1.4" "wind 0.26 6000 0.1 1.3" "cheer 0.34 7420 0.06 1.9" "puff 0.3 7450 0.01 0.5" "city 0.1 7300 0.1 4.9" "swoosh 0.4 9560 0.02 0.6" "boom 0.24 9900 0.005 0.7" "cheer 0.4 10150 0.08 2.05" "chime 0.28 10000 0.01 1.2")
+D=12.2; source "$(dirname "$0")/mix.sh"
