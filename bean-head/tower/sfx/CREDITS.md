@@ -5,3 +5,4 @@
 - city: from NYC Backyard Ambiance by ericnorcross81 (CC0) https://freesound.org/people/ericnorcross81/sounds/571531/
 - crash: Big falling debris by xkeril (CC0) https://freesound.org/people/xkeril/sounds/703247/
 - boom, slab, thud, swoosh, creak, cheer, chime, bonk, puff, crowd-gasp: from ../../stairs/sfx; weld, shatter: from ../../vault/sfx (see their CREDITS.md)
+- coins: from ../../vault/sfx; ratchet: from ../../chips/sfx (see their CREDITS.md)

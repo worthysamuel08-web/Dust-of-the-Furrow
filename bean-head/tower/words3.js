@@ -1,0 +1,2 @@
+export const WORDS = [['Welding', 0], ['those', .4], ['giant', .56], ['steel', .88], ["V's", 1.18], ['together', 1.44], ['costs', 1.72], ['too', 2.04], ['much,', 2.28], ['', 2.6], ['so', 2.72], ['you', 2.82], ['bolt', 2.98], ['them', 3.14], ['instead', 3.32], ['to', 3.66], ['save', 3.92], ['millions.', 4.12], ['', 4.7], ['Now', 4.86], ['your', 5.08], ['skyscraper', 5.28], ['goes', 5.82], ['up', 6.02], ['in', 6.22], ['record', 6.34], ['time.', 6.5], ['', 7.05]];
+export const W3 = { costs: 1.55, bolt: 2.66, save: 3.75, now: 4.8, end: 7.6 };
