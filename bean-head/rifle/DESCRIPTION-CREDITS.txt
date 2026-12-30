@@ -1,0 +1,30 @@
+Title: Why Engineers Carved Scratches Inside This Rifle
+
+Engineers kept making this rifle's steel smoother, and it kept jamming. The fix looked like damage: 12 scratches carved inside the HK G3...
+
+Would you have thought of it? Tell me below.
+
+What really happened:
+- This is a simplified engineering story. The "scratches" are called flutes, and a chamber that has them is a fluted chamber.
+- They aren't really microscopic. You can see them with the naked eye, and they leave dark stripes on every empty shell.
+- The gas mostly floats the front part of the shell. The brass still touches the steel between the grooves, so "never touching the walls" is storytelling.
+- The pressure is per square inch. The G3's round is rated up to about 60,000 psi, so "over 50,000" is on the safe side.
+- The G3 fires about 500 to 600 rounds a minute.
+- HK didn't invent the idea. Mauser engineers in Germany used it at the end of World War II, it passed through Spain's CETME rifle, and Germany adopted the G3 in 1959. Grooved chambers were tried even earlier, and an Italian engineer, Giovanni Agnelli, is often given the credit.
+- The failed fixes are shown as one story. They didn't happen one after another on the G3.
+
+The narrator uses an AI-generated voice.
+
+#shorts #2danimation #engineering #hkg3 #history
+
+Tags: hk g3, g3 rifle, heckler and koch g3, fluted chamber, why rifles jam, roller delayed blowback, cetme rifle, stg 45, how guns work, engineering explained, engineering mystery, mechanical engineering, military history, cold war history, how it works, animated explainer, 2d animation, 2.5d animation, story animation, shorts
+
+Pinned comment: The scratches leave dark stripes on every empty shell, so you can tell which rifle fired it. Did you know that?
+
+Sources
+Wikipedia: Heckler & Koch G3; StG 45(M); CETME rifle; 7.62x51mm NATO
+American Rifleman: "A Look Back at the Heckler & Koch G3 Rifle"
+Modern Firearms: Mauser Gerat 06 / StG 45
+
+Credits
+Music and sound effects: CC0, listed in sfx/CREDITS.md

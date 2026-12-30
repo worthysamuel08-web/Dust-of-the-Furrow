@@ -11,3 +11,4 @@ Points looser than the record, for the video description: the grooves are visibl
 - Preview: `FILM=rifle SCENE=1 node bean-head/rail-fire/render.mjs <frames> 1080 24 0/3`, sound `mix1.sh <voice.wav> <out.wav>`, then `music.sh <mix> <voice> <scene start> <out>`. Scene starts: 0, 8.8, 17.3 s.
 - Narration: `../chips/voice/own_voice.py`, then `voice.py` (owner's own voice; recordings are never committed).
 - Seven looks: instanced shells, bolts and arrows; scanned PBR concrete and plate; clear-coated brass; mirrored floor; bloom on fire and lamps; light shafts; grade in `../chips/stage.js`.
+- Whole film: `clock.json` (57.1 s), sound `mix-film.sh`, frames `FILM=rifle node bean-head/rail-fire/film.mjs <dir> 2160 24`, join `rail-fire/assemble.py`. YouTube text: `DESCRIPTION-CREDITS.txt`.
