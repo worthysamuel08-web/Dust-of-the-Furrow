@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8">
+<style>@font-face{font-family:Lilita;src:url(../vendor/LilitaOne.ttf)}body{margin:0;background:#222}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">await import(`./scene${new URLSearchParams(location.search).get("scene") || 1}.js`);</script>
