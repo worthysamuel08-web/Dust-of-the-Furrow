@@ -1,0 +1,40 @@
+// Scene 5: a polishing wheel makes the bore mirror-smooth, a red cross rejects it; a cutter then carves grooves one by one, and a look straight down the chamber shows all 12.
+import * as THREE from 'three';
+import { clamp, lerp, ease, ramp } from '../lib.js';
+import { sparks } from '../stairs/fight.js';
+import { canvasTex } from '../chips/kitchen.js';
+import { makeLab, CY, h01 } from './lab.js';
+import { makeSteel, steelMat, wallR, LC } from './chamber.js';
+import { makeFluted, ANG, F0, F1 } from './flutes.js';
+import { WORDS, W5 } from './words5.js';
+const L = await makeLab(), { scene, fly, finish } = L, G = .085, M = new THREE.Group(); M.position.set(0, CY, 0); scene.add(M); const { polish: tP, smooth: tM, opposite: tX, carve: tC, ring: tR, thats: tT, fluted: tF, end } = W5, Q = Math.PI / 2; window.DUR = end;
+const steel = makeSteel(M, L.plate, { gap: G }), F = makeFluted(G); steel.mats.inn.visible = false; M.add(F.back);
+// the front half of the barrel, lowered on for the look down the chamber
+const lid = new THREE.Group(), s2 = makeSteel(lid, L.plate, { gap: G }); s2.mats.inn.visible = false; s2.g.rotation.x = Math.PI; lid.add(F.front); M.add(lid);
+const st = steelMat(null, '#c3ccd9', { roughness: .2 }), dk = steelMat(null, '#59667c'), gold = new THREE.MeshPhysicalMaterial({ color: '#f08a0c', roughness: .3, clearcoat: 1, emissive: '#c25a00', emissiveIntensity: .4 }), cyl = (r0, r1, l, m, x, p) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, l, 40).rotateZ(Q), m); o.position.x = x; o.castShadow = true; p.add(o); return o; };
+// polishing wheel on a rod
+const pw = new THREE.Group(); M.add(pw); cyl(.05, .05, 6, st, 3, pw); const felt = new THREE.InstancedMesh(new THREE.BoxGeometry(.34, .3, .035).translate(0, .17, 0), new THREE.MeshStandardMaterial({ color: '#f3ead6', roughness: 1 }), 30), D = new THREE.Object3D(); pw.add(felt); cyl(.09, .09, .4, gold, 0, pw);
+// the cutter: a bar with one bright tooth
+const ct = new THREE.Group(); M.add(ct); cyl(.13, .13, 6, dk, 3.12, ct); cyl(.02, .13, .26, dk, 0, ct); const arm = new THREE.Group(); ct.add(arm); const tooth = new THREE.Mesh(new THREE.BoxGeometry(.1, 1, .07).translate(0, .5, 0), gold); arm.add(tooth); const tip = new THREE.Mesh(new THREE.ConeGeometry(.05, .12, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.5, .6) })); arm.add(tip);
+// strokes: six on the visible wall, each with its twin on the far side
+const T = [[3.1, .42], [3.56, .3], [3.9, .24], [4.17, .2], [4.4, .18], [4.61, .17]], ORD = [5, 6, 4, 7, 3, 8]; const twin = (i) => (i + 6) % 12, fx = T.map(() => sparks(scene, 60)), NC = 90, chip = new THREE.InstancedMesh(new THREE.TorusGeometry(.03, .008, 6, 12, 4.4), steelMat(null, '#dfe6f0', { roughness: .15 }), NC); chip.frustumCulled = false; scene.add(chip);
+// the red cross
+const X = new THREE.Group(); X.position.set(-1.25, CY, 1.0); scene.add(X); for (const k of [1, -1]) { const o = new THREE.Mesh(new THREE.CapsuleGeometry(.085, 1.25, 8, 20), new THREE.MeshPhysicalMaterial({ color: '#f01818', roughness: .25, clearcoat: 1, emissive: '#e00808', emissiveIntensity: .7 })); o.rotation.z = k * .785; X.add(o); }
+const twS = canvasTex(256, 256, (g) => { g.clearRect(0, 0, 256, 256); g.translate(128, 128); g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 14 : 122; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fillStyle = '#fff'; g.shadowColor = '#9fd4ff'; g.shadowBlur = 18; g.fill(); }), tws = Array.from({ length: 7 }, (_, i) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: twS, transparent: true, depthWrite: false, fog: false })); o.position.set(-.55 - i * .24, CY + .24 * Math.sin(i * 2.3), .12); scene.add(o); return o; }), twk = (t) => tws.forEach((o, i) => { const u = (t - tM + .15 - i * .09) / .5, k = u < 0 || u > 1 ? 0 : Math.sin(u * Math.PI); o.visible = k > 0; o.scale.setScalar(.42 * k + .001); o.material.rotation = u * .6; }), glow = new THREE.PointLight('#ffae2e', 0, 5, 1.5); glow.position.set(-1.5, CY, .5); scene.add(glow); const inL = new THREE.PointLight('#dfeaff', 0, 6, 1.3); inL.position.set(1.0, CY + .15, .1); scene.add(inL);
+const KF = [[0, [-.5, 2.45, 4.8], [-.95, 1.88, 0], 0, 0], [1.35, [-1.0, 2.35, 3.9], [-1.2, 1.88, 0], 0, 0], [tX, [-1.05, 2.3, 3.7], [-1.22, 1.88, 0], 0, 0], [tC - .1, [-1.0, 2.25, 3.3], [-1.35, 1.9, 0], 0, 0], [4.7, [-1.25, 2.2, 2.6], [-1.6, 1.92, 0], 0, 0], [tR + .4, [2.7, 2.2, .35], [-1.0, 1.93, 0], 0, 0], [tT - .15, [1.95, 2.0, .06], [-1.5, 1.94, 0], 0, 0], [tF + .1, [-.6, 2.4, 4.5], [-1.2, 1.88, 0], 0, 0], [end, [-1.2, 2.25, 3.3], [-1.5, 1.9, 0], 0, 0]];
+window.renderAt = (t) => {
+  L.tick(t); const hit = t > tX ? Math.exp(-(t - tX) * 9) : 0; let act = -1, u = 0; T.forEach(([a, d], i) => { if (t >= a) { act = i; u = clamp((t - a) / d); } }); const cutting = act >= 0 && u < 1 && t < tR; fly(KF, t, .025 * hit + (cutting ? .003 : 0));
+  // polish
+  const pk = clamp((t - tP) / (tM + .3 - tP)), ps = lerp(.15, 2.05, ease(pk)); pw.visible = t < tC - .2; pw.position.x = lerp(1.2, 0, ramp(t, -.2, tP)) - ps + 6 * ramp(t, tX - .12, tC - .3); const r = wallR(Math.max(.25, Math.min(ps, 3)), G) * .98; for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283 + t * 34; D.position.set(0, 0, 0); D.rotation.set(a, 0, 0); D.scale.set(1, r / .32, 1); D.updateMatrix(); felt.setMatrixAt(i, D.matrix); } felt.instanceMatrix.needsUpdate = true; F.pol.value = t < tP ? 0 : ps; if (t > tM + .3) F.pol.value = 9; twk(t < tC ? t : -9);
+  X.visible = t > tX && t < tC - .02; X.scale.setScalar(.68 * (1 + 1.6 * hit) * (1 - ramp(t, tC - .2, tC - .02)) + .001);
+  // carve
+  F.cut.fill(0); T.forEach(([a, d], i) => { const c = t < a ? 0 : lerp(F0 - .1, F1 + .3, clamp((t - a) / (d * .82))); F.cut[ORD[i]] = F.cut[twin(ORD[i])] = c > F1 + .25 ? 9 : c; }); ct.visible = t > tC - .35 && t < tR + .1; if (ct.visible) { const i = Math.max(0, act), [a, d] = T[i], g = clamp((t - a) / (d * .82)), s = t < T[0][0] ? lerp(-1.4, F0 - .1, ramp(t, tC - .35, tC)) : t > 4.8 ? lerp(F1, -3, ramp(t, 4.8, tR)) : lerp(F0 - .1, F1 + .02, g), an = ANG(ORD[i]); ct.position.x = -s; const w = wallR(clamp(s, .2, 3), G); arm.rotation.x = Q - an; tooth.scale.y = w - .02; tip.position.y = w + .01; ct.position.z = 0; }
+  T.forEach(([a, d], i) => { const an = ANG(ORD[i]); fx[i](t, a + d * .3, [-1.55, CY + .34 * Math.sin(an), .34 * Math.cos(an) + .12], .5); });
+  for (let i = 0; i < NC; i++) { const k = i % 6, [a, d] = T[k], b = t - a - d * h01(i) * .8; if (b < 0 || b > 1.1) D.scale.setScalar(0); else { const an = ANG(ORD[k]); D.position.set(-1.0 - 1.4 * h01(i) + (h01(i + 5) - .4) * 1.2 * b, Math.max(.03, CY + .32 * Math.sin(an) + (.6 + 1.2 * h01(i + 7)) * b - 4.9 * b * b), .1 + (.7 + 1.3 * h01(i + 9)) * b); D.rotation.set(i + b * 15, b * 11, i * 2); D.scale.setScalar(.7 + .9 * h01(i + 3)); } D.updateMatrix(); chip.setMatrixAt(i, D.matrix); } chip.instanceMatrix.needsUpdate = true;
+  // glow: each new groove lights when it is done; around the clock in the ring view; all together at the end
+  for (let i = 0; i < 12; i++) { const j = ORD.indexOf(i) >= 0 ? ORD.indexOf(i) : ORD.indexOf(twin(i)), done = T[j][0] + T[j][1] * .85, side = .75 * ramp(t, done, done + .15) * (1 - ramp(t, tR - .05, tR + .2)), k = ((14 - i) % 12), ring = ramp(t, tR + .4 + k * .06, tR + .46 + k * .06), all = ramp(t, tT, tT + .2); F.glow[i] = Math.max(side + .12 * ramp(t, done, done + .1), ring * (.95 + .25 * Math.sin(t * 9)), all * (1 + .2 * Math.sin(t * 8))); } F.flow.value = t;
+  const close = ramp(t, 4.86, 5.28) * (1 - ramp(t, tT - .1, tT + .25)); lid.visible = close > .001; lid.position.y = 3.4 * (1 - close); const end1 = ramp(t, tR, tR + .4) * (1 - ramp(t, tT - .1, tT + .3));
+  L.key.intensity = lerp(26, 12, end1); L.front.intensity = lerp(8, 3, end1); L.rim.intensity = 11; inL.intensity = 2.6 * end1; glow.intensity = 3.2 * ramp(t, tT, tF) * (.9 + .1 * Math.sin(t * 8));
+  return finish(WORDS, t);
+};
+scene.traverse((o) => { if (o.layers.isEnabled(1)) o.layers.set(0); }); window.renderAt(0); window.ready = true;
