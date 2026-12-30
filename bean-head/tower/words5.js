@@ -1,0 +1,2 @@
+export const WORDS = [['Now', 0], ['the', .2], ['bolts', .34], ['will', .56], ['snap', .74], ['like', 1.04], ['toothpicks,', 1.26], ['and', 1.76], ['a', 2.02], ['Category 3', 2.16], ['hurricane', 2.78], ['is', 3.2], ['already', 3.5], ['forming', 3.74], ['in', 4.1], ['the', 4.28], ['Atlantic—', 4.36], ['with', 4.95], ['200,000', 5.14], ['people', 6.04], ['living', 6.3], ['and', 6.6], ['working', 6.92], ['right', 7.2], ['underneath.', 7.52], ['', 8.1]];
+export const W5 = { snap: .7, tooth: 1.2, space: 1.84, form: 2.1, dive: 4.62, street: 4.92, under: 7.1, end: 8.6 };
