@@ -1,0 +1,33 @@
+Title: The Homework That Saved a New York Skyscraper
+
+A New York skyscraper was built on four giant stilts. Then a college student checked the wind math for her homework, and found a deadly mistake...
+
+Should they have told the public? Tell me what you think.
+
+What really happened:
+- The story is told in a simple, playful way. The tower is the Citigroup Center (then Citicorp Center), finished in 1977.
+- The student was Diane Hartley, who questioned the wind loads in her 1978 Princeton thesis. Another student, Lee DeCarolis, has said he raised the alarm too.
+- A diagonal wind raised the load in the braces by 40 percent, and in the bolted joints by 160 percent. That's even more than the "double" in the video.
+- Using bolts instead of welds saved about $250,000.
+- Welders worked at night from August 1978, covering more than 200 joints with thick steel plates. The public didn't hear the full story until 1995.
+- When Hurricane Ella headed for New York in September 1978, the repairs were only about half done. The storm turned out to sea, and the work was finished in October.
+- I couldn't find a solid source for the "record time" or "200,000 people" lines, so treat those as storytelling.
+- Researchers later suggested the tower may have been safer than everyone feared.
+
+The narrator uses an AI-generated voice.
+
+#shorts #2danimation #skyscraper #engineering #newyork
+
+Tags: citigroup center, citicorp center, skyscraper, new york skyscraper, building on stilts, engineering mistake, engineering disaster, diane hartley, william lemessurier, hurricane ella, structural engineering, new york history, how skyscrapers work, true story animation, animated story, 2d animation, 2.5d animation, story animation, shorts
+
+Pinned comment: Researchers later found the tower may have been safe all along. Would you still have fixed it in secret?
+
+Sources
+The New Yorker, "The Fifty-Nine-Story Crisis" (1995)
+Wikipedia: Citicorp Center engineering crisis; Hurricane Ella
+NIST: "Blown away" blog post, and Park et al. (2019)
+99% Invisible: "Structural Integrity"
+
+Credits
+Music and sound effects: CC0, listed in sfx/CREDITS.md
+Coastline: Natural Earth (public domain)

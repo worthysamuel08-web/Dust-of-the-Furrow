@@ -5,3 +5,5 @@ Script is the owner's, used word for word at their request (Scene 3 reworded by 
 - Narration: `../chips/voice/own_voice.py`, then `voice.py` (owner's own voice; recordings are never committed).
 - Clarity rule (owner's request): one idea at a time, the named part is highlighted, and the city is pushed back while something is explained. `frame.js` has the stilts, masts, V's, weight arrows (red = unsupported, yellow = carried), x-ray facade and navy veil.
 - Shown simplified: the real tower also has a central core that carries about half of the gravity load, and a two-storey truss above the stilts.
+- Film: `FILM=tower node bean-head/rail-fire/film.mjs <frames> 1080 24 i/3`, sound `mix-film.sh <folder with s1-6.wav, m1-6.wav> <out.wav>`, then `FILM=tower FPS=24 CRF=19 python3 bean-head/rail-fire/assemble.py <frames> <wav> <out.mp4>`.
+- `ocean.js`: Atlantic from orbit, coastline in `coast.json` (Natural Earth, public domain). `crowd.js`: instanced crowd of kit characters.
