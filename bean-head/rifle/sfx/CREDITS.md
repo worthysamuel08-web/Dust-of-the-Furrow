@@ -5,4 +5,6 @@
 - hiss: G39-23-Steam Hiss.wav by craigsmith (CC0) https://freesound.org/people/craigsmith/sounds/438640/
 - stretch, alarm: made for this film
 - blast: from ../../tower/sfx/thunder (see its CREDITS.md)
+- pour: bottle pouring splash glug water restaurant by spanrucker (CC0) https://freesound.org/people/spanrucker/sounds/272216/ (slowed)
+- gravel: from ../../racer/sfx (made for that film); wind: from ../../tower/sfx (CC0, see its CREDITS.md)
 - the rest: from ../../tower/sfx and ../../vault/sfx (see their CREDITS.md)
