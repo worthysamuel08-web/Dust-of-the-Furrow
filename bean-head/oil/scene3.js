@@ -15,7 +15,7 @@ const sky = await makeSky(scene, { lo: '#33506b', mid: '#0b1626', hi: '#8ba6c0' 
 const key = new THREE.DirectionalLight('#cfe0f2', 1.7); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -14, right: 14, top: 16, bottom: -10, near: 1, far: 90 }); key.shadow.bias = -.0005; key.shadow.normalBias = .03; key.shadow.radius = 3; scene.add(key, key.target);
 const warm = new THREE.SpotLight('#ffb45a', 0, 18, .75, .7, 1.2), cy = new THREE.PointLight('#5fd8ff', 0, 120, 1.3); scene.add(warm, warm.target, cy);
 const LV = await lanterns(scene, [[3.42, 4.24, -1.15, 9, 1.7], [3.42, 4.24, 3.6, 9, 1.7], [-1.3, 5.02, -5.6, 30, 1.8, 14], [1.3, 5.02, -5.6, 30, 1.8, 14]]), LP = await lanterns(scene, [[-2.1, 5.24, 2.35, 9, 1.7], [-5.35, 5.1, 2.15, 9, 1.7]]);
-const flash = lightning(scene, sky, [[.12, -30, 80, -150, .9], [1.36, 26, 80, -150, .8], [2.9, -60, 80, -160, .55], [4.7, 60, 80, -120, .5], [6.7, 80, 70, 60, .35], [7.95, -45, 85, -160, .7], [8.6, 60, 85, 130, .3]]), wet = rain(scene, camera, 900), burst = spray(scene, [[.4, [-5, 1, 22], [2, 7, 4], 3], [2.2, [3, 1, 14], [2, 9, 4], 3.4]]);
+const flash = lightning(scene, sky, [[.12, -70, 80, 110, .5], [1.36, 70, 80, 110, .45], [2.9, -60, 80, -160, .55], [4.7, 60, 80, -120, .5], [6.7, 80, 70, 60, .35], [7.95, -45, 85, -160, .7], [8.6, 60, 85, 130, .3]]), wet = rain(scene, camera, 900), burst = spray(scene, [[.4, [-5, 1, 22], [2, 7, 4], 3], [2.2, [3, 1, 14], [2, 9, 4], 3.4]]);
 const [va, ca, bw, pc] = cast(...['vance', 'crewA', 'blackwood', 'pirC'].map((k) => person(scene, CAST[k]))), ALL = [va, ca, bw, pc];
 const J = [1.9, 4.36, 6.02, 6.9, 7.74], sway = (t) => 5 * Math.sin(t * 1.35 + .6), D = 2.98, HD = 4.52;
 const K = [
