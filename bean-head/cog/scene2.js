@@ -1,0 +1,31 @@
+// Scene 2: Victor scoffs at the toothed rail, slams the brake lever forward, shoves the throttle wide open, and the engine roars up toward the summit pass and his hideout with the gold rattling behind it.
+import { clamp, lerp, ease, ramp, flap } from '../lib.js';
+import { mix, osc, blink } from '../stairs/fight.js';
+import { makeWorld, V, h } from './world.js';
+import { makeLoco, makeGoldCar } from './train.js';
+import { person, CAST } from './cast.js';
+import { crag, hideout } from './peak.js';
+import { makePuffs } from './puffs.js';
+import WORDS from './words2.js';
+window.DUR = 13.7083;
+const PX = 78, S = await makeWorld({ gullies: [[-19, 3.6]], siding: [7, 15], x0: -40, x1: 130, slope: (x) => .14 + .12 * ease((x - 14) / 22) }), { scene, camera, fly, finish, Y } = S, L = makeLoco(scene), C = makeGoldCar(scene), vic = person(scene, CAST.victor); S.cast(vic);
+crag(scene, PX, Y(PX) - 7, -15, 13, 25, 3); crag(scene, PX + 3, Y(PX) - 16, 14, 11, 29, 8); crag(scene, PX + 22, Y(PX) - 4, -26, 18, 32, 5); const HO = hideout(scene, PX - 4.2, Y(PX) + 7.6, -7.2, 1.0); HO.G.rotation.y = -.5; crag(scene, PX - 3.4, Y(PX) - 3.5, -8.6, 6.4, 13, 12);
+const steam = makePuffs(scene, 110, '#fff', true), side = makePuffs(scene, 40, '#fff', true), smoke = makePuffs(scene, 14);
+const GO = 6.75, X1 = 8, A = 2.35, trainX = (t) => X1 + (t < GO ? 0 : .5 * A * (t - GO) ** 2 / (1 + .03 * (t - GO))), SLAM = 4.62, PUSH = 6.08;
+const K0 = [[0, [.9, 1.1, 3.3], [-1.4, 2.25, 1.35], -2], [.55, [1.7, 1.4, 3.6], [-1.2, 2.1, 1.2], 3], [1.3, [5.5, 1.5, 1.3], [2.7, .25, .1], -3], [2.1, [.1, 2.75, 4.1], [-1.55, 2.55, .8], 2], [3.8, [-1.0, 2.7, 3.5], [-1.6, 2.6, .8], -3], [4.45, [-1.6, 2.75, 3.6], [-1.7, 2.5, .7], 3], [4.8, [-1.9, 2.7, 3.8], [-1.5, 2.5, .7], 0], [5.15, [-2.0, 2.65, 3.7], [-1.3, 2.5, .7], -3], [5.9, [-1.9, 2.8, 3.5], [-1.4, 2.5, .7], 3], [6.6, [-1.0, 2.7, 3.6], [-.95, 2.5, .7], -3], [7.05, [.3, 2.9, 4.4], [-.9, 2.5, .7], 2], [7.75, [-5.4, 5.6, 3.6], [14, 5.4, -1.4], -3], [8.3, [-4.0, 5.4, 4.2], [14, 5.0, -1.2], 3], [9.0, [7.2, 1.5, 3.2], [1.0, 1.75, 0], -5], [9.75, [6.2, .75, 1.6], [1.2, 1.7, 0], 4], [10.4, [5.4, 6.4, -5.2], [-2.4, 1.3, 1.6], -4], [11.2, [-3.6, 3.0, 5.4], [-6.4, 1.9, .7], 3], [11.95, [-5.6, 2.5, 4.4], [-6.8, 1.95, .7], -3], [12.55, [-6.6, 3.4, 7.0], [3.4, 3.6, -1.6], 3], [13.72, [-9.0, 3.6, 8.2], [7.4, 5.0, -2.9], -2]];
+window.renderAt = (t) => {
+  const x = trainX(t), v = t < GO ? 0 : A * (t - GO), sp = clamp(v / 9), buzz = .010 * Math.sin(t * 47) * clamp(sp * 1.6) + .012 * Math.sin(t * 60) * ramp(t, PUSH, GO + .4) * (1 - sp);
+  S.ride(L.G, x, buzz); S.ride(C.G, x - 6.75, .010 * Math.sin(t * 43 + 1) * sp); L.roll(x); C.roll(x);
+  const wz = ([d, y, z]) => { const p = S.on(x + d, y, z); return [p.x, p.y, p.z]; }, K = K0.map(([k, p, l, r]) => [k, wz(p), wz(l), r, 0]); fly(K, t, .003 + .010 * sp + .03 * Math.max(0, 1 - Math.abs(t - SLAM - .27) / .15)); S.tick(t, { cx: x - 1, wind: .5 + 5 * sp }); camera.far = 600;
+  // levers and the hands on them
+  const br = lerp(.42, -.22, ease((t - SLAM) / .3)) + (t > SLAM + .3 ? .08 * Math.exp(-(t - SLAM - .3) * 9) * Math.sin((t - SLAM) * 45) : 0), th = lerp(.12, -.42, ease((t - PUSH) / .75)); L.lev.brake.rotation.z = br; L.lev.throttle.rotation.z = th; L.lev.cog.rotation.z = -.15; L.door.rotation.y = 0; L.bolt.position.x = -.82; L.glow.intensity = 4 + 5 * ramp(t, PUSH, GO + .3) + sp * 1.5 * Math.sin(t * 23);
+  const kb = -2.0 - 1.05 * Math.sin(br) + .54, kt = -.98 - .92 * Math.sin(th) - .54, onB = ramp(t, 4.1, 4.42) * (1 - ramp(t, 5.35, 5.7)), onT = ramp(t, 5.55, 5.95) * (1 - ramp(t, 9.6, 10.2) * .0), out = 1 - ramp(t, 3.5, 4.05), talk = t > 1.95 && t < 3.8, scoff = t < 1.9, base = lerp(lerp(-1.4, -1.68, ramp(t, 1.6, 2.1)), -1.6, ramp(t, 3.5, 4)), tB = .16 * onB * ramp(t, SLAM, SLAM + .3) * (1 - ramp(t, 5.1, 5.5)), tT = .16 * onT * ramp(t, PUSH, PUSH + .6) * (1 - ramp(t, 7.2, 7.8) * .6), d = lerp(lerp(base, kb - .06, onB), kt + .04, onT) - 1.33 * Math.sin(tB + tT);
+  const p = L.at(d, 1.14 - .1 * out + .025 * Math.sin(t * 5) + (t > 7.0 ? .04 * Math.abs(Math.sin(t * 15)) : 0), lerp(.55, .75, out)), wv = scoff ? osc(t, 13) : 0;
+  vic.set({ L: onB > .02 ? mix('hip', 'point', onB) : t > 11 ? mix('hip', 'up', osc(t, 9)) : talk ? mix('hold', 'holdUp', osc(t, 7)) : 'hip', R: onT > .02 ? mix('hip', 'point', onT) : scoff ? mix('point', 'wave', wv) : talk ? mix('hip', 'thumb', ramp(t, 2.3, 2.6)) : 'hip', expr: t < .3 ? 'nervous' : t < 1.9 ? (blink(t) ? 'bored' : 'smirk') : talk ? 'sly' : t < SLAM ? 'smirk' : t < SLAM + .5 ? 'stern' : t < PUSH ? 'smugsmile' : t < 6.9 ? 'grin' : t < 8.2 ? 'beam' : osc(t, 5) > .5 ? 'laugh' : 'grin', talk: talk ? flap(t) : undefined, look: t < 1.9 ? 1 : talk ? 0 : t < 5.5 ? -1 : 1, headTilt: scoff ? 8 * Math.sin(t * 7) : talk ? 5 * Math.sin(t * 9) : 3 * Math.sin(t * 6) + 4 * sp * Math.sin(t * 15), squash: .10 * Math.max(0, 1 - Math.abs(t - SLAM - .3) / .2) }, p.x, p.y, p.z, camera, .52 * out * (1 - .75 * ramp(t, 1.5, 2.2)) - tB - tT + .02 * Math.sin(t * 3));
+  // steam: idle wisps, then hard chuffs; side jets from the cylinders as she starts
+  const pw = (a) => lerp(.4, 1.25, ramp(a, GO - .5, GO + .6)); steam(t, camera.position, (i) => { const u = (t * .62 + i / 110) % 1, a = t - u / .62, q = pw(a), cx = trainX(a) + 2.05 + clamp((a - GO) / 2) * 0, ch = .75 + .25 * Math.sin((a > GO ? trainX(a) * 4 : a * 9)), vv = a > GO ? A * (a - GO) : 0; return [cx + vv * .18 * Math.min(u, .3) - u * .8 + .3 * Math.sin(i * 7) * u * 2, Y(cx) + 3.62 + u * (1.6 + 3.4 * q) + .2 * Math.sin(i * 3) * u, .5 * Math.sin(i * 5 + u * 3) * u - u * 1.4, (.17 + u * 1.5 * q) * ch * q * Math.min(1, (1 - u) * 4)]; });
+  side(t, camera.position, (i) => { const u = (t * 1.7 + i / 40) % 1, a = t - u / 1.7, k = ramp(a, GO - .2, GO + .1) * (1 - ramp(a, 10.6, 11.4)); if (k < .02) return null; const s = i % 4 ? 1 : -1, w = S.on(trainX(a) + 2.3 + .5 * u, .8 + .5 * u * u + .15 * Math.sin(i * 5), s * (1.1 + 1.5 * u)); return [w.x, w.y, w.z, (.10 + .55 * u) * k * Math.min(1, (1 - u) * 3)]; });
+  const s0 = HO.smoke(); smoke(t, camera.position, (i) => { const u = (t * .3 + i / 14) % 1; return [s0.x - u * 1.8, s0.y + u * 3.4, s0.z, (.25 + .7 * u) * Math.min(1, (1 - u) * 3)]; });
+  return finish(WORDS, t);
+};
+window.ready = true; void h; void V;
