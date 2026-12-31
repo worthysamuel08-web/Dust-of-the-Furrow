@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/cog/music.sh <mix.wav> <voice.wav> <scene start in the film, s> <out.wav> [extra music filter]   Lays the film's one running music track under a scene and dips it under the voice.
+set -euo pipefail; here=$(dirname "$0"); D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1")
+ffmpeg -v error -y -i "$1" -i "$2" -ss "$3" -t "$D" -i "$here/sfx/music.mp3" -filter_complex "[1]aformat=channel_layouts=stereo:sample_rates=48000,apad=whole_dur=$D[k];[2]aformat=channel_layouts=stereo:sample_rates=48000,volume=-11dB,equalizer=f=1800:t=q:w=.8:g=-5,${5:-anull},afade=t=in:d=0.08[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=300[mu];[0]aformat=channel_layouts=stereo[a];[a][mu]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-2,aresample=48000,afade=t=out:st=$(python3 -c "print($D-.08)"):d=0.08[o]" -map "[o]" "$4"

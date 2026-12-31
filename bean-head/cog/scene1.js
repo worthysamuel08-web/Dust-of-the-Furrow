@@ -1,0 +1,40 @@
+// Scene 1: Victor runs along the roof of the gold car and drops into the engine's cab, the engineer is thrown out into the snow at the siding, the door is bolted, Victor laughs - and then sees the toothed rail between the two smooth ones.
+import { clamp, lerp, ease, ramp, hand } from '../lib.js';
+import { mix, osc, blink } from '../stairs/fight.js';
+import { makeWorld, V, SZ, h } from './world.js';
+import { makeLoco, makeGoldCar } from './train.js';
+import { person, CAST } from './cast.js';
+import { makePuffs } from './puffs.js';
+import WORDS from './words1.js';
+window.DUR = 14.0833;
+const S = await makeWorld({ gullies: [[-19, 3.6]], siding: [7, 15] }), { scene, camera, fly, finish, Y } = S, L = makeLoco(scene), C = makeGoldCar(scene), vic = person(scene, CAST.victor), eng = person(scene, CAST.driver); S.cast(vic, eng);
+const steam = makePuffs(scene, 60), snow = makePuffs(scene, 40, '#ffffff', false, ['#a9b4e2', '#dfe6fb', '#ffffff']);
+const X1 = 8, STOP = 6.0, V0 = 3.6, trainX = (t) => { const T = 1.5, a = STOP - T; return t < a ? X1 - V0 * T / 2 - V0 * (a - t) : t < STOP ? X1 - V0 * (STOP - t) ** 2 / (2 * T) : X1; };
+const HOP = 2.45, IN = 3.0, THROW = 6.02, LAND = 7.05, SHUT = 7.62, BOLT = 7.95;
+// camera keys are given relative to the engine (dx from its centre, height over the rails) unless W is set
+const K0 = [[0, [-2.5, 4.5, 4.0], [-5.75, 4.2, .2], -5], [.75, [-2.0, 4.2, 3.7], [-5.1, 4.25, .2], 3], [1.4, [-4.9, 3.3, 5.2], [-6.5, 2.7, .6], -2], [2.05, [-2.5, 4.5, 4.0], [-3.95, 4.25, .4], 3], [2.75, [-.6, 3.2, 5.4], [-1.4, 2.9, .4], -3], [3.2, [-1.2, 2.75, 4.0], [-1.6, 2.6, .4], 2], [3.85, [4.6, 2.7, 6.6], [-1.6, 1.85, 0], -3], [4.6, [-1.4, -2.6, 20.5], [-3.4, -.9, 0], 3], [5.45, [-4.6, -3.8, 22.5], [-4.4, -.5, 0], -2], [6.0, [-.4, 2.5, 7.0], [-2.1, 2.0, 1.0], 3], [6.55, [.4, 2.4, 7.2], [-1.7, 1.75, 1.6], -3], [7.1, [-.2, 1.5, 6.4], [-1.4, .75, 1.9], 3], [7.5, [-.7, 2.7, 4.6], [-2.4, 2.3, 1.0], -3], [8.1, [-1.8, 2.6, 3.8], [-2.45, 2.35, 1.1], 2], [8.45, [-.9, 2.75, 3.5], [-1.45, 2.62, .5], -3], [9.05, [-1.0, 2.7, 3.2], [-1.45, 2.64, .5], 3], [9.75, [1.0, 3.2, 4.0], [-1.45, 2.4, 1.0], -3], [10.3, [2.6, 2.5, 3.2], [-1.4, 2.0, 1.1], 3], [11.05, [5.6, .95, .8], [3.2, .15, .1], -5], [11.95, [6.2, .55, -.2], [2.8, .1, 0], 3], [12.75, [7.4, 1.7, .5], [3.2, .15, .1], -3], [13.4, [1.4, 1.2, 3.5], [-1.4, 2.2, 1.3], 3], [14.1, [.9, 1.1, 3.3], [-1.4, 2.25, 1.35], -2]];
+window.renderAt = (t) => {
+  const x = trainX(t), mov = clamp((STOP - t) / 1.5), at = (dx) => x + dx, shake = .008 * Math.sin(t * 31) * mov, wz = (d, y, z) => { const p = S.on(at(d), y, z); return [p.x, p.y, p.z]; };
+  S.ride(L.G, x, shake); S.ride(C.G, x - 6.75, .008 * Math.sin(t * 29 + 1) * mov); L.roll(x); C.roll(x);
+  const K = K0.map(([k, p, l, r]) => [k, wz(p[0], p[1], p[2]), wz(l[0], l[1], l[2]), r, 0]); fly(K, t, .004 * mov + .05 * Math.max(0, 1 - Math.abs(t - LAND) / .2) + .025 * Math.max(0, 1 - Math.abs(t - SHUT) / .15));
+  S.tick(t, { cx: x - 1.5, wind: .5 + 2.6 * mov });
+  // the door and its bolt; Victor's brake and throttle levers rest
+  L.door.rotation.y = t < THROW - .22 ? 0 : t < THROW + .04 ? -2.0 * ease((t - THROW + .22) / .22) : -2.0 + 2.0 * ease((t - SHUT + .2) / .2) + (t > SHUT ? -.06 * Math.exp(-(t - SHUT) * 14) * Math.sin((t - SHUT) * 50) : 0); L.bolt.position.x = -.6 - .22 * ease((t - BOLT + .1) / .14); L.lev.throttle.rotation.z = -.1; L.lev.brake.rotation.z = -.2; L.lev.cog.rotation.z = -.15; L.roof.visible = true;
+  // Victor
+  const run = clamp((t - 0) / HOP), vf = (o) => ({ squash: 0, ...o });
+  if (t < HOP) { const d = lerp(-6.5, -3.9, run ** .9), p = L.at(d, 3.42 + .10 * Math.abs(Math.sin(t * 13)), .25), sly = t > .9; vic.set(vf({ walk: (t * 2.1) % 1, L: sly ? mix('hip', 'up', osc(t, 6) * .3) : mix('up', 'wave', osc(t, 12)), R: sly ? mix('chin', 'holdUp', ramp(t, 1.9, 2.3)) : mix('wave', 'up', osc(t, 12)), expr: t < .9 ? 'grin' : blink(t) ? 'smugsmile' : 'sly', look: sly ? .4 : 1, headTilt: 5 * Math.sin(t * 6.5) }), p.x, p.y, p.z, camera, -.10 + .05 * Math.sin(t * 13)); }
+  else if (t < IN) { const u = (t - HOP) / (IN - HOP), p = L.at(lerp(-3.9, -1.75, u), lerp(3.42, 1.14, u * u) + 1.15 * Math.sin(u * Math.PI) * (1 - u * .3), lerp(.25, 1.0, Math.sin(u * Math.PI)) - .35 * u); vic.set(vf({ L: 'up', R: 'up', expr: 'grin', look: 1, squash: -.05 }), p.x, p.y, p.z, camera, .5 * Math.sin(u * Math.PI)); }
+  else { const out = ease((t - 9.55) / .55), th = ramp(t, THROW - .3, THROW + .05) * (1 - ramp(t, THROW + .5, THROW + .9)), dr = ramp(t, SHUT - .55, SHUT - .2) * (1 - ramp(t, 8.12, 8.35)), la = t > 8.18 && t < 9.12, d = lerp(-1.75, -2.55, Math.max(th, dr * .8)) + .25 * ramp(t, 8.1, 8.35) + .1 * out, p = L.at(d, 1.14 + (la ? .05 * Math.abs(Math.sin(t * 17)) : 0) + .02 * Math.sin(t * 5) - .1 * out, lerp(.55, .75, out)), land = Math.exp(-(t - IN) * 7);
+    const face = t < 3.9 ? 'grin' : t < 5.6 ? 'sly' : t < THROW + .5 ? 'grin' : t < 8.15 ? 'smugsmile' : la ? (osc(t, 17) > .5 ? 'laugh' : 'beam') : t < 9.5 ? 'bored' : t < 10.5 ? 'shock' : t < 12.9 ? 'think' : 'nervous';
+    vic.set(vf({ L: t < 4 ? 'hip' : th > .02 ? mix('hip', 'point', th) : dr > .02 ? mix('hip', 'point', dr) : la ? 'hip' : out > .1 ? mix('hang', 'hold', out) : 'hip', R: t < 4.2 ? mix('up', 'point', ramp(t, 3.0, 3.25)) : la ? mix('hold', 'chin', osc(t, 17) * .3) : t > 9.4 ? (t > 12.6 ? 'chin' : mix('hang', 'point', out)) : 'hip', expr: face, look: t < 4.4 ? 1 : t < 8.1 ? -1 : t > 9.2 ? 1 : 0, lookY: 0, headTilt: la ? 9 * Math.sin(t * 8.5) : t > 9.2 ? 8 * out + 3 * Math.sin(t * 2.4) : 3 * Math.sin(t * 3), squash: .16 * land + (la ? .03 * Math.sin(t * 34) : 0) }), p.x, p.y, p.z, camera, .52 * out * ramp(t, 9.9, 10.5) + .03 * Math.sin(t * 2)); }
+  // the engineer: at the controls, startled, then airborne, then sitting in the snow
+  if (t < THROW) { const s = t < 2.9, p = L.at(-1.15, 1.14 + (s ? 0 : .10 * Math.max(0, Math.sin((t - 2.9) * 9)) * Math.exp(-(t - 2.9) * 1.6)), .5), k = ramp(t, THROW - .3, THROW); const q = L.at(lerp(-1.0, -2.75, k), 1.14, lerp(.5, .95, k)); eng.set({ L: s ? 'hold' : 'up', R: s ? 'point' : 'up', expr: s ? 'smile' : t < 4.4 ? 'shock' : 'nervous', look: s ? 1 : -1, headTilt: s ? 2 * Math.sin(t * 4) : 5 * Math.sin(t * 21) }, q.x, p.y, q.z, camera, -.03 * Math.sin(t * 19) * (s ? 0 : 1)); }
+  else { const u = clamp((t - THROW) / (LAND - THROW)), q = L.at(-2.75, 1.14, 1.0), ex = X1 - 1.35, gy = Y(ex) - .42, ez = 2.25, fl = t < LAND, w = Math.exp(-Math.max(0, t - LAND) * 6), rl = -6.283 * ease((u - .3) / .66), r = .95, bx = lerp(q.x, ex, u), by = lerp(q.y, gy, u) + 1.5 * 4 * u * (1 - u) * .7, bz = lerp(1.42, ez, ease(u * 1.3));
+    eng.set({ pose: fl ? 'stand' : 'sit', L: fl ? mix('up', 'wave', osc(t, 26)) : mix('up', 'hang', ramp(t, LAND + .1, LAND + .5)), R: fl ? mix('wave', 'up', osc(t, 26)) : mix('up', 'wave', osc(t, 14) * ramp(t, LAND + .5, LAND + .8)), expr: fl ? 'shock' : t < LAND + .5 ? 'shock' : 'angry', look: fl ? 0 : -1, walk: fl ? (t * 3) % 1 : undefined, headTilt: fl ? 10 : 6 * Math.sin(t * 9) * Math.max(w, .4), squash: fl ? -.05 : .2 * w }, fl ? bx + r * Math.sin(rl) : ex, fl ? by + r * (1 - Math.cos(rl)) : gy + .3, bz, camera, fl ? rl : 0, gy); }
+  eng.show(t < 9.3);
+  // steam, and the puff of snow where the engineer lands
+  const c = L.chimney(); steam(t, camera.position, (i) => { const u = ((t * .85 + i / 60) % 1), a = t - u / .85, cx = trainX(a) + 2.05, pw = lerp(.35, 1, clamp((STOP - a) / 1.5)); return [lerp(cx, c.x, a < 0 ? 0 : 0) - u * 1.5 + .25 * Math.sin(i * 7), Y(cx) + 3.6 + u * (2.2 + 1.2 * pw) + .15 * Math.sin(i * 3), .35 * Math.sin(i * 5 + u * 3) * u - u * .8, (.16 + u * 1.0) * pw * Math.min(1, (1 - u) * 4)]; });
+  snow(t, camera.position, (i) => { const a = t - LAND; if (a < 0 || a > 1.5) return null; const q = i / 40 * 6.283, s = .6 + 1.2 * h(i), u = 1 - Math.exp(-a * 3.2); return [X1 - 1.35 + Math.cos(q) * s * u * 1.5, Y(X1 - 1.35) - .3 + (1.6 * h(i + 9) + .3) * u * Math.max(0, 1 - a * .55), 2.25 + Math.sin(q) * s * u * .8, (.18 + .3 * h(i + 4)) * Math.max(0, 1 - a / 1.5)]; });
+  return finish(WORDS, t);
+};
+window.ready = true;
