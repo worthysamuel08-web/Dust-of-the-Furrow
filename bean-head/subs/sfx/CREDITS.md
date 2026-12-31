@@ -1,0 +1,11 @@
+# Sounds in the submarine film (all CC0, freesound.org)
+- lapping: "Water_Lapping_Windy_Day_Gore_Creek_2.wav" by DangerLaef (CC0) https://freesound.org/people/DangerLaef/sounds/692542/
+- underwater: "Underwater Ambience" by Fission9 (CC0) https://freesound.org/people/Fission9/sounds/504641/
+- splash: "Waboba Moon Ball Water Splash 7" by qubodup (CC0) https://freesound.org/people/qubodup/sounds/867462/
+- wood-tear: "wood_tear" by loganzsound (CC0) https://freesound.org/people/loganzsound/sounds/774268/
+- can-crush: "Beer can crush.wav" by DMDoom (CC0) https://freesound.org/people/DMDoom/sounds/445240/
+- music: "Rocky Road Instrumental" by studioste (CC0) https://freesound.org/people/studioste/sounds/819232/
+- creak: from dorm door opening.wav by pagancow (CC0) https://freesound.org/people/pagancow/sounds/15419/
+- crack: from Hard Glass Impact by deleted_user_3656686 (CC0), Freesound sound 418194
+- strain: Creaking Metal Slow by EagleStealthTeam (CC0) https://freesound.org/people/EagleStealthTeam/sounds/172411/
+- swoosh, ratchet, boom: reused from the earlier films, see ../../rifle/sfx/CREDITS.md
