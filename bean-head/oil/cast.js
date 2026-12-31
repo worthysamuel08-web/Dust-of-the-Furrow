@@ -24,5 +24,8 @@ export const CAST = {
   crewA: { outfit: 'tee', top: '#f4f1e6', pants: '#6a4a30', beard: '#c2632c', cap: 'bandana', hat1: '#d8402f', body: 'stripes', trim: '#d8402f' },
   crewB: { outfit: 'tee', top: '#2f8a7a', pants: '#5a4632', cap: 'knit', hat1: '#f0a52e', hat2: '#c9781a', body: 'scarf', trim: '#f4efe0' },
   crewC: { outfit: 'tee', top: '#f4f1e6', pants: '#3d4a66', moustache: '#2a1f1a', cap: 'bandana', hat1: '#2f6fc4', body: 'stripes', trim: '#2f63b8' },
+  pirA: { outfit: 'tee', top: '#8e2430', pants: '#2c2830', beard: '#6a3a22', cap: 'bandana', hat1: '#2a2530', body: 'scarf', trim: '#e0b040' },
+  pirB: { outfit: 'tee', top: '#e9e2d0', pants: '#4a1f24', moustache: '#1d181c', cap: 'bandana', hat1: '#a82a2f', body: 'stripes', trim: '#2a2530' },
+  pirC: { outfit: 'tee', top: '#4a4454', pants: '#2c2830', cap: 'knit', hat1: '#a82a2f', hat2: '#6a1a20', body: 'scarf', trim: '#e9e2d0' },
   blackwood: { outfit: 'tee', top: '#26222c', pants: '#4a1f24', beard: '#1d181c', cap: 'tri', hat1: '#2a2530', hat2: '#1c1820', hatTrim: '#d8402f', skull: true, body: 'coat', vest: '#a82a2f', trim: '#e0b040', patchEye: true },
 };
