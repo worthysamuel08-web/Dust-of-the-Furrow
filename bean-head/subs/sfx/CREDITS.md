@@ -8,4 +8,4 @@
 - creak: from dorm door opening.wav by pagancow (CC0) https://freesound.org/people/pagancow/sounds/15419/
 - crack: from Hard Glass Impact by deleted_user_3656686 (CC0), Freesound sound 418194
 - strain: Creaking Metal Slow by EagleStealthTeam (CC0) https://freesound.org/people/EagleStealthTeam/sounds/172411/
-- swoosh, ratchet, boom: reused from the earlier films, see ../../rifle/sfx/CREDITS.md
+- swoosh, ratchet, boom, pour, shells, slab, thud, hiss: reused from the earlier films, see ../../rifle/sfx/CREDITS.md; engine: ../../racer/sfx (made for that film)
