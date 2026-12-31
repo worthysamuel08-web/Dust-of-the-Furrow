@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/oil/mix4.sh <voice.wav> <out.wav>   Scene 4. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+rows=("storm 0.28 0 0.02 5.0" "rain 0.10 0 0.05 9.6" "waves 0.5 0 0.02 1.6" "ship 0.18 0 0.2 10.7" "boom 0.5 900 0.01 1.5" "splash 0.4 950 0.01 1.3" "waves 0.4 1000 0.05 1.3" "thunder 0.35 1300 0.01 1.2" "swoosh 0.4 2020 0.05 0.5" "crack 0.5 2370 0.002 0.7" "thud 0.6 2390 0.002 0.5" "shells 0.35 2450 0.01 0.8" "creak 0.4 2650 0.05 1.0" "boom 0.35 3120 0.01 0.8" "swoosh 0.4 3350 0.05 0.5" "crew-shout 0.28 3560 0.03 1.0" "splash 0.35 3700 0.02 1.0" "swoosh 0.4 4580 0.05 0.6" "waves 0.35 4800 0.3 2.2" "swoosh 0.35 6980 0.05 0.6" "crowd-gasp 0.3 7250 0.03 0.8" "swoosh 0.35 8080 0.05 0.6" "waves 0.12 8300 0.4 2.3")
+D=10.8; source "$(dirname "$0")/mix.sh"
