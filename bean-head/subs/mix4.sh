@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/subs/mix4.sh <voice.wav> <out.wav>   Scene 4. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+rows=("underwater 0.55 0 0.1 2.5" "engine 0.14 0 0.1 1.5" "swoosh 0.2 500 0.05 0.6" "swoosh 0.45 1400 0.05 0.7" "swoosh 0.35 2100 0.05 0.6" "splash 0.35 2560 0.01 0.8" "lapping 0.4 2500 0.05 3.6" "pour 0.3 2600 0.1 3.4" "engine 0.13 2500 0.1 5.9" "creak 0.25 5050 0.03 0.7" "splash 0.4 5850 0.01 0.8" "underwater 0.6 6150 0.15 11.8" "strain 0.28 6900 0.05 0.9" "swoosh 0.3 8350 0.1 0.8" "swoosh 0.22 9550 0.05 0.7" "swoosh 0.3 10550 0.05 0.6" "slab 0.3 11200 0.01 0.4" "ratchet 0.25 11250 0.05 1.3" "thud 0.35 12300 0.004 0.4" "thud 0.35 12900 0.004 0.4" "swoosh 0.26 13200 0.05 0.6" "engine 0.1 13250 0.1 2.8" "swoosh 0.22 14500 0.1 0.8" "splash 0.35 16080 0.01 0.8" "lapping 0.4 16100 0.05 1.9" "swoosh 0.32 17150 0.1 0.8")
+D=18; source "$(dirname "$0")/mix.sh"
