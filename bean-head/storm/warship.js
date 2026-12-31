@@ -1,7 +1,7 @@
 // The forty-gun warship: a tall painted hull with two gun decks, bow chasers either side of a gilded stem, a gun deck you can stand on, three masts of sail. Real size next to a 1.85 m sailor; waterline at y = WL, bow +x.
 import * as THREE from 'three';
 import { clamp, lerp } from '../lib.js';
-import { woodTex, mat, turned, sandTex, label } from '../subs/paint.js';
+import { woodTex, mat, turned } from '../subs/paint.js';
 import { canvasTex } from '../chips/kitchen.js';
 import { put, D, V } from './ship.js';
 import { WL } from './world.js';
@@ -37,10 +37,8 @@ export function makeWarship(scene) {
 }
 /** the sandbar: humps of wet sand, a warning sign, ribs of an old wreck, and rows of breakers that never stop crashing */
 export function makeBar(scene, X = 40) {
-  const G = new THREE.Group(); scene.add(G); G.position.x = X; const sand = mat({ map: sandTex(), roughness: .9, clearcoat: 0 }), wood = mat({ map: woodTex('#a97650', '#704a33', '#c99a70', 3, 7) }), old = mat({ map: woodTex('#6d5a52', '#483a38', '#8e7a6e', 0, 9) }); for (const [x, z, r, y] of [[0, -9, 7, 1.0], [1.5, 6, 8, 1.15], [0, 20, 7, .9], [0, -24, 8, .9]]) { const o = put(G, new THREE.SphereGeometry(1, 36, 18), sand, x, WL - .2, z); o.scale.set(r * .6, y, r); }
-  const sg = new THREE.Group(); sg.position.set(-1.4, WL + .6, 3.6); sg.rotation.set(.05, -Q, .1); G.add(sg); put(sg, new THREE.BoxGeometry(.28, 4.4, .28), wood, 0, 1.8, 0); put(sg, new THREE.BoxGeometry(5, 1.9, .22), wood, 0, 3.4, .2); put(sg, new THREE.PlaneGeometry(4.7, 1.65), new THREE.MeshBasicMaterial({ map: label('SANDBAR!', 1024, 360, '#f7e8c4', '#b3261f', 210), color: '#c3bfd6', toneMapped: false }), 0, 3.4, .33);
-  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) put(G, new THREE.TorusGeometry(2.1 - .15 * Math.abs(i - 2), .16, 8, 16, 1.35), old, 1, WL + .4, -8 + i * 1.3, [0, 0, s > 0 ? .1 : Q + .15]);
+  const G = new THREE.Group(); scene.add(G); G.position.x = X;
   const foam = makeFoam(G, 90, '#c4daff');
   /** rise: this moment's barWaves, so the spray leaves the real crests */
-  return { G, sg, tick(t, cam, rise) { foam(t, cam, (i) => { const v = h(i + 50), z = (h(i + 90) - .5) * 40, c = Math.floor(t * 1.3 + h(i)), u = (t * 1.3 + h(i)) % 1; let best = 0, bx = 0; for (let k = 0; k < 14; k++) { const x = X - 8 + k * 1.5 + h(i + c * 7), q = rise(x, z)[0] * (.6 + .4 * h(i * 3 + k)); if (q > best) { best = q; bx = x; } } if (best < .9) return null; return [bx - X - 1.4 - 1.6 * u, WL + best * .85 + (1.4 + 1.5 * v) * u - 2.6 * u * u, z, (.12 + .30 * v) * Math.sin(Math.PI * u) ** .6]; }); sg.rotation.z = .1 + .06 * Math.sin(t * 5); } };
+  return { G, tick(t, cam, rise) { foam(t, cam, (i) => { const v = h(i + 50), z = (h(i + 90) - .5) * 40, c = Math.floor(t * 1.3 + h(i)), u = (t * 1.3 + h(i)) % 1; let best = 0, bx = 0; for (let k = 0; k < 14; k++) { const x = X - 8 + k * 1.5 + h(i + c * 7), q = rise(x, z)[0] * (.6 + .4 * h(i * 3 + k)); if (q > best) { best = q; bx = x; } } if (best < .9) return null; return [bx - X - 1.4 - 1.6 * u, WL + best * .85 + (1.4 + 1.5 * v) * u - 2.6 * u * u, z, (.12 + .30 * v) * Math.sin(Math.PI * u) ** .6]; }); } };
 }
