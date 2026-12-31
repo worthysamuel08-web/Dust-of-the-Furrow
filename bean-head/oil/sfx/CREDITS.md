@@ -8,3 +8,4 @@
 - thunder, rain, creak: see ../../vault/sfx/CREDITS.md; splash: see ../../subs/sfx/CREDITS.md; swoosh, thud, crowd-gasp: see ../../chips/sfx/CREDITS.md; boom: see ../../rifle/sfx/CREDITS.md
 - clash: see ../../stairs/sfx/CREDITS.md; ratchet, shells: see ../../rifle/sfx/CREDITS.md
 - crack: see ../../vault/sfx/CREDITS.md
+- lapping: see ../../subs/sfx/CREDITS.md; fall, boing: see ../../golf/sfx/CREDITS.md; puff: see ../../chips/sfx/CREDITS.md; meadow: see ../../rail-fire/sfx/CREDITS.md; chime: Metal Windchime by nlux (CC0), see ../../golf/sfx/CREDITS.md
