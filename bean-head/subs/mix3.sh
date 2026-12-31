@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/subs/mix3.sh <voice.wav> <out.wav>   Scene 3. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+rows=("underwater 0.55 0 0.1 16.5" "swoosh 0.22 2550 0.1 0.8" "swoosh 0.3 3200 0.1 0.7" "slab 0.6 3860 0.004 0.5" "boom 0.3 3860 0.004 0.6" "swoosh 0.2 4250 0.05 0.5" "pour 0.5 5300 0.15 2.6" "swoosh 0.3 8000 0.05 0.7" "swoosh 0.26 10080 0.05 0.5" "thud 0.35 10400 0.004 0.4" "thud 0.32 10560 0.004 0.4" "thud 0.3 10720 0.004 0.4" "slab 0.4 11150 0.004 0.4" "engine 0.16 11100 0.1 5.3" "swoosh 0.28 11450 0.05 0.6" "boom 0.9 12750 0.003 1.0" "strain 0.4 12850 0.02 0.7" "crack 0.3 12870 0.003 0.4" "boom 0.7 14400 0.003 1.0" "strain 0.3 14480 0.02 0.7" "crack 0.25 14480 0.003 0.4" "swoosh 0.22 14900 0.05 0.6")
+D=16.5; source "$(dirname "$0")/mix.sh"
