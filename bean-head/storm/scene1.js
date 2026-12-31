@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { clamp, lerp, ease, ramp } from '../lib.js';
 import { q2, mix, osc, blink } from '../stairs/fight.js';
 import { makeWorld, wash, swell, WL } from './world.js';
-import { makeShip, makeBarrel, makePour, put as mk } from './ship.js';
+import { makeLantern, makeShip, makeBarrel, makePour, put as mk } from './ship.js';
 import { barWaves } from './sea.js';
 import { makeWarship, makeBar, FD } from './warship.js';
 import { mat, woodTex, label } from '../subs/paint.js';
@@ -11,7 +11,7 @@ import { person, CAST } from './cast.js';
 import { rain } from '../oil/storm.js';
 import WORDS from './words1.js';
 window.DUR = 20.2083;
-const S = await makeWorld(), { scene, camera, fly, finish, cast, sun } = S, sloop = makeShip(scene, { L: 13, jib: true, cab: [-3.7, 2.6], masts: [[3.1, 9.5, .72]] }), war = makeWarship(scene), bar = makeBar(scene, 27), wet = rain(scene, camera, 420, { k: .75 });
+const S = await makeWorld({ look: 'night' }), { scene, camera, fly, finish, cast, sun } = S, sloop = makeShip(scene, { L: 13, jib: true, cab: [-3.7, 2.6], masts: [[3.1, 9.5, .72]] }), war = makeWarship(scene), bar = makeBar(scene, 27), wet = rain(scene, camera, 700, { k: 1.15 });
 const [cap, mate, da, db, adm, ga, gb] = cast(...['captain', 'mate', 'deckA', 'deckB', 'admiral', 'gunA', 'gunB'].map((k) => person(scene, CAST[k]))), ALL = [cap, mate, da, db, adm, ga, gb];
 const B = makeBarrel(scene, { open: true }), PR = [0, 1, 2].map(() => makePour(scene, .12)), more = [[-2.75, .53, 1.75, .4], [-2.0, .53, -2.0, 2], [-2.9, .53, -1.7, 1]].map(([x, y, z, r]) => { const b = makeBarrel(scene); b.position.set(x, y, z); b.rotation.y = r; return b; });
 const iron = mat({ color: '#3a3f52', roughness: .35, metalness: .3, clearcoat: .6 }), brass = mat({ color: '#e0a83a', roughness: .3, metalness: .3, clearcoat: .8 }), wood = mat({ map: woodTex('#a97650', '#704a33', '#c99a70', 0, 7) });
@@ -19,6 +19,7 @@ const DX = .62, DZ = -.5, drain = new THREE.Group(); drain.position.set(DX, .02,
 const plate = new THREE.Group(); mk(plate, new THREE.BoxGeometry(.03, .22, .72), mat({ map: label('DECK DRAIN', 1024, 312, '#f3e3bb', '#0d1a45', 165), color: '#cfc8bb', clearcoat: 0 })); plate.position.set(.52, .13, .13); plate.rotation.set(0, 0, .5); drain.add(plate);
 for (const s of [-1, 1]) mk(scene, new THREE.BoxGeometry(.8, .22, .1), wood, -.42, .11, DZ + s * .24);
 const shot = mk(scene, new THREE.SphereGeometry(.15, 24, 18), iron), ram = new THREE.Group(); mk(ram, new THREE.CylinderGeometry(.03, .03, 2.1, 10), wood); mk(ram, new THREE.CylinderGeometry(.13, .13, .28, 16), brass, 0, 1.05, 0); scene.add(ram);
+const LN = [makeLantern(scene, -3.42, 2.12, -.02, 1, 6), makeLantern(scene, -3.42, 2.1, 1.55, 1), makeLantern(scene, -3.42, 2.1, -1.5, 1), makeLantern(war.G, 15.6, FD + 3.6, .5, 1.7, 15), makeLantern(war.G, 20.3, FD + 1.2, 1.5, 1.6), makeLantern(war.G, 20.3, FD + 1.2, -1.5, 1.6)], warm = new THREE.PointLight('#ffb868', 4.2, 9, 1.4); warm.position.set(.4, 2.3, .9); scene.add(warm); ALL.forEach((a) => a.tint(.93, .90, .95));
 const C1 = 5.12, C2 = 17.8, W0 = (t) => -35.5 + 2.6 * clamp(t / 5) + .35 * Math.sin(t * 1.3), WZ = -1.2;
 const D0 = W0(4.5);
 const K = [[0, [2.0, 1.25, .75], [-5, 3.3, -.35], -4, 0], [.95, [2.35, 1.35, .95], [-6, 3.8, -.4], -1, 0], [1.75, [21, 7, 21], [-6, 5.2, 0], 3, 0], [2.6, [18, 5.4, 18.5], [-4.6, 4.2, 0], 1, 0], [3.3, [11, 4.6, 15], [-3.5, 3.4, 0], -1, 0], [4.05, [D0 + 20.6, FD + 2.9, 3.9], [D0 + 16.7, FD + 1.95, .55], 2, 0], [C1, [D0 + 20.0, FD + 2.7, 3.4], [D0 + 16.6, FD + 1.98, .7], 4, 0],
@@ -32,7 +33,7 @@ window.renderAt = (t) => {
   const sx = onWar ? wx + 16 : t > 14.6 && t < C2 ? 23 : 0, sy = onWar ? FD : 0; sun.target.position.set(sx, sy, 0); sun.position.set(sx + (sx === 23 ? -7 : 5), sy + 13, 9); sun.target.updateMatrixWorld();
   // the barrel never stops running
   B.visible = true; B.lid.visible = false; B.oil.visible = true; B.position.set(-.4, .70, DZ); B.rotation.set(0, 0, -1.78 + .03 * Math.sin(t * 6)); PR[0].show(t, [.14, .56, DZ], [DX - .05, .04, DZ], [.9, .1, 0], 0, 1, 1); pool.position.y = .03 + .008 * Math.sin(t * 9);
-  let oil = [];
+  LN.forEach((l) => l.tick(t)); let oil = [];
   if (t < 5.12) { // the chase
     const out = [-1.2, 1.4]; out.forEach((x, i) => { const y = swell(x, 4.4, t); PR[i + 1].show(t, [x, -.55, 3.06], [x - .1, y - .1, 4.0], [0, .6, 1.4], 0, 1, .9); }); oil = [[-1.4, 4.6, 1.5], [1.2, 4.6, 1.3], [-4.6, 4.8, 1.7]];
     act(mate, { expr: 'shock', talk: yell(t, 21), look: -.4, L: mix('up', 'wave', osc(t, 15)), R: mix('up', 'wave', osc(t, 14, 1)), headTilt: q2(9 * Math.sin(t * 9)), squash: q2(.03 * Math.sin(t * 18)) }, -.75, .05 * Math.abs(Math.sin(t * 13)), .62, .06 * Math.sin(t * 11), 0);
@@ -52,7 +53,7 @@ window.renderAt = (t) => {
     oil = [[3, 4.6, 1.5]];
   }
   if (t > 13.9 && t < C2) da.show(false);
-  S.tick(t, { oil, rise, hulls: [[0, 0, 6.4, 2.9], [wx - 1, WZ, 19, 5.0]], bolts: [[.1, -40, -50, 2.6], [1.7, -30, -60, 3.2], [8.05, -60, 10, 2.8], [12.1, -60, -8, 2.6], [15.3, 60, -14, 2.8], [18.9, -60, 8, 2.6]] }); wet(t, .7);
+  S.tick(t, { oil, rise, hulls: [[0, 0, 6.4, 2.9], [wx - 1, WZ, 19, 5.0]], bolts: [[.1, -40, -50, 2.6], [1.7, -30, -60, 3.2], [8.05, -60, 10, 2.8], [12.1, -60, -8, 2.6], [14.75, 78, 6, 3.4], [15.9, 80, -8, 3.4], [16.9, 78, 12, 3], [18.9, -60, 8, 2.6]] }); wet(t, .7);
   return finish(WORDS, t, (g, W, H) => { wash(g, W, H, t, C1, 1); wash(g, W, H, t, C2, -1); });
 };
 void WL; window.renderAt(0); window.ready = true;
