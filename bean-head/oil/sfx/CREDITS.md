@@ -7,3 +7,4 @@
 - crew-shout: "angry mob loop.aiff" by bevibeldesign (CC0) https://freesound.org/people/bevibeldesign/sounds/316640/
 - thunder, rain, creak: see ../../vault/sfx/CREDITS.md; splash: see ../../subs/sfx/CREDITS.md; swoosh, thud, crowd-gasp: see ../../chips/sfx/CREDITS.md; boom: see ../../rifle/sfx/CREDITS.md
 - clash: see ../../stairs/sfx/CREDITS.md; ratchet, shells: see ../../rifle/sfx/CREDITS.md
+- crack: see ../../vault/sfx/CREDITS.md
