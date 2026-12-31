@@ -9,4 +9,4 @@
 - crack: from Hard Glass Impact by deleted_user_3656686 (CC0), Freesound sound 418194
 - strain: Creaking Metal Slow by EagleStealthTeam (CC0) https://freesound.org/people/EagleStealthTeam/sounds/172411/
 - swoosh, ratchet, boom, pour, shells, slab, thud, hiss: reused from the earlier films, see ../../rifle/sfx/CREDITS.md; engine: ../../racer/sfx (made for that film)
-- music-long: the same music track, repeated on the beat (32.96 s back to 12.90 s) so it lasts the whole film
+- music-long: the same music track repeated on the beat, cut so its real ending lands on the end of the film
