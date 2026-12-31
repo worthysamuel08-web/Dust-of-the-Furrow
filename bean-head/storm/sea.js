@@ -8,7 +8,7 @@ export const NOISE = `float hh(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p
 /** colours of the water, near to far */
 export const DAY = { near: '#0a5a7c', mid: '#1187a6', far: '#4fbcc8', fog: '#a5e0dc', tick: '#8fe0e6' };
 /** a stormy night */
-export const NIGHT = { near: '#0a2144', mid: '#12406c', far: '#2c6590', fog: '#3a5488', tick: '#8fc4e6', foam: '#cfe2fb', k: .80 };
+export const NIGHT = { near: '#050e1f', mid: '#091c36', far: '#12304f', fog: '#0f1c36', tick: '#5f8fb4', foam: '#d6dfe8', k: .72 };
 export function makeSea(scene, c = DAY) {
   const N = 250, g = new THREE.PlaneGeometry(2, 2, N, N), p = g.attributes.position, B = [], f = (v) => Math.sign(v) * (Math.abs(v) * 17 + Math.abs(v) ** 5 * 230); for (let i = 0; i < p.count; i++) B.push([f(p.getX(i)), -f(p.getY(i))]);
   const FM = new Float32Array(p.count); g.setAttribute('fm', new THREE.BufferAttribute(FM, 1));
