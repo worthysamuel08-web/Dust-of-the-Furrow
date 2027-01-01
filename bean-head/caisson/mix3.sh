@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# bean-head/caisson/mix3.sh <voice.wav> <out.wav>   Scene 3. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+P=(); for i in $(seq 0 7); do P+=("thud 0.34 $((10620 + 484 + 620 * i)) 0.005 0.4" "slab 0.20 $((10620 + 174 + 620 * i)) 0.005 0.3"); done
+rows=("underwater 0.34 0 0.02 2.6" "stomp 0.16 250 0.005 0.3" "stomp 0.16 700 0.005 0.3" "stomp 0.16 1150 0.005 0.3" "stomp 0.16 1620 0.005 0.3" "strain 0.14 300 0.2 2.4" "swoosh 0.20 2300 0.06 0.5" "stomp 0.50 3650 0.005 0.4" "puff 0.22 3760 0.01 0.6" "stomp 0.35 4050 0.005 0.3" "stomp 0.35 4360 0.005 0.3" "stomp 0.35 4680 0.005 0.3" "chime 0.14 4150 0.01 0.9" "swoosh 0.24 5650 0.08 0.6" "underwater 0.42 5900 0.3 2.9" "strain 0.18 6800 0.3 2.2" "chime 0.14 9350 0.01 1.0" "swoosh 0.20 10150 0.06 0.5" "hiss 0.10 11900 0.05 1.3" "creak 0.22 13350 0.05 1.9" "strain 0.16 13500 0.2 1.5" "clank 0.75 15270 0.005 0.5" "boom 0.26 15280 0.01 1.4" "chime 0.24 15700 0.01 1.2" "underwater 0.26 15900 0.2 1.0" "${P[@]}")
+D=16.875; source "$(dirname "$0")/mix.sh"
