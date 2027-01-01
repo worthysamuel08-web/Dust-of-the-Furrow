@@ -28,6 +28,7 @@ export const CAST = {
   workB: { outfit: 'tee', top: '#4f9ab8', pants: '#54493e', moustache: '#2a1f1c', cap: 'hard', hat1: '#ffd23c', hat2: '#e8a820', body: 'vest', trim: '#e8792c' },
   digA: { outfit: 'tee', top: '#a89878', pants: '#5a5450', cap: 'mop', hair: '#33282a', body: 'none' },
   digB: { outfit: 'tee', top: '#7f8f86', pants: '#54504e', moustache: '#2a1f1c', cap: 'bucket', hat1: '#cdb07c', hat2: '#b6955e', body: 'none' },
+  mockerOld: { outfit: 'tee', top: '#f2ead8', pants: '#3f6f8a', moustache: '#b9b4be', cap: 'band', hair: '#b9b4be', hat1: '#f7f3e8', hatTrim: '#d8402f', body: 'vest', trim: '#e0782c' },
   mocker: { outfit: 'tee', top: '#f2ead8', pants: '#3f6f8a', moustache: '#2a1f1c', cap: 'band', hair: '#2a2226', hat1: '#f7f3e8', hatTrim: '#d8402f', body: 'vest', trim: '#e0782c' },
   aunt: { outfit: 'tee', top: '#c8527a', pants: '#5a4a78', cap: 'scarfhead', hat1: '#f4e6c2', hatTrim: '#c8527a', body: 'apron', trim: '#fdf6e6' },
   grandpa: { outfit: 'tee', top: '#7a9a4e', pants: '#6a5a48', beard: '#eee8dc', cap: 'bucket', hat1: '#d9b878', hat2: '#c49e5c', body: 'none' },
