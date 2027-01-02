@@ -17,6 +17,8 @@ Object.assign(HAT, {
 Object.assign(BODY, {
   gov: (g, o) => { BODY.epaul(g, { ...o, vest: '#f7f2e6', trim: '#ffcf4a' }); pth(g, 'M-58 -434 L-36 -446 L70 -318 L58 -296Z', '#d83a30', 6); for (const [x, y, c] of [[36, -398, '#ffcf4a'], [56, -390, '#e8ecf2']]) { pth(g, `M${x - 7} ${y - 16} h14 v16 h-14Z`, '#d83a30', 4); dot(g, x, y + 8, 9, c, 4); } },
   robe: (g, o) => { const sit = o.sit; if (sit) kente(g, 'M-34 -452 Q12 -428 62 -446 Q94 -390 100 -330 Q172 -310 174 -262 Q172 -242 126 -242 L-126 -242 Q-172 -242 -174 -262 Q-172 -310 -100 -330 Q-94 -370 -66 -400Z', o.cloth); else kente(g, 'M-34 -452 Q12 -428 62 -446 Q92 -340 92 -60 Q0 -36 -92 -60 Q-94 -300 -70 -392Z', o.cloth); TR(g, '#f0b93a', 9); g.stroke(new Path2D('M-46 -446 Q0 -404 50 -444')); dot(g, 0, -418, 11, '#ffd75a', 4); },
+  // redcoat: white crossbelts and brass buttons
+  sol: (g, o) => { for (const k of [-1, 1]) pth(g, `M${k * 50} -446 L${k * 34} -450 L${-k * 62} -306 L${-k * 46} -300Z`, '#fbf6ea', 5); pth(g, 'M-68 -318 Q0 -304 68 -318 L68 -296 Q0 -282 -68 -296Z', '#fbf6ea', 6); dot(g, 0, -300, 11, '#f0b93a', 4); },
   smock: (g, o) => { pth(g, 'M-58 -450 Q0 -424 58 -450 Q86 -360 94 -262 Q0 -236 -94 -262 Q-86 -360 -58 -450Z', o.trim, 8); for (const [x, y, c] of [[-34, -394, '#e2563a'], [4, -382, '#f0b93a'], [40, -396, '#e2563a'], [-46, -338, '#f0b93a'], [-8, -326, '#fbf0d4'], [34, -336, '#f0b93a'], [-28, -288, '#e2563a'], [20, -284, '#fbf0d4']]) pth(g, `M${x - 10} ${y - 9} h20 v20 h-20Z`, c, 4.5); },
 });
 export function person(scene, o, s = 1) {
@@ -27,6 +29,7 @@ export function person(scene, o, s = 1) {
 const el = (cloth, top, x) => ({ outfit: 'tee', top, pants: top, cap: 'crop', hair: '#d9d6dc', hat1: '#8a2a22', body: 'robe', cloth, ...x });
 export const CAST = {
   gov: { outfit: 'tee', top: '#24408e', pants: '#f2ecdc', moustache: '#c7772e', cap: 'pith', hat1: '#fffaf0', hat2: '#e3d9c2', hatTrim: '#d8402f', body: 'gov' },
+  soldier: { outfit: 'tee', top: '#c8332a', pants: '#2c3350', moustache: '#4a2f24', cap: 'pith', hat1: '#fffaf0', hat2: '#e3d9c2', hatTrim: '#2c3350', body: 'sol' },
   elderA: el('gold', '#e0a030', { moustache: '#d9d6dc' }), elderB: el('red', '#b83028', { cap: 'chief', hat1: '#7a2f6a', hair: undefined }), elderC: el('green', '#1f7a4a', { hair: '#efedf0', goatee: '#efedf0' }), elderD: el('blue', '#2a55a8', { cap: 'wrap', hat1: '#f0b93a', hatTrim: '#c8332a', hair: undefined }), elderE: el('plum', '#7a2f6a', { hair: '#3a3038', moustache: '#3a3038' }),
   warA: { outfit: 'tee', top: '#8a4a28', pants: '#6a3a22', cap: 'crop', hair: '#241c20', hat1: '#c8332a', body: 'smock', trim: '#a8602e' }, warB: { outfit: 'tee', top: '#6a5a2e', pants: '#4a3a22', cap: 'crop', hair: '#241c20', hat1: '#1f7a4a', moustache: '#241c20', body: 'smock', trim: '#8a7a3a' }, warC: { outfit: 'tee', top: '#8a3028', pants: '#4a2a22', cap: 'chief', hat1: '#5a3a26', body: 'smock', trim: '#b0452e' },
 };
