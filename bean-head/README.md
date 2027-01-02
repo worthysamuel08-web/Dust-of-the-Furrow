@@ -19,3 +19,12 @@ Scenes 2 to 5 use the same renderer: put `SCENE=2` (or 3, 4, 5) in front of the 
 
 ## The finished film
 `python clock.py` (needs numpy) fits every scene to the final voices and writes `clock.json`. Then, from the repo root, `node bean-head/rail-fire/film.mjs <outDir> 1080 30` renders the whole film, and `python bean-head/rail-fire/mix-film.py <out.wav>` makes the sound with every effect moved to film time. `python bean-head/rail-fire/assemble.py <outDir> <out.wav> <film.mp4>` joins them.
+
+## Keeping the picture sharp
+The floodgate film's characters were sharp but its backgrounds were soft. Every new film follows these rules:
+- **Nothing painted may be stretched.** Ground, walls and anything a character stands near use `fineTex(4, …)`, wide land `fineTex(2, …)` (`chips/kitchen.js`). `skyTex({ land: false })` is fine by default.
+- **Hard edges in shaders.** Painted water, foam and light shapes cut with `fwidth`, not a wide `smoothstep` (see `cut()` in `gate/scene4.js`).
+- **Clean shadows.** `shadow.mapSize` 4096 and `shadow.radius` about 1.2; no wide soft shadows.
+- **Finished frames are 1080 wide.** From that width up, `chips/stage.js` turns on its sharp settings (light sharpening, less haze, finer characters). Smaller test frames look softer.
+- **Check at real size.** Crop a 1:1 piece of sky, ground, wall and water from every scene before the full render; a shrunken contact sheet hides blur.
+- **Upload the enlarged copy** from `upload-copy.sh`, made from the finished 1080p film.

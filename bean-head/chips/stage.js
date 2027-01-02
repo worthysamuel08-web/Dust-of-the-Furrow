@@ -8,8 +8,8 @@ import { OutputPass } from '/node_modules/three/examples/jsm/postprocessing/Outp
 import { ShaderPass } from '/node_modules/three/examples/jsm/postprocessing/ShaderPass.js';
 import { Reflector } from '/node_modules/three/examples/jsm/objects/Reflector.js';
 import { PH, makeFly, makePaint } from '../golf/real.js';
-/** 4K masters (w above 1080): sharper reflections, less haze and grain, a light unsharp pass */
-export const HD = +(new URLSearchParams(location.search).get('w') || 540) > 1080;
+/** finished frames (w 1080 and up): sharper reflections, less haze and grain, a light unsharp pass */
+export const HD = +(new URLSearchParams(location.search).get('w') || 540) >= 1080;
 export const OVER = 1; // layer: see-through things (gas, sparkles) that must also cover the characters
 const VS = 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }';
 export async function makeStage({ hdr, env = .5, exposure = 1.05, bg = '#1a2238', bloom = [.3, .55, 1.25], grade = {}, fov = 46, sky = 0, ink = 0, tone }) {

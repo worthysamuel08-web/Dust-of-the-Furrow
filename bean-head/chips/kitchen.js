@@ -4,7 +4,9 @@ import { load, texMat, pbr, fit } from '../golf/real.js';
 import { makeStage, mirror, shaft } from './stage.js';
 import { chips, Bag, art, foil, ARTHUR } from './bag.js';
 let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, Q = Math.PI / 2;
-export const canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+/** a 1024-unit painting drawn k times finer, so it stays sharp close to the lens: 4 for ground and walls characters stand on, 2 for wide land */
+export const fineTex = (k, f) => canvasTex(1024 * k, 1024 * k, (g) => { g.scale(k, k); f(g); });
 export const BELT = .82, BZ = .26;
 export async function makeKitchen() {
   const st = await makeStage({ hdr: 'abandoned_factory_canteen_01_1k', env: .42, exposure: 1.0, bg: '#1a2238' }), { scene } = st, add = (g, m, x = 0, y = 0, z = 0, r = [0, 0, 0], p = scene) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(...r); o.castShadow = o.receiveShadow = true; p.add(o); return o; }, bx = (...a) => new THREE.BoxGeometry(...a), cy = (a, b, h, n = 28, ...r) => new THREE.CylinderGeometry(a, b, h, n, 1, ...r);

@@ -3,20 +3,20 @@ import * as THREE from 'three';
 import { clamp, lerp, ease, ramp, hand, bake } from '../lib.js';
 import { mix, osc, grip } from '../stairs/fight.js';
 import { makeVillage, makeGate, house, put, box, cyl, V, h, G0, GH, Q } from './village.js';
+import { fineTex } from '../chips/kitchen.js';
 import { makeFoam } from '../storm/sea.js';
 import { makeWave } from './wave.js';
 import { makePuffs } from '../caisson/puffs.js';
 import { makeShovel, makePick } from '../caisson/digging.js';
 import { person, CAST } from './cast.js';
 import { mat, woodTex } from '../subs/paint.js';
-import { canvasTex } from '../chips/kitchen.js';
 import WORDS from './words2.js';
 const at = (w, n = 1) => { for (const [s, t] of WORDS) if (s.replace(/[^\w’' -]/g, '').toLowerCase() === w && !--n) return t; throw new Error('no word ' + w); };
 window.DUR = 275 / 24;
 const R = await makeVillage(), { scene, camera, fly, finish } = R, real = makeGate(), plan = makeGate(new THREE.MeshStandardMaterial({ color: '#bfe4ff', emissive: '#4aa8f0', emissiveIntensity: .55, roughness: .5 })); scene.add(real.G, plan.G);
 const W = makeWave(scene), foam = makeFoam(scene, 190, '#fff', false), wipe = makePuffs(scene, 90, '#fff', true, ['#7fb9cb', '#cfe9f0', '#ffffff']), dirt = makePuffs(scene, 70, '#fff', true, ['#5f4636', '#8f6a4a', '#b98e66']), dust = makePuffs(scene, 70, '#fff', true, ['#b9a58a', '#e0cfae', '#fff6df']);
 // the ruins of the last wave: mud, leaning houses, snapped beams
-const RU = new THREE.Group(), mudT = canvasTex(1024, 1024, (g) => { g.fillStyle = '#8a6a50'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 320; i++) { g.globalAlpha = .55; g.fillStyle = ['#765842', '#a07e60', '#6a5140'][i % 3]; g.beginPath(); g.ellipse(h(i) * 1024, h(i + 300) * 1024, 30 + 80 * h(i + 9), 8 + 16 * h(i + 4), 0, 0, 7); g.fill(); } }); scene.add(RU); mudT.wrapS = mudT.wrapT = THREE.RepeatWrapping; mudT.repeat.set(3, 2); const mudM = mat({ map: mudT, roughness: .55, clearcoat: .4 }); put(RU, new THREE.PlaneGeometry(40, 27), mudM, -16, G0 + .1, 2, [-Q, 0, 0]).castShadow = false; const RH = new THREE.Group(); [[-7.2, 1.2, .5, .3, .35], [-6.6, 6.4, -.4, -.34, -.2], [-8.6, 9.2, .8, .2, .4], [-5.4, -3.2, .2, -.25, .3], [-2.4, 3.6, 1, .3, -.3]].forEach(([x, z, r, a, b], i) => { const g = house(i * 3 + 1); g.position.set(x, G0 - .55, z); g.rotation.set(a, r, b); RH.add(g); }); RU.add(bake(RH));
+const RU = new THREE.Group(), mudT = fineTex(2, (g) => { g.fillStyle = '#8a6a50'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 320; i++) { g.globalAlpha = .55; g.fillStyle = ['#765842', '#a07e60', '#6a5140'][i % 3]; g.beginPath(); g.ellipse(h(i) * 1024, h(i + 300) * 1024, 30 + 80 * h(i + 9), 8 + 16 * h(i + 4), 0, 0, 7); g.fill(); } }); scene.add(RU); mudT.wrapS = mudT.wrapT = THREE.RepeatWrapping; mudT.repeat.set(3, 2); const mudM = mat({ map: mudT, roughness: .55, clearcoat: .4 }); put(RU, new THREE.PlaneGeometry(40, 27), mudM, -16, G0 + .1, 2, [-Q, 0, 0]).castShadow = false; const RH = new THREE.Group(); [[-7.2, 1.2, .5, .3, .35], [-6.6, 6.4, -.4, -.34, -.2], [-8.6, 9.2, .8, .2, .4], [-5.4, -3.2, .2, -.25, .3], [-2.4, 3.6, 1, .3, -.3]].forEach(([x, z, r, a, b], i) => { const g = house(i * 3 + 1); g.position.set(x, G0 - .55, z); g.rotation.set(a, r, b); RH.add(g); }); RU.add(bake(RH));
 const beamM = mat({ map: woodTex('#8a6244', '#4e3322', '#b58a5e', 4, 9), roughness: .8 }), BI = new THREE.InstancedMesh(box(2.2, .15, .2), beamM, 150), D = new THREE.Object3D(); for (let i = 0; i < 150; i++) { const a = h(i) * 6.28, r = 2.3 + 7 * h(i + 7); D.position.set(-10.2 + r * .9 * Math.abs(Math.cos(a)), G0 + .15 + .5 * h(i + 3) ** 2, 4.4 + r * Math.sin(a)); D.rotation.set(h(i + 4) * 3, h(i + 5) * 6, (h(i + 6) - .5) * 1.5); D.scale.set(.5 + .8 * h(i + 8), 1, 1); D.updateMatrix(); BI.setMatrixAt(i, D.matrix); } BI.castShadow = BI.receiveShadow = true; BI.frustumCulled = false; RU.add(BI); const heap = put(RU, new THREE.SphereGeometry(1, 40, 20, 0, 7, 0, 1.57), mat({ color: '#7d5c43', roughness: .9, clearcoat: .1 }), -12.75, G0 + .05, 5.15); heap.scale.set(.7, .42, .85); { const p = heap.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .09 * Math.sin(p.getX(i) * 9) * Math.cos(p.getZ(i) * 8); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } heap.geometry.computeVertexNormals(); }
 const sv = [makeShovel(scene), makeShovel(scene)].map((o) => o.G), pk = makePick(scene), pk2 = makePick(scene);
 // a light in the one gap between the hills
