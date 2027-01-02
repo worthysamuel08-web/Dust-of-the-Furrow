@@ -3,6 +3,8 @@
 Supplied for all new films on 2027-01-02. It comes first; older rules in `README.md` fill in what it does not cover.
 
 ## 1. Style
+**Length: 59 seconds at the very most, measured on the recorded voice before any scene is built.**
+
 A 60-second, fast, animated historical curiosity. Flat, expressive, ink-and-paper 2.5D puppets inside richly detailed, volumetric 3D places. Dryly humorous, matter-of-fact historical absurdity: a deadpan telling of an unbelievable true paradox.
 
 ## 2. Script (about 180-210 words)
@@ -36,6 +38,13 @@ A 60-second, fast, animated historical curiosity. Flat, expressive, ink-and-pape
 - Music: low, continuous caper music: pizzicato strings, ticking clocks, playful ostinatos.
 - Sharp effects on action beats: till dings, wood thuds, paper rustle, gavel bangs, crowd murmurs.
 - Captions: fast, 1 to 3 words, centre-bottom, bold sans-serif, key words in gold or cyan.
+
+## 7. Atmosphere, captions and finishing (added by the channel owner)
+- Blend the flat characters into the 3D depth with floating dust, film grain, light leaks and volumetric god rays. Done in code (`stool/atmos.js` and `shaft()`), not After Effects or Premiere.
+- Captions: bold, centre-bottom, 1 to 3 words a pop, timed to the voice; key words gold `#F59E0B` or cyan `#06B6D4`.
+- Music: one continuous low pizzicato or ticking-clock bed at -18 to -22 dB, never over the voice.
+- Sound hits exactly on the cuts. Golden Stool: wood thud as the elders leave, drums and spear rattle on the warriors' reveal, cannon thump, a soft echoing near-silence at "But you see...".
+- Export 1080x1920 (or 1080x1080). Check that the last frame runs cleanly into the first.
 
 ## How it fits the rules already in force
 These are our readings of where the spec meets earlier decisions:

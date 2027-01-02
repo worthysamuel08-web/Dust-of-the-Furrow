@@ -1,0 +1,3 @@
+// spoken words and when they start; a third value colours a key word (gold or cyan)
+const G = '#F59E0B', C = '#06B6D4';
+export default [["In 1900,", 0], ["a British", 1.12], ["governor", 1.38, G], ["asked for", 1.72], ["a chair.", 2.26, C], ["And", 2.6], ["accidentally", 2.9], ["started", 3.3], ["a war.", 3.74, G], ["He saw", 4.28], ["the tribal", 4.58], ["elders", 4.94, C], ["sitting", 5.3], ["on the ground,", 5.54], ["and yelled:", 6.12], ["“Where is", 6.9], ["my chair?!", 7.2, G], ["I represent", 7.98], ["the Queen!", 8.58, C], ["You expect me", 9.4], ["to stand", 9.92], ["while you sit?", 10.46], ["Put that", 11.5], ["gold stool", 11.84, C], ["on the dirt", 12.58, G], ["so I can", 13.28], ["sit down!”", 13.82], ["", 14.45]];
