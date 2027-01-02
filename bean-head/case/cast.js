@@ -47,3 +47,28 @@ Object.assign(CAST, {
   troopB: { outfit: 'tee', top: '#6f7f5a', pants: '#56644a', moustache: '#4a2f24', cap: 'helm', hat1: '#6f8060', hat2: '#526044', body: 'field', belt: '#7a4a2a', lapel: '#8a9a70', always: true },
   troopC: { outfit: 'tee', top: '#7a8862', pants: '#56644a', moustache: '#a8562a', cap: 'helm', hat1: '#88966c', hat2: '#616e4c', body: 'field', belt: '#6a3f24', lapel: '#94a47a', always: true },
 });
+Object.assign(HAT, {
+  // soft messy hair, dry
+  mess: (g, o) => { pth(g, 'M-104 6 C-128 -84 -84 -146 -10 -142 C74 -146 124 -88 104 6 C100 -22 94 -36 82 -48 Q40 -40 14 -66 Q-30 -36 -80 -46 C-94 -34 -100 -18 -104 6Z', o.hair, 9); pth(g, 'M-26 -138 L-34 -166 L-6 -150 L14 -172 L26 -140', o.hair, 8); },
+  // a neat bun and round glasses
+  bun: (g, o) => { dot(g, 0, -158, 38, o.hair, 9); pth(g, 'M-106 20 C-128 -84 -80 -142 0 -142 C80 -142 128 -84 106 20 C98 -14 96 -40 78 -56 Q10 -52 -34 -92 Q-56 -56 -84 -44 C-96 -26 -102 -4 -106 20Z', o.hair, 9); TR(g, INK, 7); const lx = (o.lk || 0) * 8; for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 37 + lx, -3, 31, 0, 7); g.fillStyle = 'rgba(190,230,255,.18)'; g.fill(); g.stroke(); } g.beginPath(); g.moveTo(-7 + lx, -6); g.lineTo(7 + lx, -6); g.stroke(); },
+  // slicked side parting
+  slick: (g, o) => { pth(g, 'M-102 -14 C-118 -96 -70 -140 4 -138 C78 -136 116 -90 102 -14 C96 -38 88 -52 74 -60 Q10 -60 -44 -98 Q-58 -66 -84 -54 C-94 -44 -98 -30 -102 -14Z', o.hair, 9); TR(g, 'rgba(255,255,255,.35)', 7); g.beginPath(); g.moveTo(-20, -112); g.quadraticCurveTo(30, -84, 76, -84); g.stroke(); },
+  // a big blonde wig with a ribbon
+  wig: (g, o) => { for (const s of [-1, 1]) for (const [x, y, r] of [[92, -42, 36], [108, 4, 36], [106, 52, 34], [92, 96, 28]]) dot(g, s * x, y, r, '#f7cf4a', 8); pth(g, 'M-106 -20 C-118 -116 -66 -158 0 -158 C66 -158 118 -116 106 -20 Q70 -44 46 -76 Q0 -40 -46 -76 Q-70 -44 -106 -20Z', '#f7cf4a', 9); pth(g, 'M0 -134 Q-60 -184 -66 -132 Q-60 -96 0 -126 Q60 -96 66 -132 Q60 -184 0 -134Z', '#e8447a', 8); dot(g, 0, -130, 14, '#ff7aa4', 6); },
+  long: (g, o) => { pth(g, 'M-108 90 C-136 -60 -100 -148 0 -148 C100 -148 136 -60 108 90 Q84 70 88 10 Q84 -40 60 -66 Q0 -40 -60 -66 Q-84 -40 -88 10 Q-84 70 -108 90Z', o.hair, 9); },
+});
+Object.assign(BODY, {
+  // pale striped nightshirt
+  night: (g, o) => { g.save(); g.beginPath(); g.moveTo(-64, -446); g.quadraticCurveTo(0, -420, 64, -446); g.quadraticCurveTo(84, -340, 74, -262); g.quadraticCurveTo(0, -226, -74, -262); g.quadraticCurveTo(-84, -340, -64, -446); g.clip(); TR(g, o.trim, 7); for (let x = -60; x < 80; x += 30) { g.beginPath(); g.moveTo(x, -460); g.lineTo(x * 1.15, -220); g.stroke(); } g.restore(); pth(g, 'M-42 -452 L0 -404 L42 -452 L50 -424 L0 -376 L-50 -424Z', '#f4f8ff', 6); },
+  // dark suit, white shirt, tie
+  suit: (g, o) => { pth(g, 'M-26 -450 L26 -450 L10 -340 L-10 -340Z', '#f6f0e2', 5); pth(g, 'M-8 -440 L8 -440 L11 -376 L0 -352 L-11 -376Z', o.tie, 4); for (const s of [-1, 1]) pth(g, `M${s * 22} -454 L${s * 54} -442 L${s * 54} -408 L${s * 38} -402 L${s * 4} -328Z`, o.lapel, 7); TR(g, INK, 6); g.beginPath(); g.moveTo(0, -328); g.lineTo(0, -262); g.stroke(); for (const y of [-310, -282]) dot(g, 12, y, 5, o.button || '#d8b060', 3); },
+});
+Object.assign(CAST, {
+  quiet: { outfit: 'tee', top: '#c4d4ea', pants: '#a9bcd8', cap: 'mess', hair: '#4a3226', body: 'night', trim: '#8fa8cc', always: true },
+  major: { ...CAST.man, cap: 'mess' },
+  agA: { outfit: 'tee', top: '#2f5a6a', pants: '#27414e', cap: 'bun', hair: '#a8482a', body: 'suit', lapel: '#3f7386', tie: '#e8a52e', always: true },
+  agB: { outfit: 'tee', top: '#4a3f6a', pants: '#352e4e', moustache: '#2a1d18', cap: 'slick', hair: '#2a1d18', body: 'suit', lapel: '#5f5388', tie: '#d8483a', always: true },
+  agW: { outfit: 'tee', top: '#4a3f6a', pants: '#352e4e', moustache: '#2a1d18', cap: 'wig', body: 'suit', lapel: '#5f5388', tie: '#d8483a', always: true },
+  girl: { outfit: 'tee', top: '#e8708a', pants: '#a84a6a', cap: 'long', hair: '#8a4a24', body: 'none' },
+});

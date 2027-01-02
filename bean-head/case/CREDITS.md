@@ -9,3 +9,7 @@ Facts: "Operation Mincemeat" on Wikipedia; HISTORY; The National WWII Museum.
 - lapping: see ../subs/sfx/CREDITS.md; splash: see ../caisson/sfx/CREDITS.md; latch, tick: see ../vault/sfx/CREDITS.md
 - shutter: "Camera shutter and flash combined" by montclairguy https://freesound.org/people/montclairguy/sounds/353044/
 - knock: see ../stairs/sfx/CREDITS.md
+- zip: "Double_Zipper_fast.aif" by tmkappelt https://freesound.org/people/tmkappelt/sounds/85679/
+- stampdown: "traditional stamp.wav" by I.fekry https://freesound.org/people/I.fekry/sounds/470710/
+- pop: "Plop!" by Breviceps https://freesound.org/people/Breviceps/sounds/447910/
+- clock: "Clock ticking" by Mortifreshman https://freesound.org/people/Mortifreshman/sounds/237210/
