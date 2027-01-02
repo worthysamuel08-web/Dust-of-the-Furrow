@@ -12,6 +12,10 @@ Object.assign(HAT, {
   crop: (g, o) => { pth(g, 'M-101 -22 C-112 -102 -62 -134 0 -134 C62 -134 112 -102 101 -22 C92 -48 82 -60 62 -66 Q0 -84 -62 -66 C-82 -60 -92 -48 -101 -22Z', o.hair, 9); if (!o.hat1) return; pth(g, 'M-104 -38 Q0 -92 104 -38 L101 -66 Q0 -120 -101 -66Z', o.hat1, 7); for (const x of [-72, -37, 0, 37, 72]) { const y = -86 + Math.abs(x) * .34; g.save(); g.translate(x, y); g.rotate(x * .004); pth(g, 'M0 -13 L12 0 L0 13 L-12 0Z', '#ffd75a', 4.5); g.restore(); } },
   // woven cap with gold side plates
   chief: (g, o) => { pth(g, 'M-98 -38 C-104 -126 -54 -148 0 -148 C54 -148 104 -126 98 -38 Q0 -74 -98 -38Z', o.hat1, 9); pth(g, 'M-102 -34 Q0 -76 102 -34 L100 -64 Q0 -106 -100 -64Z', '#f0b93a', 7); for (const [x, y, r] of [[0, -116, 15], [-46, -104, 11], [46, -104, 11]]) dot(g, x, y, r, '#ffd75a'); },
+  // a king's cap: black velvet with tall gold plates
+  royal: (g, o) => { pth(g, 'M-98 -38 C-110 -140 -54 -160 0 -160 C54 -160 110 -140 98 -38 Q0 -74 -98 -38Z', o.hat1, 9); for (const [x, y, k] of [[0, -120, 1.25], [-50, -106, 1], [50, -106, 1]]) { g.save(); g.translate(x, y); g.scale(k, k); pth(g, 'M0 -34 L13 -8 L30 -6 L17 8 L20 26 L0 17 L-20 26 L-17 8 L-30 -6 L-13 -8Z', '#ffd75a', 5); g.restore(); } pth(g, 'M-104 -34 Q0 -78 104 -34 L101 -66 Q0 -110 -101 -66Z', '#f0b93a', 7); for (const x of [-66, -22, 22, 66]) dot(g, x, -84 + Math.abs(x) * .3, 7, '#c8332a', 4); },
+  // high gold wrap with big earrings
+  regal: (g, o) => { HAT.wrap(g, o); for (const k of [-1, 1]) { dot(g, k * 104, 12, 12, '#ffd75a', 5); pth(g, `M${k * 104} 24 L${k * 116} 52 L${k * 104} 66 L${k * 92} 52Z`, '#f0b93a', 5); } },
   wrap: (g, o) => { pth(g, 'M-104 -8 C-128 -76 -96 -150 -18 -152 C50 -182 128 -140 108 -74 C114 -46 110 -24 102 -8 Q92 -50 52 -66 Q0 -84 -52 -66 Q-92 -50 -104 -8Z', o.hat1, 9); TR(g, o.hatTrim, 10); g.stroke(new Path2D('M-88 -62 Q-20 -128 92 -108')); g.stroke(new Path2D('M-62 -112 Q10 -150 84 -142')); },
 });
 Object.assign(BODY, {
@@ -29,6 +33,8 @@ export function person(scene, o, s = 1) {
 const el = (cloth, top, x) => ({ outfit: 'tee', top, pants: top, cap: 'crop', hair: '#d9d6dc', hat1: '#8a2a22', body: 'robe', cloth, ...x });
 export const CAST = {
   gov: { outfit: 'tee', top: '#24408e', pants: '#f2ecdc', moustache: '#c7772e', cap: 'pith', hat1: '#fffaf0', hat2: '#e3d9c2', hatTrim: '#d8402f', body: 'gov' },
+  king: el('gold', '#e0a030', { cap: 'royal', hat1: '#2a2030', goatee: '#3a3038', hair: undefined }), queen: el('red', '#b83028', { cap: 'regal', hat1: '#2f8a6a', hatTrim: '#ffd75a', hair: undefined }),
+  attA: el('blue', '#2a55a8', { hair: '#241c20', hat1: '#f0b93a' }), attB: el('green', '#1f7a4a', { hair: '#241c20', hat1: '#f0b93a', moustache: '#241c20' }), attC: el('plum', '#7a2f6a', { hair: '#241c20', hat1: '#f0b93a' }),
   soldier: { outfit: 'tee', top: '#c8332a', pants: '#2c3350', moustache: '#4a2f24', cap: 'pith', hat1: '#fffaf0', hat2: '#e3d9c2', hatTrim: '#2c3350', body: 'sol' },
   elderA: el('gold', '#e0a030', { moustache: '#d9d6dc' }), elderB: el('red', '#b83028', { cap: 'chief', hat1: '#7a2f6a', hair: undefined }), elderC: el('green', '#1f7a4a', { hair: '#efedf0', goatee: '#efedf0' }), elderD: el('blue', '#2a55a8', { cap: 'wrap', hat1: '#f0b93a', hatTrim: '#c8332a', hair: undefined }), elderE: el('plum', '#7a2f6a', { hair: '#3a3038', moustache: '#3a3038' }),
   warA: { outfit: 'tee', top: '#8a4a28', pants: '#6a3a22', cap: 'crop', hair: '#241c20', hat1: '#c8332a', body: 'smock', trim: '#a8602e' }, warB: { outfit: 'tee', top: '#6a5a2e', pants: '#4a3a22', cap: 'crop', hair: '#241c20', hat1: '#1f7a4a', moustache: '#241c20', body: 'smock', trim: '#8a7a3a' }, warC: { outfit: 'tee', top: '#8a3028', pants: '#4a2a22', cap: 'chief', hat1: '#5a3a26', body: 'smock', trim: '#b0452e' },
