@@ -8,6 +8,8 @@ A separate look from the black-silhouette film: flat characters in an inked 3D w
 - `scene.js`: the set, lights, camera and cast. `textures.js`: painted textures. `post.js`: ink lines, then blur.
 - Needs `npm install` and Playwright with Chromium.
 
+**New films follow [`PRODUCTION-SPEC.md`](PRODUCTION-SPEC.md)**: script timing, characters, camera, titles, sound and captions.
+
 ## Rail Fire, Scene 1 (animated)
 
     node bean-head/rail-fire/render.mjs <frames folder> 540 24 0/1     # preview frames; use 1080 for full size
