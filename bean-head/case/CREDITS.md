@@ -13,3 +13,6 @@ Facts: "Operation Mincemeat" on Wikipedia; HISTORY; The National WWII Museum.
 - stampdown: "traditional stamp.wav" by I.fekry https://freesound.org/people/I.fekry/sounds/470710/
 - pop: "Plop!" by Breviceps https://freesound.org/people/Breviceps/sounds/447910/
 - clock: "Clock ticking" by Mortifreshman https://freesound.org/people/Mortifreshman/sounds/237210/
+- deflate: "balloon deflate" by hareball101 https://freesound.org/people/hareball101/sounds/326756/
+- horn: "Deep Horn" by Vendarro https://freesound.org/people/Vendarro/sounds/328541/
+- waves: "Ocean Waves.wav" by Noted451 https://freesound.org/people/Noted451/sounds/531015/

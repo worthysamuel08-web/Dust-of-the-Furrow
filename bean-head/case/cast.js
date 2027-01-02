@@ -72,3 +72,8 @@ Object.assign(CAST, {
   agW: { outfit: 'tee', top: '#4a3f6a', pants: '#352e4e', moustache: '#2a1d18', cap: 'wig', body: 'suit', lapel: '#5f5388', tie: '#d8483a', always: true },
   girl: { outfit: 'tee', top: '#e8708a', pants: '#a84a6a', cap: 'long', hair: '#8a4a24', body: 'none' },
 });
+Object.assign(CAST, {
+  allyA: { outfit: 'tee', top: '#c9a868', pants: '#a58548', cap: 'helm', hat1: '#8fa0a8', hat2: '#66777f', body: 'field', belt: '#f0e4c4', lapel: '#dcc084', always: true },
+  allyB: { outfit: 'tee', top: '#c0a060', pants: '#a58548', moustache: '#6a3f24', cap: 'helm', hat1: '#869aa4', hat2: '#5f7079', body: 'field', belt: '#f0e4c4', lapel: '#d6b87a', always: true },
+  allyC: { outfit: 'tee', top: '#d2b274', pants: '#a58548', cap: 'helm', hat1: '#98a9b0', hat2: '#6d7e86', body: 'field', belt: '#f0e4c4', lapel: '#e2c88e', always: true },
+});
