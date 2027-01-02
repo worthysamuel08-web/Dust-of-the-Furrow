@@ -31,3 +31,19 @@ export const CAST = {
   man: { outfit: 'tee', top: '#a8905a', pants: '#8f7a4c', cap: 'wethair', hair: '#4a3226', body: 'trench', lapel: '#bda56c', belt: '#6a4a2c', tie: '#5a6a3c', always: true },
   spy: { outfit: 'tee', top: '#3a4258', pants: '#2a3044', moustache: '#1f1a20', cap: 'fedora', hat1: '#3a4258', hatTrim: '#b8342a', body: 'spy', lapel: '#4a546e', belt: '#232838', shirt: '#f4efe4', tie: '#b8342a', button: '#d8dce8', always: true },
 };
+Object.assign(HAT, {
+  // plain round steel helmet with a chin strap
+  helm: (g, o) => { TR(g, '#5a3a24', 7); g.beginPath(); g.moveTo(-88, -30); g.quadraticCurveTo(-84, 70, 0, 98); g.quadraticCurveTo(84, 70, 88, -30); g.stroke(); pth(g, 'M-98 -48 C-106 -130 -52 -152 0 -152 C52 -152 106 -130 98 -48Z', o.hat1, 9); pth(g, 'M-122 -30 Q-104 -62 -96 -60 Q0 -84 96 -60 Q104 -62 122 -30 Q0 -54 -122 -30Z', o.hat2, 8); TR(g, 'rgba(255,255,255,.35)', 9); g.beginPath(); g.moveTo(-62, -96); g.quadraticCurveTo(-46, -128, -14, -132); g.stroke(); },
+});
+Object.assign(BODY, {
+  // the leader's grand coat: gold buttons, braid, fringed shoulders and a sash
+  grand: (g, o) => { pth(g, 'M-44 -452 Q0 -430 44 -452 L48 -424 Q0 -400 -48 -424Z', o.trim, 6); pth(g, 'M-66 -430 L-36 -446 L74 -300 L70 -262Z', '#e8d9a8', 6); for (const y of [-392, -352, -312]) { for (const s of [-1, 1]) dot(g, s * 30, y, 8, '#ffcf4a', 4); TR(g, '#ffcf4a', 5); g.beginPath(); g.moveTo(-22, y); g.lineTo(22, y); g.stroke(); } for (const s of [-1, 1]) { pth(g, `M${s * 36} -450 Q${s * 76} -464 ${s * 94} -428 L${s * 86} -410 Q${s * 62} -430 ${s * 36} -428Z`, '#ffcf4a', 6); TR(g, '#e0a020', 6); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(s * (64 + i * 8), -420 + i * 3); g.lineTo(s * (66 + i * 8), -398 + i * 3); g.stroke(); } } },
+  // field uniform: straps, belt and pockets
+  field: (g, o) => { for (const s of [-1, 1]) { TR(g, INK, 17); g.beginPath(); g.moveTo(s * 42, -448); g.lineTo(s * 34, -300); g.stroke(); TR(g, o.belt, 10); g.stroke(); pth(g, `M${s * 30 - 17} -388 h34 v36 h-34Z`, o.lapel, 5); } pth(g, 'M-78 -314 Q0 -298 78 -314 L79 -288 Q0 -272 -79 -288Z', o.belt, 6); pth(g, 'M-14 -310 h28 v24 h-28Z', '#e0b04a', 5); },
+});
+Object.assign(CAST, {
+  leader: { outfit: 'tee', top: '#7a2440', pants: '#3a2436', moustache: '#efe9dc', cap: 'peak', hat1: '#7a2440', hat2: '#2a1a26', hatTrim: '#e0a020', body: 'grand', trim: '#ffcf4a', always: true },
+  troopA: { outfit: 'tee', top: '#6f7f5a', pants: '#56644a', cap: 'helm', hat1: '#7d8c64', hat2: '#5c6a4a', body: 'field', belt: '#7a4a2a', lapel: '#8a9a70', always: true },
+  troopB: { outfit: 'tee', top: '#6f7f5a', pants: '#56644a', moustache: '#4a2f24', cap: 'helm', hat1: '#6f8060', hat2: '#526044', body: 'field', belt: '#7a4a2a', lapel: '#8a9a70', always: true },
+  troopC: { outfit: 'tee', top: '#7a8862', pants: '#56644a', moustache: '#a8562a', cap: 'helm', hat1: '#88966c', hat2: '#616e4c', body: 'field', belt: '#6a3f24', lapel: '#94a47a', always: true },
+});
