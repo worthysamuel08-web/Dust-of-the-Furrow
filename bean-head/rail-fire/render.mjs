@@ -1,7 +1,7 @@
-// node bean-head/rail-fire/render.mjs <outDir> [width=540] [fps=24] [times "0.5,2" | "part/of", e.g. "0/3"]   Skips frames that already exist.  FILM=golf picks another film folder.
+// node bean-head/rail-fire/render.mjs <outDir> [width=540] [fps=30] [times "0.5,2" | "part/of", e.g. "0/3"]   Skips frames that already exist.  FILM=golf picks another film folder.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [,, dir, w = '540', fps = '24', sel = '0/1'] = process.argv, root = process.cwd(), T = { '.js': 'text/javascript', '.html': 'text/html' };
+const [,, dir, w = '540', fps = '30', sel = '0/1'] = process.argv, root = process.cwd(), T = { '.js': 'text/javascript', '.html': 'text/html' };
 fs.mkdirSync(dir, { recursive: true });
 const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(root + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(s); }).listen(0, '127.0.0.1');
 await new Promise((r) => srv.on('listening', r));
