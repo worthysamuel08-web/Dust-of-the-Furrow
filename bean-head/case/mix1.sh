@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# bean-head/case/mix1.sh <voice.wav> <out.wav>   Scene 1. Row = file, volume, start (ms), fade-in (s), length (s). The voice recording stays out of this public repository.
+rows=("splash 0.7 0 0.005 1.5" "lapping 0.5 0 0.005 4.9" "creak 0.4 120 0.01 1.3" "splash 0.35 1150 0.02 1.1" "swoosh 0.3 2180 0.02 0.5" "chain 0.75 2250 0.005 1.6" "chime 0.4 2830 0.005 0.9" "creak 0.3 3860 0.01 1.0" "thud 0.4 3830 0.005 0.5" "swoosh 0.45 4840 0.02 0.5" "cello 0.5 4900 0.05 3.0" "latch 1.0 5880 0.005 0.5" "boom 0.45 5980 0.005 1.2" "chime 0.34 6030 0.005 0.9" "swoosh 0.3 7030 0.02 0.5" "paper 0.8 7200 0.01 1.0" "swoosh 0.34 7900 0.02 0.4" "crowd-gasp 0.3 8350 0.01 0.8" "boom 0.55 8330 0.005 1.4" "swoosh 0.4 9430 0.02 0.5" "paper 0.7 9520 0.01 1.0" "stomp 0.5 10440 0.005 0.4" "chime 0.4 10460 0.005 0.8")
+D=11.3; source "$(dirname "$0")/mix.sh"
